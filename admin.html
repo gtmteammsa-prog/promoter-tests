@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#0b2a4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Promoter Tests">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Promoter Tests – Admin</title>
+<script>
+/* Runs the app outside Google: replaces google.script.run with plain HTTPS calls to the Apps Script API (no Google login, no cookies). */
+(function(){
+  var API = "https://script.google.com/macros/s/AKfycbxxubsK68Ts5Ar3WvX9JHPVBDEj0iuh7eTZ2E0zMttgEQInntSof6iEc2npt6yqcaiP/exec";
+  function run(ok, fail){
+    return new Proxy({}, { get: function(_, k){
+      if (k === 'withSuccessHandler') return function(f){ return run(f, fail); };
+      if (k === 'withFailureHandler') return function(f){ return run(ok, f); };
+      return function(){
+        var args = Array.prototype.slice.call(arguments);
+        fetch(API, { method: 'POST', body: JSON.stringify({ fn: k, args: args }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', redirect: 'follow' })
+          .then(function(r){ return r.json(); })
+          .then(function(j){ if (j.ok) { ok && ok(j.r); } else { fail && fail(new Error(j.e)); } })
+          .catch(function(){ fail && fail(new Error('تعذر الاتصال بالخادم، تحقق من الإنترنت وحاول مرة أخرى ||| Could not reach the server, check the internet and try again')); });
+      };
+    }});
+  }
+  var q = {}; new URLSearchParams(location.search).forEach(function(v, k){ q[k] = v; });
+  window.google = { script: { run: run(), url: { getLocation: function(cb){ cb({ parameter: q, hash: location.hash.slice(1) }); } } } };
+})();
+</script>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{--blue:#0a8bd6;--navy:#0b2a4a;--toshiba:#e60012;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--ok:#059669;--bad:#dc2626;}
+  *{box-sizing:border-box}
+  [dir=auto]{text-align:start}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);text-align:start}
+  .bar{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+  .group img{height:34px;display:block}.group .txt{font-weight:800;font-size:19px;color:var(--blue);direction:ltr}.group .txt span{color:var(--navy);font-weight:600}
+  .right{display:flex;gap:8px;align-items:center}
+  .marks{display:flex;gap:12px;align-items:center;direction:ltr}.marks img{height:18px}.marks img.lm{height:22px}.marks img.lt{height:14px}
+  .mk{font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px}.mk.m{color:var(--blue);background:#e6f4fc}.mk.t{color:var(--toshiba);background:#fde8ea}
+  .lang{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-weight:700;color:var(--navy);cursor:pointer;font-family:inherit;font-size:13px}
+  .top{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+  .chip{display:inline-block;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;direction:ltr}
+  .chip.Toshiba{color:var(--toshiba);background:#fde8ea}.chip.Midea{color:var(--blue);background:#e6f4fc}.chip.Group{color:var(--navy);background:#e2e8f0}
+  .wrap{max-width:1200px;margin:0 auto;padding:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  h2{font-size:18px;margin:0 0 12px;color:var(--navy)} h3{font-size:14px;margin:14px 0 6px;color:var(--navy)}
+  label{display:block;font-size:12px;color:var(--mute);margin:8px 0 4px}
+  input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;font-family:inherit}
+  textarea{min-height:60px}
+  .btn{padding:10px 16px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+  .btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)} .btn.sm{padding:5px 10px;font-size:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .tabs button{padding:10px 16px;border-radius:20px;border:1px solid var(--line);background:#fff;cursor:pointer;font-family:inherit;font-weight:600}
+  .tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;text-align:start}
+  th{background:#f9fafb;font-size:12px;color:var(--mute)}
+  .scroll{overflow-x:auto}
+  .pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700}
+  .Approved,.Pass,.Open,.Done{background:#d1fae5;color:var(--ok)} .Pending,.PreTest{background:#fef3c7;color:#92400e}
+  .Rejected,.Fail,.Inactive,.Closed{background:#fee2e2;color:var(--bad)} .Training,.PostSent{background:#e6f4fc;color:var(--blue)} .Scheduled{background:#fef3c7;color:#92400e} .NoQuiz{background:#f1f5f9;color:var(--mute)}
+  .kpi{background:#f9fafb;border-radius:12px;padding:12px;text-align:center}.kpi b{display:block;font-size:24px;direction:ltr;color:var(--navy)}
+  .muted{color:var(--mute);font-size:12px} .hide{display:none!important}
+  .err{background:#fee2e2;color:var(--bad);padding:10px;border-radius:8px;margin-top:10px;display:none;white-space:pre-line}
+  .msg{background:#d1fae5;color:var(--ok);padding:10px;border-radius:8px;margin-top:10px;display:none}
+  .ltr{direction:ltr;text-align:left}
+  .langcol{border:1px dashed var(--line);border-radius:10px;padding:10px}
+  .langcol h3{margin-top:0}
+  .up{color:var(--ok);font-weight:700}.down{color:var(--bad);font-weight:700}
+  .qrbox{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  #qr{padding:16px;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .loading{position:fixed;inset:0;background:rgba(255,255,255,.6);display:none;align-items:center;justify-content:center;font-weight:700;color:var(--navy)}
+  .mp{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fbfcfe;margin-top:4px}
+  .mp-seg{display:flex;gap:6px;margin-bottom:8px}
+  .mp-seg button{flex:1;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink)}
+  .mp-seg button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .mp .mp-q{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;margin:0;text-align:left}
+  .mp-sel{margin:8px 0;min-height:22px}
+  .mp-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .mp-tag{direction:ltr;background:var(--navy);color:#fff;border-radius:16px;padding:4px 6px 4px 10px;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+  .mp-tag b{cursor:pointer;background:rgba(255,255,255,.22);border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-weight:400}
+  .mp-cnt{font-size:12px;color:var(--mute);margin-top:6px}.mp-cnt a{color:var(--blue);cursor:pointer;text-decoration:underline}
+  .mp-muted{font-size:13px;color:var(--mute)}
+  .mp-groups{max-height:320px;overflow:auto;border-top:1px solid var(--line)}
+  .mp-g{border-bottom:1px solid var(--line)}
+  .mp-h{width:100%;display:flex;align-items:center;gap:8px;padding:10px 4px;background:none;border:0;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;text-align:start}
+  .mp-ar{width:14px;color:var(--mute)}.mp-tn{flex:1}
+  .mp-n{background:#eef2f7;color:var(--mute);border-radius:10px;padding:1px 8px;font-size:12px}
+  .mp-p{background:var(--navy);color:#fff;border-radius:10px;padding:1px 8px;font-size:11px}
+  .mp-list{display:none;padding:0 4px 8px}.mp-g.open .mp-list{display:block}
+  .mp-row{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:8px;cursor:pointer;margin:0;font-weight:400;direction:ltr;color:var(--ink);font-size:13px}
+  .mp-row:hover{background:#eef4fb}.mp-row.on{background:#e7f0fb}
+  .mp-row input{width:18px;height:18px;margin:0;flex:none}
+  .mp-code{direction:ltr;font-size:13px;flex:1;text-align:left;font-family:Consolas,Menlo,monospace}
+  .mp-b{font-size:11px;color:var(--mute)}
+  .mp-row.disc .mp-code{color:var(--mute)}
+  .mp-d{font-size:11px;background:#fff4e5;color:#a15c00;border-radius:8px;padding:1px 6px}
+  .bq{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+  .bq .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+  .bq .n{background:var(--navy);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+  .bq .tx{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bq .tx>div{font-size:14px}
+  .bq ol{margin:6px 0 0;padding-inline-start:20px;font-size:13px}.bq li.c{color:var(--ok);font-weight:700}
+  .bq .act{display:flex;gap:6px;margin-top:8px}
+  .pdrow{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff}
+  .pdrow input[type=number]{width:70px;margin:0}
+  .pdrow label{margin:0;display:flex;gap:6px;align-items:center;font-weight:700}
+  .pdgrid{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:flex-start}
+  .regs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.regs label{border:1px solid var(--line);border-radius:16px;padding:4px 10px;display:flex;gap:6px;align-items:center;margin:0;font-weight:400;cursor:pointer;background:#fff}
+  .poolbox{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+  .poolbox .pi{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13px}
+  .poolbox .pi:last-child{border-bottom:0}
+  .sticky{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:5;border-radius:0 0 12px 12px}
+  .tw{display:grid;grid-template-columns:minmax(320px,440px) 1fr;gap:14px;align-items:start}
+  @media(max-width:900px){.tw{grid-template-columns:1fr}.bq .tx{grid-template-columns:1fr}}
+  .lvl{font-size:11px;border-radius:8px;padding:1px 6px}.lvl.Gold{background:#fdf3d7;color:#8a5a00}.lvl.Silver{background:#eef2f7;color:#475569}.lvl.Bronze{background:#f8e5dc;color:#8a3a12}
+  .wa{background:#25d366!important;border-color:#25d366!important;color:#fff!important}
+  @media print{ .bar,.top,.tabs,.noprint{display:none!important} body{background:#fff} .card{border:0} }
+  .fchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .fchip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:5px 11px;font-size:12px;font-family:inherit;cursor:pointer;color:var(--ink)}
+  .fchip.on{background:#e0f2fe;border-color:var(--blue);color:var(--navy);font-weight:700}.fchip i{font-style:normal;color:var(--mute);font-size:11px;margin-inline-start:4px}
+  .ftag{display:inline-block;background:#eef2f7;color:#334155;border-radius:10px;padding:1px 7px;font-size:11px;margin:2px 2px 0 0}
+  .pdcard{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;min-width:230px;flex:1 1 300px}
+  .pdcard.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset;background:#f7fbff}
+  .pdcard .pdrow{border:0;padding:0;background:transparent}
+  .newcat{display:flex;gap:6px}.newcat input{flex:1}
+  .trwrap{max-width:640px}
+  .pp{position:relative;border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .pp>input{flex:1;min-width:220px;border:0;padding:6px;outline:0}
+  .pp-tags{display:contents}
+  .pp-tag{background:var(--navy);color:#fff;border-radius:14px;padding:4px 6px 4px 10px;font-size:12px;display:inline-flex;gap:6px;align-items:center}
+  .pp-tag b{cursor:pointer;background:rgba(255,255,255,.25);border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-weight:400}
+  .pp-list{position:absolute;top:100%;inset-inline:0;z-index:20;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 24px rgba(11,42,74,.14);max-height:280px;overflow:auto;margin-top:4px}
+  .pp-i{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;cursor:pointer;font-size:13px}.pp-i:hover{background:#eef4fb}.pp-i small{color:var(--mute)}
+  .mdlegend{display:flex;flex-wrap:wrap;gap:8px;font-size:12px}.mdlegend span{display:inline-flex;gap:6px;align-items:center}
+  .ms{display:inline-block;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:700}
+  .ms.Active{background:#d1fae5;color:#047857}.ms.New{background:#dcfce7;color:#166534;outline:1px dashed #22c55e}.ms.Hero{background:#fef3c7;color:#92400e}
+  .ms.Discontinued{background:#ffedd5;color:#9a3412}.ms.Inactive{background:#f1f5f9;color:#64748b}
+  .mdkpi{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mdkpi div{background:#f8fafc;border-radius:10px;padding:8px 12px;font-size:12px;color:var(--mute)}.mdkpi b{font-size:16px;color:var(--navy);margin-inline-start:6px}
+  .mdbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;position:sticky;top:0;background:#fff;padding:6px 0;z-index:3}
+  .mdall{display:flex;gap:6px;align-items:center;margin:0;font-weight:700;color:var(--ink);font-size:13px}.mdall input{width:auto;margin:0}
+  .mdt td{vertical-align:middle}.mdt select{padding:5px 8px;font-size:12px;width:auto}.mdt tr.off td{color:#94a3b8}
+  .mdt input[type=checkbox]{width:auto;margin:0}
+
+  .mp-hr{display:flex;align-items:center;gap:4px}.mp-hr .mp-h{flex:1}
+  .mp-ga{margin:0;padding:6px 8px;cursor:pointer;display:flex;align-items:center}.mp-ga input{width:18px;height:18px;margin:0}
+  .trf-step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;position:relative;transition:opacity .2s}
+  .trf-step.ok{border-color:#a7f3d0}.trf-step.dim{opacity:.55}
+  .trf-h{display:flex;gap:10px;align-items:center;margin-bottom:10px}.trf-h b{font-size:16px;color:var(--navy)}
+  .trf-n{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+  .trf-step.ok .trf-n{background:#059669}
+  .trf-sub{font-size:12px;color:var(--mute);font-weight:400}
+  .trf-lbl{font-size:13px;color:var(--ink);font-weight:700;margin:12px 0 6px}.trf-lbl a{color:var(--blue);cursor:pointer;font-weight:600;text-decoration:underline;font-size:12px}
+  .trf-in{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;margin-bottom:8px}
+  textarea.trf-in{min-height:70px}
+  .trf-mute{color:var(--mute);font-size:13px}
+  .trf-stores{display:flex;flex-wrap:wrap;gap:8px;max-height:230px;overflow:auto}
+  .trf-store{border:1px solid var(--line);background:#f8fafc;border-radius:12px;padding:8px 12px;cursor:pointer;font-family:inherit;text-align:start;display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--ink);font-weight:700}
+  .trf-store small{font-weight:400;color:var(--mute);font-size:11px}
+  .trf-store.on{background:var(--navy);color:#fff;border-color:var(--navy)}.trf-store.on small{color:#cbd5e1}
+  .trf-ps{display:grid;gap:8px}
+  .trf-p{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;cursor:pointer;font-family:inherit;text-align:start;color:var(--ink)}
+  .trf-p.on{border-color:var(--blue);background:#eef7fd;box-shadow:0 0 0 1px var(--blue) inset}
+  .trf-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+  .trf-pi{flex:1;display:flex;flex-direction:column;gap:2px}.trf-pi small{color:var(--mute);font-size:12px}
+  .trf-lv{font-style:normal;font-size:10px;border-radius:8px;padding:1px 6px;background:#eef2f7}.trf-lv.Gold{background:#fdf3d7;color:#8a5a00}.trf-lv.Silver{background:#eef2f7;color:#475569}.trf-lv.Bronze{background:#f8e5dc;color:#8a3a12}
+  .trf-ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;flex:none}
+  .trf-p.on .trf-ck{background:var(--blue);border-color:var(--blue)}
+  .trf-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .trf-chip{border:1.5px solid var(--line);background:#fff;border-radius:22px;padding:9px 16px;font-weight:800;font-family:inherit;cursor:pointer;font-size:14px;color:var(--navy);direction:ltr}
+  .trf-chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .trf-chip.sk{direction:inherit;color:#92400e;border-color:#fcd34d;background:#fffbeb}.trf-chip.sk.on{background:#d97706;border-color:#d97706;color:#fff}
+  .trf-topic{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:#fbfcfe}
+  .trf-th{display:flex;justify-content:space-between;align-items:center}.trf-th b{font-size:15px;color:var(--navy);direction:ltr}
+  .trf-x{border:0;background:#eef2f7;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--mute);line-height:1}
+  .trf-seg{display:flex;gap:6px}.trf-seg button{flex:1;padding:9px 6px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink)}
+  .trf-seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}.trf-seg small{font-weight:400;opacity:.8}
+  .trf-topic .mp{margin-top:8px}
+  .trf-fs{display:flex;flex-wrap:wrap;gap:6px}
+  .trf-f{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 12px;font-size:13px;font-family:inherit;cursor:pointer;color:var(--ink)}
+  .trf-f.on{background:#e0f2fe;border-color:var(--blue);color:var(--navy);font-weight:700}
+  .trf-weak{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px;margin-bottom:10px;font-size:13px}
+  .trf-weak>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .trf-wk{border:1px dashed #f97316;background:#fff;border-radius:14px;padding:5px 10px;font-size:12px;font-family:inherit;cursor:pointer;color:#9a3412}.trf-wk i{font-style:normal;font-weight:800;direction:ltr;display:inline-block}
+  .trf-pbtn{display:flex;gap:8px}
+  .trf-up{flex:1;border:1.5px dashed var(--blue);border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer;color:var(--blue);font-weight:700;font-size:14px;margin:0;background:#f5fbff}
+  .trf-up.sec{border-color:var(--line);color:var(--ink);background:#fff}.trf-up input{display:none}
+  .trf-ph{position:relative;border-radius:12px;overflow:hidden;max-width:360px}.trf-ph img{width:100%;display:block}
+  .trf-ph .trf-x{position:absolute;top:8px;inset-inline-end:8px;background:rgba(0,0,0,.55);color:#fff}
+  .trf-sum{background:#f8fafc;border-radius:12px;padding:12px;display:grid;gap:8px}
+  .trf-avail{font-weight:700;color:#059669;font-size:14px}.trf-avail.none{color:#b45309}
+  .trf-nq{display:flex;align-items:center;gap:8px;font-size:14px}.trf-nq span{flex:1}
+  .trf-nq button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;font-family:inherit}
+  .trf-nq b{min-width:28px;text-align:center;font-size:18px;color:var(--navy)}
+  .trf-need{color:#b45309;font-size:13px;margin-top:10px}
+  .trf-go{width:100%;margin-top:12px;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#059669,#047857);color:#fff;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 6px 16px rgba(5,150,105,.25)}
+  .trf-go:disabled{background:#cbd5e1;box-shadow:none;cursor:not-allowed}
+  .trf-go.sec{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none;font-size:15px}
+  .trf-err{display:none;background:#fee2e2;color:#dc2626;border-radius:10px;padding:10px;margin-top:10px;font-size:14px}
+  .trf-done{background:#fff;border:1px solid #a7f3d0;border-radius:18px;padding:22px 16px;text-align:center}
+  .trf-big{width:72px;height:72px;border-radius:50%;background:#059669;color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;animation:trfPop .4s ease}
+  @keyframes trfPop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+  .trf-done h3{margin:6px 0;color:var(--navy);font-size:19px}.trf-done p{color:var(--mute);font-size:14px}
+  .trf-dp{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px;text-align:start;display:grid;gap:4px}.trf-dp small{color:var(--mute)}
+  .trf-wa{border:0;background:#16a34a;color:#fff;border-radius:10px;padding:10px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:4px}
+  .trf-dd{position:relative}
+  .trf-ddb{width:100%;display:flex;align-items:center;gap:8px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-family:inherit;font-size:15px;cursor:pointer;color:var(--mute);text-align:start}
+  .trf-ddb span{flex:1}.trf-ddb.set{color:var(--navy);font-weight:800;border-color:var(--blue)}.trf-ddb small{color:var(--mute);font-weight:400}.trf-ddb i{font-style:normal;color:var(--mute)}
+  .trf-dd.open .trf-ddb{border-color:var(--blue)}
+  .trf-ddp{border:1px solid var(--line);border-radius:12px;margin-top:6px;padding:8px;background:#fff;box-shadow:0 10px 24px rgba(11,42,74,.12)}
+  .trf-ddp .trf-in{margin-bottom:6px}
+  .trf-ddl{max-height:260px;overflow:auto;display:grid;gap:2px}
+  .trf-ddi{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:#fff;padding:10px;border-radius:8px;font-family:inherit;font-size:14px;cursor:pointer;color:var(--ink);text-align:start;font-weight:600}
+  .trf-ddi:hover{background:#eef4fb}.trf-ddi.on{background:#e0f2fe}.trf-ddi small{color:var(--mute);font-weight:400;font-size:12px;white-space:nowrap}
+  .mp-h1{font-size:11px;background:#fef3c7;color:#92400e;border-radius:8px;padding:1px 6px;font-weight:700}
+  .mp-n1{font-size:11px;background:#dcfce7;color:#166534;border-radius:8px;padding:1px 6px;font-weight:700}
+  .ds-sec{margin-bottom:18px}.ds-sec h3{display:flex;align-items:center;gap:8px;font-size:15px}
+  .ds-row{display:flex;flex-wrap:wrap;gap:14px}
+  .ds-card{width:176px;border:2px solid var(--line);border-radius:18px;padding:10px;background:transparent;cursor:pointer;font-family:inherit;color:var(--ink);text-align:start;transition:transform .15s,border-color .15s}
+  .ds-card:hover{transform:translateY(-3px)}
+  .ds-card.on{border-color:#0a8bd6;box-shadow:0 0 0 3px rgba(10,139,214,.25)}
+  .ds-card b{display:block;font-size:14px;margin-top:8px}.ds-card small{display:block;color:var(--mute);font-size:11px;line-height:1.5;min-height:32px}
+  .ds-card .ds-act{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:11px}
+  .ds-card .ds-act a{color:#0a8bd6;cursor:pointer;text-decoration:underline}
+  .ds-card .ds-on{color:#059669;font-weight:800}
+  .ph{width:100%;height:250px;border-radius:16px;overflow:hidden;position:relative;border:1px solid rgba(127,127,127,.25);display:flex;flex-direction:column}
+  .ph i{display:block;font-style:normal}
+  .ph .h{height:64px;padding:8px}.ph .h i{height:6px;border-radius:4px;margin-top:5px;width:50%}
+  .ph .b{flex:1;padding:8px;display:flex;flex-direction:column;gap:6px}
+  .ph .c{border-radius:10px;height:34px}.ph .c.big{height:58px}
+  .ph .n{position:absolute;bottom:8px;left:8px;right:8px;height:22px;border-radius:12px}
+  .ph .g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .dk{width:100%;height:130px;border-radius:12px;overflow:hidden;border:1px solid rgba(127,127,127,.25);display:flex;flex-direction:column}
+  .dk .t{height:18px}.dk .tb{display:flex;gap:4px;padding:6px}.dk .tb i{height:10px;width:30px;border-radius:6px;display:block}
+  .dk .bd{flex:1;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:6px}.dk .bd i{border-radius:8px;display:block}
+  .qrseg{display:flex;gap:8px;justify-content:center;margin:6px 0 14px}.qrseg button{padding:9px 22px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800;cursor:pointer;font-family:inherit}
+  .qrseg button.on{background:#0a8bd6;border-color:#0a8bd6;color:#fff}
+  .qrwrap{text-align:center}.qrwrap img{width:min(520px,100%);border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.25);background:#fff}
+  .qract{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}.qract .btn{text-decoration:none;display:inline-block}
+  @media print{.qrwrap img{width:100%;box-shadow:none}#tQr .card>h2,#tQr .card>p{display:none}}
+  .covd summary{cursor:pointer;color:var(--blue);font-size:13px;margin-top:10px}
+</style>
+<style id="thCss"></style>
+</head>
+<body>
+<div class="bar">
+  <div class="group" id="logoGroup"><img src="data:image/png;base64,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" alt="Midea Group"></div>
+  <div class="right">
+    <div class="marks" id="marks"><img class="lm" src="data:image/png;base64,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" alt="Midea"><img class="lt" src="data:image/png;base64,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" alt="Toshiba"></div>
+    <button class="lang" id="langBtn" onclick="toggleLang()">EN</button>
+  </div>
+</div>
+<div class="top"><b data-i="title"></b><span id="who"></span></div>
+<div class="wrap">
+
+<div id="vLogin" class="card" style="max-width:400px;margin:40px auto">
+  <h2 data-i="loginT"></h2>
+  <label data-i="user"></label><input id="uid" class="ltr" autocomplete="username" autocapitalize="none">
+  <label data-i="pin"></label><input id="pin" type="password" class="ltr" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+  <button class="btn" style="margin-top:12px;width:100%" onclick="login()" data-i="enter"></button>
+  <div class="err" id="eLogin"></div>
+</div>
+
+<div id="vPin" class="card hide" style="max-width:400px;margin:40px auto">
+  <h2 data-i="newPinT"></h2>
+  <label data-i="newPin"></label><input id="np1" type="password" class="ltr" maxlength="6">
+  <label data-i="newPin2"></label><input id="np2" type="password" class="ltr" maxlength="6">
+  <button class="btn" style="margin-top:12px;width:100%" onclick="savePin()" data-i="savePin"></button>
+  <div class="err" id="ePin"></div>
+</div>
+
+<div id="vMain" class="hide">
+  <div class="tabs">
+    <button data-t="tQ" data-perm="questions" onclick="tab('tQ')" data-i="tabQ"></button>
+    <button data-t="tT" data-perm="tests" onclick="tab('tT')" data-i="tabT"></button>
+    <button data-t="tTeam" data-perm="team" onclick="tab('tTeam')" data-i="tabTeam"></button>
+    <button data-t="tTr" data-perm="trainings" onclick="tab('tTr')" data-i="tabTr"></button>
+    <button data-t="tR" data-perm="results" onclick="tab('tR')" data-i="tabR"></button>
+    <button data-t="tMd" data-perm="models" onclick="tab('tMd')" data-i="tabMd"></button>
+    <button data-t="tQr" data-perm="qr" onclick="tab('tQr')">QR</button>
+    <button data-t="tDs" data-perm="themes" onclick="tab('tDs')" data-i="tabDs"></button>
+    <button data-perm="app" onclick="openApp()" data-i="openApp"></button>
+    <button onclick="logout()" data-i="logout"></button>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div id="tQ" class="hide">
+    <div class="card">
+      <h2 id="fTitle"></h2>
+      <input type="hidden" id="qQID">
+      <div class="grid">
+        <div><label data-i="brand"></label><select id="qBrand" onchange="fillModelList()"></select></div>
+        <div><label>PD</label><select id="qPD" onchange="fillModelList(); renderFeat()"></select></div>
+        <div><label data-i="category"></label><select id="qCategory" onchange="catPicked()"></select>
+          <div class="newcat hide" id="newCatBox" style="margin-top:6px"><input id="qCategoryNew" dir="auto" data-ph="newCatPh"></div></div>
+        <div><label data-i="model"></label><select id="qModel" dir="ltr" onchange="modelPicked()"></select></div>
+        <div class="hide"><label data-i="type"></label><select id="qType"></select></div>
+        <div><label data-i="difficulty"></label><select id="qDifficulty"></select></div>
+      </div>
+      <div class="g2" style="margin-top:10px">
+        <div class="langcol" dir="ltr"><h3>English</h3>
+          <label>Question</label><textarea id="qQuestionEN" dir="ltr"></textarea>
+          <label>A</label><input id="qA_EN" dir="ltr"><label>B</label><input id="qB_EN" dir="ltr">
+          <label>C</label><input id="qC_EN" dir="ltr"><label>D</label><input id="qD_EN" dir="ltr">
+        </div>
+        <div class="langcol" dir="rtl"><h3>عربي</h3>
+          <label>السؤال</label><textarea id="qQuestionAR" dir="rtl"></textarea>
+          <label>A</label><input id="qA_AR" dir="rtl"><label>B</label><input id="qB_AR" dir="rtl">
+          <label>C</label><input id="qC_AR" dir="rtl"><label>D</label><input id="qD_AR" dir="rtl">
+        </div>
+      </div>
+      <div class="grid" style="margin-top:6px">
+        <div><label data-i="correct"></label><select id="qCorrect"><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+      </div>
+      <label data-i="featL"></label><div class="fchips" id="qFeat"></div>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn" onclick="saveQ()" data-i="save"></button>
+        <button class="btn sec" onclick="resetQ()" data-i="new"></button>
+      </div>
+      <p class="muted" id="pdNote"></p>
+      <div class="err" id="eQ"></div><div class="msg" id="mQ"></div>
+    </div>
+
+    <div class="card">
+      <h2 data-i="bulkT"></h2>
+      <p class="muted ltr">Brand | PD | Category | Model | Type | Difficulty | QuestionEN | QuestionAR | A_EN | A_AR | B_EN | B_AR | C_EN | C_AR | D_EN | D_AR | Correct | Features (optional, e.g. Capacity & Specs, Smart App)</p>
+      <textarea id="bulk" dir="auto" data-ph="bulkPh"></textarea>
+      <button class="btn" style="margin-top:8px" onclick="bulk()" data-i="add"></button>
+      <div class="err" id="eB"></div><div class="msg" id="mB"></div>
+    </div>
+
+    <div class="card" id="covCard"><h2 data-i="covT"></h2><p class="muted" data-i="covHelp"></p><div id="cov"></div></div>
+
+    <div class="card">
+      <h2 data-i="bank"></h2>
+      <div class="grid">
+        <div><label data-i="brand"></label><select id="fBr" onchange="renderQs()"></select></div>
+        <div><label>PD</label><select id="fPD" onchange="renderQs()"></select></div>
+        <div class="hide"><label data-i="type"></label><select id="fTy" onchange="renderQs()"></select></div>
+        <div><label data-i="featF"></label><select id="fFe" onchange="renderQs()"></select></div>
+        <div><label data-i="status"></label><select id="fSt" onchange="renderQs()"></select></div>
+        <div><label data-i="search"></label><input id="fTx" oninput="renderQs()" dir="auto"></div>
+      </div>
+      <p class="muted" id="qCount"></p>
+      <div class="scroll"><table><thead><tr><th>QID</th><th data-i="brand"></th><th>PD</th><th data-i="model"></th><th data-i="featF"></th><th data-i="question"></th><th data-i="correct"></th><th data-i="source"></th><th data-i="status"></th><th></th></tr></thead><tbody id="qBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- TESTS -->
+  <div id="tT" class="hide">
+    <div class="card">
+      <h2 data-i="builderT"></h2>
+      <p class="muted" data-i="builderHelp"></p>
+      <div class="grid">
+        <div><label data-i="tTitle"></label><input id="tTitle" dir="auto"></div>
+        <div><label data-i="kindL"></label><select id="tKind"></select></div>
+        <div><label data-i="month"></label><input id="tMonth" type="month"></div>
+        <div><label data-i="brand"></label><select id="tBrand"></select></div>
+      </div>
+      <label style="margin-top:10px">PD <span class="muted" data-i="pdPick"></span></label>
+      <div class="pdgrid" id="tPdGrid"></div>
+      <div class="grid" style="margin-top:6px">
+        <div><label data-i="timeL"></label><input id="tTime" type="number" min="0"></div>
+        <div><label data-i="passM"></label><input id="tPass" type="number" min="1" max="100"></div>
+        <div><label data-i="openD"></label><input id="tOpen" type="date"></div>
+        <div><label data-i="closeD"></label><input id="tClose" type="date"></div>
+      </div>
+      <label style="margin-top:10px" data-i="regionsL"></label>
+      <div class="regs" id="tRegs"></div>
+      <label data-i="assigned"></label>
+      <div class="pp" id="ppBox"><div class="pp-tags" id="ppTags"></div>
+        <input id="ppQ" data-ph="ppPh" dir="auto" autocomplete="off" oninput="ppRender()" onfocus="ppRender()">
+        <div class="pp-list hide" id="ppList"></div></div>
+      <input id="tAssigned" type="hidden">
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" onclick="suggest()" data-i="suggestB"></button>
+      </div>
+      <div class="err" id="eT"></div><div class="msg" id="mT"></div>
+    </div>
+    <div id="draft" class="hide">
+      <div class="card" style="padding-bottom:0">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <h2 style="margin:0" data-i="draftT"></h2>
+          <div class="muted" id="dSum"></div>
+        </div>
+        <div class="err" id="eD"></div>
+        <div id="dList" style="margin-top:12px"></div>
+        <details style="margin:6px 0 12px"><summary style="cursor:pointer;font-weight:700" data-i="addFromBank"></summary>
+          <input id="poolQ" dir="auto" data-ph="poolPh" oninput="renderPool()" style="margin-top:8px">
+          <div class="poolbox" id="poolBox"></div>
+        </details>
+        <div class="sticky">
+          <button class="btn" onclick="publish()" data-i="publish"></button>
+          <button class="btn sec" onclick="suggest()" data-i="resuggest"></button>
+          <span class="muted" id="dSum2"></span>
+        </div>
+      </div>
+    </div>
+    <div id="pubOk"></div>
+    <div class="card scroll">
+      <h2 data-i="testsList"></h2>
+      <table><thead><tr><th>TestID</th><th data-i="kindL"></th><th data-i="brand"></th><th data-i="month"></th><th data-i="tTitle"></th><th>PDs</th><th data-i="numQ"></th><th data-i="timeS"></th><th data-i="passS"></th><th data-i="period"></th><th data-i="status"></th><th></th></tr></thead><tbody id="tBody"></tbody></table>
+      <div id="tView"></div>
+    </div>
+  </div>
+
+  <!-- TEAM -->
+  <div id="tTeam" class="hide"><div id="teamOut"></div></div>
+
+  <!-- RESULTS -->
+  <div id="tR" class="hide">
+    <div class="card noprint"><div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap">
+      <div><label data-i="month"></label><input id="rMonth" type="month"></div>
+      <button class="btn" onclick="loadResults()" data-i="show"></button></div></div>
+    <div id="rOut"></div>
+  </div>
+
+  <!-- TRAININGS -->
+  <div id="tTr" class="hide">
+    <div class="tw" id="trCreate">
+      <div class="trwrap"><div id="trfWeb"></div></div>
+      <div class="card"><h2 data-i="myTr"></h2><div id="trMine"></div></div>
+    </div>
+    <div class="card noprint"><div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap">
+      <div><label data-i="month"></label><input id="trMonth" type="month"></div>
+      <button class="btn" onclick="loadResults(true)" data-i="show"></button></div></div>
+    <div id="trOut"></div>
+  </div>
+
+  <!-- MODELS -->
+  <div id="tMd" class="hide">
+    <div class="card">
+      <h2 data-i="mdT"></h2>
+      <p class="muted" data-i="mdHelp"></p>
+      <div class="mdlegend" id="mdLegend"></div>
+      <div class="grid" style="margin-top:10px">
+        <div><label data-i="brand"></label><select id="mBr" onchange="renderMd()"></select></div>
+        <div><label>PD</label><select id="mPd" onchange="renderMd(true)"></select></div>
+        <div><label data-i="subCat"></label><select id="mTy" onchange="renderMd()"></select></div>
+        <div><label data-i="status"></label><select id="mSt" onchange="renderMd()"></select></div>
+        <div><label data-i="search"></label><input id="mTx" oninput="renderMd()" dir="ltr"></div>
+      </div>
+      <div class="mdkpi" id="mdKpi"></div>
+    </div>
+    <div class="card">
+      <div class="mdbar"><label class="mdall"><input type="checkbox" id="mAll" onchange="mdAll(this.checked)"><span id="mSel"></span></label>
+        <span class="muted" data-i="setTo"></span><span id="mdBtns"></span></div>
+      <div class="scroll"><table class="mdt"><thead><tr><th></th><th data-i="model"></th><th data-i="brand"></th><th>PD</th><th data-i="subCat"></th><th data-i="category"></th><th data-i="qCnt"></th><th data-i="status"></th></tr></thead><tbody id="mdBody"></tbody></table></div>
+      <div class="err" id="eMd"></div><div class="msg" id="mMd"></div>
+    </div>
+  </div>
+
+  <!-- QR -->
+  <div id="tDs" class="hide">
+    <div class="card">
+      <h2 data-i="dsT"></h2><p class="muted" data-i="dsHelp"></p>
+      <div id="dsBody"></div>
+      <div class="err" id="eDs"></div><div class="msg" id="mDs"></div>
+    </div>
+  </div>
+
+  <div id="tQr" class="hide">
+    <div class="card">
+      <h2 data-i="qrT"></h2>
+      <p class="muted" data-i="qrHelp"></p>
+      <div class="qrseg noprint" id="qrSeg">
+        <button data-b="toshiba" onclick="qrBrand('toshiba')">TOSHIBA</button>
+        <button data-b="midea" onclick="qrBrand('midea')">Midea</button>
+        <button data-b="group" onclick="qrBrand('group')" data-i="qrAll"></button>
+      </div>
+      <div class="qrwrap"><img id="qrCard" alt="QR"><div id="qr" style="display:none"></div></div>
+      <div class="qract noprint">
+        <button class="btn" id="qrShare" onclick="qrShare()" data-i="qrShareB"></button>
+        <a class="btn sec" id="qrDl" download="Promoter_Tests_QR.png" data-i="qrDlB"></a>
+        <button class="btn sec" onclick="qrCopy()" data-i="qrCopyB"></button>
+        <button class="btn sec" onclick="window.print()" data-i="print"></button>
+      </div>
+      <p class="ltr muted" id="qrUrl" style="word-break:break-all;text-align:center"></p>
+      <div class="msg" id="mQr"></div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="loading" id="loading"></div>
+
+<script>
+// ---------- grouped model picker (shared by the app and the web panel) ----------
+// MP.init(rootId, {models:[{m,brand,d,t,c}], brand:'Toshiba'|'Midea'|'', lang:()=>'ar'|'en'})  •  MP.get(rootId) -> [model codes]
+const MP = (() => {
+  const st = {};
+  const TXT = {
+    ar:{all:'الكل', search:'ابحث بكود الموديل', none:'لم يتم اختيار موديل بعد', sel:n=>`تم اختيار ${n}`, clear:'مسح', disc:'متوقف', other:'أخرى', empty:'لا توجد موديلات لهذا الـ PD', noMatch:'لا توجد نتائج', picked:n=>`${n} مختار`, grpAll:'تحديد المجموعة', nw:'جديد'},
+    en:{all:'All', search:'Search model code', none:'No model selected yet', sel:n=>`${n} selected`, clear:'Clear', disc:'Disc.', other:'Other', empty:'No models for this PD', noMatch:'No match', picked:n=>`${n} selected`, grpAll:'Select group', nw:'New'}
+  };
+  const e = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const L = id => TXT[(st[id].lang && st[id].lang()) === 'en' ? 'en' : 'ar'];
+  function init(id, o){
+    const prev = st[id];
+    st[id] = { models: o.models || [], brand: o.brand || '', q: '', sel: prev && o.keep ? prev.sel : new Set(), open: new Set(), lang: o.lang, onChange: o.onChange };
+    const brands = [...new Set(st[id].models.map(x => x.brand).filter(Boolean))];
+    if (st[id].brand && !brands.some(b => b.toLowerCase() === st[id].brand.toLowerCase())) st[id].brand = '';
+    render(id);
+  }
+  function list(id){
+    const s = st[id], b = s.brand.toLowerCase(), q = s.q.toLowerCase();
+    return s.models.filter(x => (!b || !x.brand || x.brand.toLowerCase() === b) && (!q || x.m.toLowerCase().includes(q)));
+  }
+  function groups(id){
+    const t = L(id), items = list(id), g = {};
+    items.forEach(x => { const k = x.t || t.other; (g[k] = g[k] || []).push(x); });
+    return g;
+  }
+  function render(id){
+    const s = st[id], root = document.getElementById(id); if(!root) return;
+    const t = L(id), brands = [...new Set(s.models.map(x => x.brand).filter(Boolean))].sort();
+    const gr = groups(id);
+    const keys = Object.keys(gr).sort((a, b) => gr[b].length - gr[a].length || a.localeCompare(b));
+    const autoOpen = s.q || keys.length === 1;
+    const all = [...s.sel], tags = all.slice(0, 6).map(m => `<span class="mp-tag">${e(m)}<b onclick="MP.toggle('${id}','${e(m)}')">×</b></span>`).join('') + (all.length > 6 ? `<span class="mp-tag">+${all.length - 6}</span>` : '');
+    root.innerHTML = `
+      ${brands.length > 1 ? `<div class="mp-seg">${['', ...brands].map(b => `<button type="button" class="${s.brand.toLowerCase()===b.toLowerCase()?'on':''}" onclick="MP.brand('${id}','${e(b)}')">${b ? e(b) : t.all}</button>`).join('')}</div>` : ''}
+      <input class="mp-q" dir="ltr" placeholder="${t.search}" value="${e(s.q)}" oninput="MP.search('${id}',this.value)">
+      <div class="mp-sel">${s.sel.size ? `<div class="mp-tags">${tags}</div><div class="mp-cnt">${t.sel(s.sel.size)} • <a onclick="MP.clear('${id}')">${t.clear}</a></div>` : `<span class="mp-muted">${t.none}</span>`}</div>
+      <div class="mp-groups">${!s.models.length ? `<div class="mp-muted">${t.empty}</div>` : !keys.length ? `<div class="mp-muted">${t.noMatch}</div>` :
+        keys.map(k => {
+          const rows = gr[k].slice().sort((a, b) => (a.d - b.d) || ((b.h||0) - (a.h||0)) || ((b.n||0) - (a.n||0)) || a.m.localeCompare(b.m));
+          const n = rows.filter(x => s.sel.has(x.m)).length, open = autoOpen || s.open.has(k), full = n === rows.length;
+          return `<div class="mp-g ${open?'open':''}"><div class="mp-hr"><button type="button" class="mp-h" onclick="MP.fold('${id}','${e(k)}')">
+              <span class="mp-ar">${open?'▾':'▸'}</span><span class="mp-tn">${e(k)}</span><span class="mp-n">${rows.length}</span>${n?`<span class="mp-p">${t.picked(n)}</span>`:''}</button>
+              <label class="mp-ga" title="${t.grpAll}"><input type="checkbox" ${full?'checked':''} onchange="MP.group('${id}','${e(k)}',this.checked)"></label></div>
+            <div class="mp-list">${rows.map(x => `<label class="mp-row ${x.d?'disc':''} ${s.sel.has(x.m)?'on':''}"><input type="checkbox" ${s.sel.has(x.m)?'checked':''} onchange="MP.toggle('${id}','${e(x.m)}')">
+              <span class="mp-code">${e(x.m)}</span>${brands.length>1 && !s.brand ? `<span class="mp-b">${e(x.brand)}</span>` : ''}${x.h?`<span class="mp-h1">★ Hero</span>`:''}${x.n?`<span class="mp-n1">${t.nw}</span>`:''}${x.d?`<span class="mp-d">${t.disc}</span>`:''}</label>`).join('')}</div></div>`;
+        }).join('')}</div>`;
+    const qi = root.querySelector('.mp-q'); if (s._focus) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); s._focus = false; }
+  }
+  const changed = id => { render(id); if (st[id].onChange) st[id].onChange(id); };
+  return {
+    init, has: id => !!st[id], drop: id => { delete st[id]; }, get: id => st[id] ? [...st[id].sel] : [],
+    toggle(id, m){ const s = st[id]; s.sel.has(m) ? s.sel.delete(m) : s.sel.add(m); changed(id); },
+    group(id, k, on){ (groups(id)[k] || []).forEach(x => on ? st[id].sel.add(x.m) : st[id].sel.delete(x.m)); st[id].open.add(k); changed(id); },
+    brand(id, b){ st[id].brand = b; render(id); },
+    search(id, v){ st[id].q = v.trim(); st[id]._focus = true; render(id); },
+    fold(id, k){ const o = st[id].open; o.has(k) ? o.delete(k) : o.add(k); render(id); },
+    clear(id){ st[id].sel.clear(); changed(id); },
+    refresh(id){ if (st[id]) render(id); }
+  };
+})();
+// ---------- on-site training wizard (shared by the app and the web panel) ----------
+// TRF.init(rootId, {data: supHome(), call:(fn,...a)=>Promise, cred:()=>cred, lang:()=>'ar'|'en', onDone:(res)=>{}})
+const TRF = (() => {
+  const TX = {
+    ar:{s1:'المتجر', s1h:'اختر المتجر الذي تزوره الآن', storePh:'ابحث باسم المتجر أو المروج أو المنطقة', pickStore:'— اختر المتجر —', promN:'مروج', noMatch:'لا توجد نتائج', prom:'المروج', promH:'اختر المروج (أو أكثر) الذي تم تدريبه',
+      selAll:'اختيار الكل', s2:'محتوى التدريب', s2h:'اختر القسم (PD) الذي دربت عليه، أو مهارات البيع', skills:'مهارات البيع',
+      scope:'نطاق التدريب', allPd:n=>`كل موديلات ${n}`, someModels:'موديلات محددة', feats:'الخصائص التي ركزت عليها (اختياري)', featsHint:'بدون اختيار = كل الخصائص',
+      weak:'نقاط ضعف المروج (من نتائجه)', weakAdd:'اضغط لإضافتها للتدريب', s3:'الصورة والملاحظات', photo:'صورة أثناء التدريب', cam:'التقاط صورة', gal:'رفع من الجهاز',
+      rmPhoto:'حذف الصورة', notes:'ملاحظات المشرف (اختياري)', notesPh:'ما الذي تم التركيز عليه؟ ملاحظات على أداء المروج…', s4:'إنهاء الزيارة',
+      numQ:'عدد أسئلة الاختبار', avail:n=>`${n} سؤال متاح في البنك لهذا التدريب`, availNone:'لا توجد أسئلة في البنك لما تم اختياره بعد — سيُسجل التدريب بدون اختبار',
+      auto:(a,b)=>`بعد الإنهاء يختار النظام الأسئلة تلقائياً ويرسل الاختبار للمروج بعد ${a}–${b} دقيقة`, finish:'إنهاء التدريب والزيارة',
+      need1:'اختر المتجر والمروج', need2:'اختر القسم (PD) أو مهارات البيع', needM:pd=>`اختر موديل واحد على الأقل في ${pd} أو اختر "كل الموديلات"`,
+      done:'تم تسجيل التدريب الميداني', doneSub:(n,a,b)=>`سيصل للمروج اختبار من ${n} أسئلة تلقائياً خلال ${a}–${b} دقيقة.`, noQuiz:'تم تسجيل التدريب (لا توجد أسئلة في البنك لهذا المحتوى بعد).',
+     
+      again:'تسجيل تدريب جديد', last:d=>`آخر تدريب: ${d}`, never:'لم يتدرب بعد', lvl:{Gold:'ذهبي',Silver:'فضي',Bronze:'برونزي'}, noStores:'لا يوجد مروجون في نطاقك',
+      models:'موديل', photoErr:'تعذر قراءة الصورة', sending:'جارٍ رفع الصورة وحفظ التدريب…', pickStore:'اختر المتجر أولاً'},
+    en:{s1:'Store', s1h:'Choose the store you are visiting', storePh:'Search store, promoter or region', pickStore:'— choose the store —', promN:'promoters', noMatch:'No match', prom:'Promoter', promH:'Choose the promoter(s) you trained',
+      selAll:'Select all', s2:'Training content', s2h:'Choose the PD you trained on, or selling skills', skills:'Selling skills',
+      scope:'Training scope', allPd:n=>`All ${n} models`, someModels:'Specific models', feats:'Features you focused on (optional)', featsHint:'None selected = all features',
+      weak:'Promoter weak points (from results)', weakAdd:'Tap to add to the training', s3:'Photo & notes', photo:'Photo during the training', cam:'Take photo', gal:'Upload',
+      rmPhoto:'Remove photo', notes:'Supervisor notes (optional)', notesPh:'What did you focus on? Notes on the promoter…', s4:'Finish the visit',
+      numQ:'Quiz questions', avail:n=>`${n} questions available in the bank for this training`, availNone:'No bank questions for this selection yet — the training is logged without a quiz',
+      auto:(a,b)=>`After you finish, the system picks the questions and sends the quiz to the promoter ${a}–${b} min later`, finish:'Finish training & visit',
+      need1:'Choose the store and the promoter', need2:'Choose a PD or selling skills', needM:pd=>`Choose at least one ${pd} model or "All models"`,
+      done:'On-site training logged', doneSub:(n,a,b)=>`A ${n}-question quiz will reach the promoter automatically in ${a}–${b} minutes.`, noQuiz:'Training logged (no bank questions for this content yet).',
+     
+      again:'Log another training', last:d=>`Last training: ${d}`, never:'Not trained yet', lvl:{Gold:'Gold',Silver:'Silver',Bronze:'Bronze'}, noStores:'No promoters in your scope',
+      models:'models', photoErr:'Could not read the photo', sending:'Uploading the photo and saving…', pickStore:'Choose the store first'}
+  };
+  let R = null;   // single instance per page
+  const e = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const L = () => TX[R.o.lang && R.o.lang() === 'en' ? 'en' : 'ar'];
+  const isAr = () => !(R.o.lang && R.o.lang() === 'en');
+  const pct = v => v==null ? '–' : Math.round(v*100) + '%';
+  const fName = (pd, f) => { const x = (R.d.features||[]).find(y => y.pd === pd && y.f === f); return x ? (isAr() ? x.ar : x.f) : f; };
+  const featsOf = pd => (R.d.features||[]).filter(x => x.pd === pd && x.f.toLowerCase() !== 'selling skills');
+  const pdsAll = () => R.d.pds || (R.d.lists && R.d.lists.PD) || [];
+
+  function fresh(){ return {store:'', sq:'', sel:new Set(), topics:{}, skills:false, notes:'', photo:null, numQ:R.d.defaults.numQ || 5, done:null}; }
+  function init(id, o){
+    const keep = R && R.id === id ? R.s : null;
+    R = {id, o, d:o.data, s: keep && !keep.done ? keep : null};
+    if(!R.s) R.s = fresh();
+    const root = document.getElementById(id);
+    if(!root._trf){ root._trf = 1; root.addEventListener('click', onClick); root.addEventListener('input', onInput); root.addEventListener('change', onChange); }
+    render();
+  }
+  const promoters = () => (R.d.promoters||[]).filter(p => (p.store||'-') === R.s.store);
+  const selP = () => (R.d.promoters||[]).filter(p => R.s.sel.has(p.id));
+  const brand = () => { const b = [...new Set(selP().map(p => (p.brand||'').toLowerCase()))]; return b.length === 1 ? b[0] : ''; };
+  const okB = q => !brand() || !q.b || q.b.toLowerCase() === brand();
+  const isSk = q => (q.f||[]).some(f => f.toLowerCase() === 'selling skills');
+
+  function avail(){
+    const used = new Set(), qi = R.d.qIndex || [];
+    Object.keys(R.s.topics).forEach(pd => {
+      const t = R.s.topics[pd], fs = [...t.feats].map(x => x.toLowerCase()), ms = t.mode === 'models' ? MP.get(mpId(pd)).map(x => x.toLowerCase()) : [];
+      qi.filter(q => q.pd === pd && okB(q) && !isSk(q) && (!fs.length || q.f.some(f => fs.includes(f.toLowerCase()))) &&
+        (!ms.length || q.m.some(m => ms.includes(m.toLowerCase())) || !q.m.length)).forEach(q => used.add(q.id));
+    });
+    if(R.s.skills){ const tp = Object.keys(R.s.topics); qi.filter(q => okB(q) && isSk(q) && (!tp.length || tp.includes(q.pd))).forEach(q => used.add(q.id)); }
+    return used.size;
+  }
+  const mpId = pd => R.id + '-mp-' + pd;
+  function valid(){
+    const t = L();
+    if(!R.s.store || !R.s.sel.size) return t.need1;
+    const pds = Object.keys(R.s.topics);
+    if(!pds.length && !R.s.skills) return t.need2;
+    const bad = pds.find(pd => R.s.topics[pd].mode === 'models' && !MP.get(mpId(pd)).length);
+    if(bad) return t.needM(bad);
+    return '';
+  }
+
+  function render(){
+    const root = document.getElementById(R.id); if(!root) return;
+    const t = L(), s = R.s;
+    if(s.done){ root.innerHTML = doneHtml(); return; }
+    const q = s.sq.trim().toLowerCase();
+    const stores = (R.d.stores||[]).filter(x => !q || (x.store + ' ' + x.region + ' ' + (R.d.promoters||[]).filter(p => (p.store||'-') === x.store).map(p => p.name + ' ' + p.id).join(' ')).toLowerCase().includes(q));
+    const ps = promoters(), pds = pdsAll(), sp = selP();
+    const st1 = s.store && s.sel.size, st2 = Object.keys(s.topics).length || s.skills, st3 = !!(s.photo || s.notes.trim());
+    const weak = []; sp.forEach(p => (p.weakF||[]).forEach(w => { if(!weak.some(x => x.pd===w.pd && x.f===w.f)) weak.push(w); }));
+    const n = avail(), err = valid();
+    root.innerHTML = `
+    <div class="trf-step ${st1?'ok':''}"><div class="trf-h"><span class="trf-n">${st1?'✓':'1'}</span><div><b>${t.s1}</b><div class="trf-sub">${t.s1h}</div></div></div>
+      <div class="trf-dd ${s.dd?'open':''}"><button type="button" class="trf-ddb ${s.store?'set':''}" data-act="dd"><span dir="auto">${s.store ? e(s.store) : t.pickStore}</span>${s.store ? `<small>${e((R.d.stores||[]).find(x => x.store===s.store)?.region||'')}</small>` : ''}<i>▾</i></button>
+        ${s.dd ? `<div class="trf-ddp"><input class="trf-in" data-in="sq" placeholder="${t.storePh}" value="${e(s.sq)}" dir="auto">
+          <div class="trf-ddl">${stores.map(x => `<button type="button" class="trf-ddi ${s.store===x.store?'on':''}" data-act="store" data-v="${e(x.store)}"><span dir="auto">${e(x.store)}</span><small>${e(x.region)} • ${x.n} ${t.promN}</small></button>`).join('') || `<div class="trf-mute">${(R.d.stores||[]).length ? t.noMatch : t.noStores}</div>`}</div></div>` : ''}</div>
+      ${s.store ? `<div class="trf-lbl">${t.prom} <span class="trf-sub">${t.promH}</span>${ps.length>1?` <a data-act="selall">${t.selAll}</a>`:''}</div>
+        <div class="trf-ps">${ps.map(p => `<button type="button" class="trf-p ${s.sel.has(p.id)?'on':''}" data-act="prom" data-v="${e(p.id)}">
+          <span class="trf-av">${e((p.name||'?').trim().charAt(0))}</span><span class="trf-pi"><b dir="auto">${e(p.name)}</b>
+          <small>${[p.brand?e(p.brand):'', p.acc==null?'':pct(p.acc)+(p.level?` <i class="trf-lv ${e(p.level)}">${e(t.lvl[p.level]||p.level)}</i>`:''), p.lastTr?e(t.last(p.lastTr)):t.never].filter(Boolean).join(' • ')}</small></span>
+          <span class="trf-ck">${s.sel.has(p.id)?'✓':''}</span></button>`).join('')}</div>` : ''}
+    </div>
+
+    <div class="trf-step ${st2?'ok':''} ${st1?'':'dim'}"><div class="trf-h"><span class="trf-n">${st2?'✓':'2'}</span><div><b>${t.s2}</b><div class="trf-sub">${t.s2h}</div></div></div>
+      ${weak.length ? `<div class="trf-weak"><b>${t.weak}</b> <span class="trf-sub">${t.weakAdd}</span><div>${weak.map(w => `<button type="button" class="trf-wk" data-act="weak" data-pd="${e(w.pd)}" data-f="${e(w.f)}">${e(w.pd)} • ${e(fName(w.pd, w.f))} <i>${pct(w.acc)}</i></button>`).join('')}</div></div>` : ''}
+      <div class="trf-chips">${pds.map(pd => `<button type="button" class="trf-chip ${s.topics[pd]?'on':''}" data-act="pd" data-v="${e(pd)}">${e(pd)}</button>`).join('')}
+        <button type="button" class="trf-chip sk ${s.skills?'on':''}" data-act="skills">★ ${t.skills}</button></div>
+      ${Object.keys(s.topics).map(pd => { const tp = s.topics[pd], fs = featsOf(pd), nm = ((R.d.models||{})[pd]||[]).length;
+        return `<div class="trf-topic"><div class="trf-th"><b>${e(pd)}</b><button type="button" class="trf-x" data-act="pd" data-v="${e(pd)}">×</button></div>
+          <div class="trf-lbl">${t.scope}</div>
+          <div class="trf-seg"><button type="button" class="${tp.mode==='all'?'on':''}" data-act="mode" data-pd="${e(pd)}" data-v="all">${t.allPd(pd)}${nm?` <small>(${nm})</small>`:''}</button>
+            <button type="button" class="${tp.mode==='models'?'on':''}" data-act="mode" data-pd="${e(pd)}" data-v="models">${t.someModels}</button></div>
+          ${tp.mode==='models' ? `<div class="mp" id="${mpId(pd)}"></div>` : ''}
+          ${fs.length ? `<div class="trf-lbl">${t.feats} <span class="trf-sub">${t.featsHint}</span></div>
+            <div class="trf-fs">${fs.map(f => `<button type="button" class="trf-f ${tp.feats.has(f.f)?'on':''}" data-act="feat" data-pd="${e(pd)}" data-v="${e(f.f)}">${e(isAr()?f.ar:f.f)}</button>`).join('')}</div>` : ''}
+        </div>`; }).join('')}
+    </div>
+
+    <div class="trf-step ${st3?'ok':''} ${st2?'':'dim'}"><div class="trf-h"><span class="trf-n">${st3?'✓':'3'}</span><div><b>${t.s3}</b></div></div>
+      <div class="trf-lbl">${t.photo}</div>
+      ${s.photo ? `<div class="trf-ph"><img src="${s.photo}" alt=""><button type="button" class="trf-x" data-act="rmphoto" title="${t.rmPhoto}">×</button></div>` :
+        `<div class="trf-pbtn"><label class="trf-up">📷 ${t.cam}<input type="file" accept="image/*" capture="environment" data-in="photo"></label>
+          <label class="trf-up sec">🖼️ ${t.gal}<input type="file" accept="image/*" data-in="photo"></label></div>`}
+      <div class="trf-lbl">${t.notes}</div><textarea class="trf-in" data-in="notes" placeholder="${t.notesPh}" dir="auto">${e(s.notes)}</textarea>
+    </div>
+
+    <div class="trf-step trf-fin ${err?'':'ok'}"><div class="trf-h"><span class="trf-n">4</span><div><b>${t.s4}</b></div></div>
+      <div class="trf-sum">
+        <div class="trf-avail ${n?'':'none'}">${(st2 && st1) ? (n ? t.avail(n) : t.availNone) : ''}</div>
+        <div class="trf-nq"><span>${t.numQ}</span><button type="button" data-act="nq" data-v="-1">−</button><b>${s.numQ}</b><button type="button" data-act="nq" data-v="1">+</button></div>
+        <div class="trf-sub">⏱ ${t.auto(R.d.defaults.delayMin||20, R.d.defaults.delayMax||60)}</div>
+      </div>
+      ${err ? `<div class="trf-need">${e(err)}</div>` : ''}
+      <button type="button" class="trf-go" data-act="finish" ${err?'disabled':''}>✓ ${t.finish}</button>
+      <div class="trf-err" id="${R.id}-err"></div>
+    </div>`;
+    Object.keys(s.topics).forEach(pd => { if(s.topics[pd].mode === 'models'){
+      const id = mpId(pd), first = !MP.has(id);
+      if(first) MP.init(id, {models:(R.d.models||{})[pd]||[], brand: brand(), lang: R.o.lang, onChange: soft}); else MP.refresh(id); } });
+  }
+  // light refresh after a model tick: only the summary / finish state
+  function soft(){ const root = document.getElementById(R.id); if(!root) return;
+    const n = avail(), err = valid(), t = L(), a = root.querySelector('.trf-avail'), go = root.querySelector('.trf-go'), need = root.querySelector('.trf-need');
+    if(a){ a.textContent = n ? t.avail(n) : t.availNone; a.classList.toggle('none', !n); }
+    if(go) go.disabled = !!err;
+    if(need) need.textContent = err; else if(err && go) go.insertAdjacentHTML('beforebegin', `<div class="trf-need">${e(err)}</div>`);
+    if(!err && need) need.remove();
+  }
+  function doneHtml(){
+    const t = L(), r = R.s.done, link = (R.d.appUrl||'').split('?')[0];
+    const q = r.numQ;
+    return `<div class="trf-done"><div class="trf-big">✓</div><h3>${t.done}</h3>
+      <p>${q ? t.doneSub(q, r.delayMin, r.delayMax) : t.noQuiz}</p>
+      ${r.trainings.map(x => `<div class="trf-dp"><b dir="auto">${e(x.name)}</b><small dir="auto">${e(x.store)} • ${e(x.pd||'')}${x.skills?' • '+t.skills:''}</small>
+</div>`).join('')}
+      <button type="button" class="trf-go sec" data-act="again">${t.again}</button></div>`;
+  }
+
+  function onClick(ev){
+    const b = ev.target.closest('[data-act]'); if(!b || !R) return;
+    const a = b.dataset.act, s = R.s, v = b.dataset.v;
+    if(a === 'dd'){ s.dd = !s.dd; s.sq = ''; render(); if(s.dd){ const i = document.querySelector(`#${R.id} [data-in=sq]`); if(i) i.focus(); } return; }
+    else if(a === 'store'){ s.dd = false; if(s.store !== v){ s.store = v; s.sel = new Set(); const ps = promoters(); if(ps.length === 1) s.sel.add(ps[0].id); resetMp(); } }
+    else if(a === 'prom'){ s.sel.has(v) ? s.sel.delete(v) : s.sel.add(v); resetMp(); }
+    else if(a === 'selall'){ const ps = promoters(); const all = ps.every(p => s.sel.has(p.id)); ps.forEach(p => all ? s.sel.delete(p.id) : s.sel.add(p.id)); resetMp(); }
+    else if(a === 'pd'){ if(s.topics[v]) delete s.topics[v]; else s.topics[v] = {mode:'all', feats:new Set()}; }
+    else if(a === 'skills') s.skills = !s.skills;
+    else if(a === 'mode'){ s.topics[b.dataset.pd].mode = v; }
+    else if(a === 'feat'){ const f = s.topics[b.dataset.pd].feats; f.has(v) ? f.delete(v) : f.add(v); }
+    else if(a === 'weak'){ const pd = b.dataset.pd, f = b.dataset.f;
+      if(f.toLowerCase() === 'selling skills') s.skills = true;
+      else { s.topics[pd] = s.topics[pd] || {mode:'all', feats:new Set()}; s.topics[pd].feats.add(f); } }
+    else if(a === 'rmphoto') s.photo = null;
+    else if(a === 'nq'){ s.numQ = Math.max(3, Math.min(20, s.numQ + Number(v))); }
+    else if(a === 'finish') return finish();
+    else if(a === 'again'){ R.s = fresh(); resetMp(); }
+    else return;
+    render();
+  }
+  function resetMp(){ Object.keys(R.s.topics).forEach(pd => MP.drop(mpId(pd))); }
+  function onInput(ev){
+    const k = ev.target.dataset.in; if(!k || !R) return;
+    if(k === 'sq'){ R.s.sq = ev.target.value; const pos = ev.target.selectionStart; render(); const i = document.querySelector(`#${R.id} [data-in=sq]`); if(i){ i.focus(); i.setSelectionRange(pos, pos); } }
+    else if(k === 'notes'){ R.s.notes = ev.target.value; }
+  }
+  function onChange(ev){
+    if(ev.target.dataset.in === 'notes'){ const st = ev.target.closest('.trf-step'); if(st) st.classList.toggle('ok', !!(R.s.photo || R.s.notes.trim())); return; }
+    if(ev.target.dataset.in !== 'photo' || !ev.target.files || !ev.target.files[0]) return;
+    const file = ev.target.files[0], rd = new FileReader();
+    rd.onload = () => { const img = new Image(); img.onload = () => {
+        const max = 1280, k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        R.s.photo = c.toDataURL('image/jpeg', 0.72); render(); };
+      img.onerror = () => alertErr(L().photoErr); img.src = rd.result; };
+    rd.readAsDataURL(file);
+  }
+  function alertErr(m){ const b = document.getElementById(R.id + '-err'); if(b){ b.textContent = m; b.style.display = 'block'; } }
+  function finish(){
+    const err = valid(); if(err) return alertErr(err);
+    const s = R.s;
+    const f = { userIds:[...s.sel], skills:s.skills, notes:s.notes, numQ:s.numQ,
+      topics: Object.keys(s.topics).map(pd => ({pd, models: s.topics[pd].mode === 'models' ? MP.get(mpId(pd)) : [], features:[...s.topics[pd].feats]})),
+      photo: s.photo ? {data:s.photo, type:'image/jpeg'} : null };
+    R.o.call('finishTraining', R.o.cred(), f).then(res => { s.done = res; render(); if(R.o.onDone) R.o.onDone(res); document.getElementById(R.id).scrollIntoView({behavior:'smooth'}); })
+      .catch(er => alertErr(R.o.msg ? R.o.msg(er) : String(er)));
+  }
+  return { init, refresh(){ if(R) render(); } };
+})();
+</script>
+<script>
+const TX = {
+  ar:{title:'اختبارات المروجين — لوحة الإدارة', loginT:'دخول لوحة الإدارة (مدير / مدير منتج / مشرف)', user:'اسم المستخدم (IRMS)', pin:'الرقم السري', enter:'دخول',
+    newPinT:'اختر رقمك السري الخاص', newPin:'الرقم السري الجديد (4–6 أرقام)', newPin2:'أعد كتابة الرقم السري', savePin:'حفظ', pinMismatch:'الرقمان غير متطابقين',
+    tabTeam:'فريقي', builderT:'إنشاء اختبار من بنك الأسئلة', builderHelp:'اختر الـ PD وعدد الأسئلة لكل PD، واضغط "اقترح اختبار". راجع الأسئلة: استبدل أو احذف أو أضف من البنك، ثم انشر الاختبار ليظهر للمروجين في التطبيق.',
+    pdPick:'(اختر PD واحد أو أكثر وحدد عدد الأسئلة لكل PD)', regionsL:'المناطق (بدون اختيار = كل المناطق)', suggestB:'اقترح اختبار', draftT:'مراجعة الاختبار المقترح',
+    addFromBank:'إضافة سؤال من البنك', poolPh:'ابحث في الأسئلة المعتمدة (نص، موديل، QID)', resuggest:'اقتراح جديد', testsList:'الاختبارات المنشورة',
+    replace:'استبدال', remove:'حذف', addQ2:'إضافة', inTest:'في الاختبار', qN:n=>`${n} سؤال`, mixedB:(t,m)=>`تنبيه: كل مروج يرى أسئلة براند شركته فقط — مروج توشيبا ${t} سؤال، مروج مايدا ${m} سؤال. لاختبار متساوٍ اختر البراند.`, dSum:(n,t,p)=>`${n} سؤال • ${t ? t+' دقيقة' : 'بدون وقت'} • نجاح ${p}%`,
+    short:l=>`لا توجد أسئلة كافية في: ${l}`, noRepl:'لا يوجد سؤال بديل لنفس الـ PD', published:id=>`تم نشر الاختبار ${id} وأصبح ظاهراً للمروجين في التطبيق.`,
+    waTest:'إرسال إشعار عبر واتساب', waMsgT:(t,c)=>`اختبار جديد على منصة اختبارات المروجين: ${t}${c?' – متاح حتى '+c:''}. ادخل من الرابط:`,
+    viewQs:'عرض الأسئلة', hideQs:'إخفاء', noPd:'اختر PD واحد على الأقل وعدد الأسئلة',
+    newTraining:'تسجيل تدريب ميداني', promoter:'المروج', searchPh:'ابحث بالاسم أو المتجر', modelsTr:'الموديلات التي تم التدريب عليها', topics:'محاور التدريب',
+    notesL:'ملاحظات المشرف', preQ:'اختبار قبلي قبل التدريب (لقياس أثر التدريب)', startTr:'ابدأ التدريب وأرسل الاختبار', myTr:'تدريباتي',
+    choose:'— اختر —', sendPost:'إنهاء التدريب وإرسال الاختبار البعدي', refresh:'تحديث', trCreated:'تم تسجيل التدريب. الاختبار ظاهر الآن في حساب المروج.', noTr:'لا توجد تدريبات بعد.',
+    waP:n=>`مرحباً ${n}، لديك اختبار جديد على منصة اختبارات المروجين. ادخل من الرابط:`, wa:'واتساب',
+    stores:'المتاجر', promotersN:'المروجون', tookM:'اختبروا هذا الشهر', lastScore:'آخر درجة', level:'المستوى', trN:'تدريبات', never:'لم يختبر بعد', knowA:'دقة الإجابات',
+    lvl:{Gold:'ذهبي',Silver:'فضي',Bronze:'برونزي'}, byPromoter:'دقة المروجين في قسمك', nAnsS:'إجابات',
+    openApp:'فتح التطبيق (مشرف / مروج)', tabQ:'بنك الأسئلة', tabT:'الاختبارات', tabR:'النتائج', tabTr:'التدريب الميداني', logout:'خروج', addQ:'إضافة سؤال', editQ:'تعديل السؤال',
+    brand:'البراند', category:'الفئة', model:'الموديل', type:'نوع السؤال', difficulty:'الصعوبة', question:'السؤال', correct:'الإجابة الصحيحة',
+    save:'حفظ السؤال', new:'جديد', pdNote:'يمكنك إضافة أسئلة قسمك وتعديلها واعتمادها أو إيقافها.', bulkT:'لصق مجموعة أسئلة من Excel',
+    bulkPh:'انسخ الصفوف من Excel بنفس ترتيب الأعمدة والصقها هنا', add:'إضافة', bank:'بنك الأسئلة', status:'الحالة', search:'بحث', all:'الكل',
+    allBrands:'كل البراندات (Midea + Toshiba)', source:'المصدر', edit:'تعديل', approve:'اعتماد', reject:'رفض', stop:'إيقاف',
+    count:n=>`${n} سؤال`, saved:id=>`تم حفظ السؤال ${id}`, added:n=>`تمت إضافة ${n} سؤال`,
+    createT:'إنشاء اختبار', kindL:'النوع', kinds:{Monthly:'شهري',Custom:'اختبار خاص'}, month:'الشهر', tTitle:'العنوان', pds:'PDs', models:'موديلات (اختياري)',
+    numQ:'عدد الأسئلة', timeL:'الوقت (دقائق، 0 = بدون)', passM:'درجة النجاح %', openD:'يفتح من', closeD:'يغلق في', region:'المنطقة (فارغ = الكل)',
+    assigned:'لمروجين محددين (usernames)', pdsHelp:'PDs: اتركه ALL لكل المنتجات، أو PD واحد مثل REF، أو توزيع مثل REF:10,FFC:5 (العدد يُحسب تلقائياً من التوزيع).',
+    publish:'إنشاء ونشر', timeS:'الوقت', passS:'النجاح', period:'الفترة', open:'فتح', close:'إغلاق', created:id=>`تم إنشاء الاختبار ${id}`,
+    show:'عرض', active:'المروجون النشطون', took:'شاركوا', avg:'متوسط الدرجة', passRate:'نسبة النجاح', byPD:'الدقة حسب PD', answers:'إجابة', noData:'لا توجد بيانات',
+    results:'نتائج المروجين', promoter:'المروج', store:'المتجر', test:'الاختبار', score:'الدرجة', result:'النتيجة', dur:'المدة', at:'التسليم', regionC:'المنطقة',
+    missing:'لم يختبروا هذا الشهر', weak:'أضعف الأسئلة (الأقل دقة)', nAns:'إجابات', acc:'الدقة', loading:'جارٍ التحميل…', fill:'أدخل اسم المستخدم والرقم السري',
+    trCount:'تدريبات', trDone:'مكتملة', avgPre:'متوسط قبل', avgPost:'متوسط بعد', avgGain:'متوسط التحسن', bySup:'حسب المشرف', byPd2:'حسب PD',
+    supervisor:'المشرف', date:'التاريخ', pre:'قبل', post:'بعد', gain:'التحسن', st:{PreTest:'بانتظار القبلي',Training:'جاري التدريب',PostSent:'الاختبار متاح للمروج',Done:'مكتمل',Scheduled:'الاختبار مجدول',NoQuiz:'بدون اختبار'},
+    covShow:n=>`عرض الموديلات (${n})`, noPinT:n=>`${n} مستخدم بدون رقم سري — لا يستطيعون الدخول للمنصة`, noPinHelp:'اضغط الزر لإنشاء رقم سري أول (4 أرقام) لكل واحد منهم. عند أول دخول سيُطلب منه اختيار رقم سري خاص به. الأرقام الحالية لا تتغير.', genPinB:'إنشاء أرقام سرية لهم', pinListT:'الأرقام السرية الجديدة', pinListHelp:'احفظ القائمة الآن (نسخ أو طباعة) وأرسل لكل مروج رقمه — لن تظهر هذه القائمة مرة أخرى بعد تحديث الصفحة.', copyPins:'نسخ القائمة', qcT:'منصة اختبارات المروجين', qcSub:'امسح الكود بكاميرا الجوال للدخول', qcSteps:['امسح الكود','ادخل باسم المستخدم والرقم السري','أضف المنصة لشاشة الجوال'], tabDs:'التصميم', dsT:'تصميم التطبيق لكل فئة', dsHelp:'اختر تصميماً لكل فئة، يتطبق فوراً عند فتح التطبيق التالية. مروجو كل براند يرون شعار البراند الخاص بهم فقط مع شعار Midea Group. اضغط «معاينة» لتجربة التصميم قبل اعتماده.',
+    dsSaved:'تم حفظ التصميم ✓', dsOn:'مُطبّق', dsPv:'معاينة', dsTo:'مروجو توشيبا', dsMi:'مروجو مايدا', dsSu:'المشرفون', dsAd:'لوحة الإدارة',
+    th_dark:['داكن ليلي','خلفية كحلية عميقة، كروت مضيئة وأزرار متدرجة'], th_journey:['رحلة التعلم (فاتح)','هيدر سماوي ناعم، كارت الاختبار القادم كحلي، شريط تنقل عائم'],
+    th_classic:['كلاسيك','الهيدر المتدرج الأزرق والكروت البيضاء'], th_bento:['Bento دافئ','خلفية كريمي، بلاطات كبيرة وألوان واضحة وتنقل دائري'],
+    th_light:['فاتح','لوحة بيضاء بهيدر أزرق متدرج'], th_dark_adm:['داكن','لوحة داكنة مريحة للعين لساعات العمل الطويلة'],
+    covT:'موديلات بدون أسئلة', covHelp:'الموديلات النشطة (Active / Discontinued / بدون حالة) في صفحة Models التي لا يوجد لها أي سؤال في البنك.', covAll:'كل الموديلات لها أسئلة', qrT:'QR الدخول للمنصة', qrHelp:'كارت جاهز للمشاركة أو الطباعة — اختر البراند، ثم شاركه أو حمّله. (على الكمبيوتر تقدر كمان تضغط على الصورة بزر الماوس الأيمن وتنسخها)', qrAll:'عام', qrShareB:'مشاركة', qrDlB:'تحميل الصورة', qrCopyB:'نسخ الرابط', qrCopied:'تم نسخ الرابط ✓', qrNoShare:'المشاركة غير مدعومة في هذا المتصفح — استخدم «تحميل الصورة»', print:'طباعة', noUrl:'أضف رابط التطبيق في Settings › AppURL',
+    role:{admin:'المدير','pd manager':'مدير منتج',supervisor:'مشرف'},
+    featL:'الخصائص التي يقيسها السؤال', featF:'الخاصية', newCatPh:'اكتب اسم الفئة الجديدة', otherCat:'+ فئة جديدة…', general:'— عام (بدون موديل محدد) —', chooseCat:'— اختر الفئة —',
+    featsB:'الخصائص (اختياري — بدون اختيار = كل الخصائص)', ppPh:'اكتب اسم المروج أو الفرع أو المنطقة واختر من القائمة (فارغ = الكل)',
+    tabMd:'الموديلات', mdT:'الموديلات النشطة', mdHelp:'حدد حالة كل موديل. الموديلات Inactive تختفي من التطبيق (المشرف والمروج) وتختفي أسئلتها من الاختبارات. لو كل موديلات قسم Inactive يختفي القسم كله من التطبيق.',
+    subCat:'الفئة الفرعية', qCnt:'أسئلة', setTo:'تغيير المحدد إلى:', selN:n=>`تم تحديد ${n}`, selAll:'تحديد الكل', mdSaved:n=>`تم تحديث ${n} موديل`,
+    ms:{Active:'نشط',New:'جديد',Hero:'Hero',Discontinued:'متوقف (يباع)',Inactive:'غير نشط (مخفي)'}, msH:{Active:'يظهر عادي',New:'يظهر بعلامة "جديد"',Hero:'موديل رئيسي يظهر أولاً بعلامة ★',Discontinued:'يظهر باهت في آخر القائمة',Inactive:'مخفي من التطبيق ومن الاختبارات'},
+    mdTot:'الإجمالي', pdOff:'أقسام مخفية من التطبيق', ended:'انتهت الجلسة، سجّل الدخول مرة أخرى', photoL:'الصورة', skillsL:'مهارات البيع', postL:'درجة الاختبار', feats:'الخصائص', noFeat:'بدون خاصية'},
+  en:{title:'Promoter Tests — Admin', loginT:'Panel login (admin / PD manager / supervisor)', user:'Username (IRMS)', pin:'PIN', enter:'Log in',
+    newPinT:'Choose your own PIN', newPin:'New PIN (4–6 digits)', newPin2:'Repeat the PIN', savePin:'Save', pinMismatch:'The two PINs do not match',
+    tabTeam:'My team', builderT:'Build a test from the question bank', builderHelp:'Choose the PDs and how many questions per PD, then press "Suggest test". Review the questions: replace, remove or add from the bank, then publish so promoters see it in the app.',
+    pdPick:'(choose one or more PDs and the number of questions for each)', regionsL:'Regions (none selected = all regions)', suggestB:'Suggest test', draftT:'Review the suggested test',
+    addFromBank:'Add a question from the bank', poolPh:'Search approved questions (text, model, QID)', resuggest:'New suggestion', testsList:'Published tests',
+    replace:'Replace', remove:'Remove', addQ2:'Add', inTest:'In test', qN:n=>`${n} questions`, mixedB:(t,m)=>`Note: each promoter sees only his own brand's questions — Toshiba promoters ${t}, Midea promoters ${m}. Pick a brand for an even test.`, dSum:(n,t,p)=>`${n} questions • ${t ? t+' min' : 'no time limit'} • pass ${p}%`,
+    short:l=>`Not enough questions in: ${l}`, noRepl:'No other question for this PD', published:id=>`Test ${id} published – promoters now see it in the app.`,
+    waTest:'Notify via WhatsApp', waMsgT:(t,c)=>`New test on the Promoter Testing Platform: ${t}${c?' – open until '+c:''}. Open the link:`,
+    viewQs:'View questions', hideQs:'Hide', noPd:'Choose at least one PD and the number of questions',
+    newTraining:'Log an on-site training', promoter:'Promoter', searchPh:'Search by name or store', modelsTr:'Models covered in the training', topics:'Training topics',
+    notesL:'Supervisor notes', preQ:'Pre-training quiz (to measure the training effect)', startTr:'Start training & send the quiz', myTr:'My trainings',
+    choose:'— choose —', sendPost:'Finish training & send the post-test', refresh:'Refresh', trCreated:'Training logged. The quiz is now in the promoter\'s account.', noTr:'No trainings yet.',
+    waP:n=>`Hello ${n}, you have a new test on the Promoter Testing Platform. Open the link:`, wa:'WhatsApp',
+    stores:'Stores', promotersN:'Promoters', tookM:'Tested this month', lastScore:'Last score', level:'Level', trN:'Trainings', never:'Not tested yet', knowA:'Answer accuracy',
+    lvl:{Gold:'Gold',Silver:'Silver',Bronze:'Bronze'}, byPromoter:'Promoter accuracy in your PD', nAnsS:'answers',
+    openApp:'Open app (supervisor / promoter)', tabQ:'Question bank', tabT:'Tests', tabR:'Results', tabTr:'On-site training', logout:'Log out', addQ:'Add question', editQ:'Edit question',
+    brand:'Brand', category:'Category', model:'Model', type:'Question type', difficulty:'Difficulty', question:'Question', correct:'Correct answer',
+    save:'Save question', new:'New', pdNote:'You can add, edit, approve or stop the questions of your PD.', bulkT:'Paste questions from Excel',
+    bulkPh:'Copy rows from Excel in the same column order and paste here', add:'Add', bank:'Question bank', status:'Status', search:'Search', all:'All',
+    allBrands:'All brands (Midea + Toshiba)', source:'Source', edit:'Edit', approve:'Approve', reject:'Reject', stop:'Deactivate',
+    count:n=>`${n} questions`, saved:id=>`Question ${id} saved`, added:n=>`${n} questions added`,
+    createT:'Create test', kindL:'Kind', kinds:{Monthly:'Monthly',Custom:'Custom test'}, month:'Month', tTitle:'Title', pds:'PDs', models:'Models (optional)',
+    numQ:'Questions', timeL:'Time (min, 0 = none)', passM:'Pass mark %', openD:'Opens', closeD:'Closes', region:'Region (empty = all)',
+    assigned:'Only these promoters (usernames)', pdsHelp:'PDs: ALL for every product, one PD such as REF, or a mix such as REF:10,FFC:5 (the total is taken from the mix).',
+    publish:'Create & publish', timeS:'Time', passS:'Pass', period:'Period', open:'Open', close:'Close', created:id=>`Test ${id} created`,
+    show:'Show', active:'Active promoters', took:'Took the test', avg:'Average score', passRate:'Pass rate', byPD:'Accuracy by PD', answers:'answers', noData:'No data',
+    results:'Promoter results', promoter:'Promoter', store:'Store', test:'Test', score:'Score', result:'Result', dur:'Duration', at:'Submitted', regionC:'Region',
+    missing:'Not tested this month', weak:'Weakest questions (lowest accuracy)', nAns:'Answers', acc:'Accuracy', loading:'Loading…', fill:'Enter your username and PIN',
+    trCount:'Trainings', trDone:'Completed', avgPre:'Avg pre', avgPost:'Avg post', avgGain:'Avg gain', bySup:'By supervisor', byPd2:'By PD',
+    supervisor:'Supervisor', date:'Date', pre:'Pre', post:'Post', gain:'Gain', st:{PreTest:'Waiting for pre-test',Training:'Training',PostSent:'Quiz available',Done:'Completed',Scheduled:'Quiz scheduled',NoQuiz:'No quiz'},
+    covShow:n=>`Show models (${n})`, noPinT:n=>`${n} users have no PIN — they cannot sign in`, noPinHelp:'Press the button to create a first 4-digit PIN for each of them. At first sign-in they will be asked to choose their own PIN. Existing PINs are not changed.', genPinB:'Create PINs for them', pinListT:'New PINs', pinListHelp:'Save this list now (copy or print) and send each promoter his PIN — it will not be shown again after a page refresh.', copyPins:'Copy list', qcT:'Promoter Tests Platform', qcSub:'Scan with your phone camera to sign in', qcSteps:['Scan the code','Sign in with your username and PIN','Add the platform to your home screen'], tabDs:'Design', dsT:'App design per audience', dsHelp:'Pick a design for each audience; it applies the next time the app opens. Each brand\'s promoters see only their own brand logo plus Midea Group. Use Preview to try a design first.',
+    dsSaved:'Design saved ✓', dsOn:'Applied', dsPv:'Preview', dsTo:'Toshiba promoters', dsMi:'Midea promoters', dsSu:'Supervisors', dsAd:'Admin panel',
+    th_dark:['Night dark','Deep navy background, glowing cards and gradient buttons'], th_journey:['Learning journey (light)','Soft sky header, navy next-test card, floating nav bar'],
+    th_classic:['Classic','Blue gradient header and white cards'], th_bento:['Warm bento','Cream background, big tiles and a round floating nav'],
+    th_light:['Light','White panel with a blue gradient header'], th_dark_adm:['Dark','Easy on the eyes for long working hours'],
+    covT:'Models without questions', covHelp:'Models in the Models tab that are in use (Active / Discontinued / no status) and have no question in the bank yet.', covAll:'Every model has questions', qrT:'Platform login QR', qrHelp:'A ready card to share or print — pick the brand, then share or download it. (On a computer you can also right-click the image to copy it)', qrAll:'General', qrShareB:'Share', qrDlB:'Download image', qrCopyB:'Copy link', qrCopied:'Link copied ✓', qrNoShare:'Sharing is not supported in this browser — use Download image', print:'Print', noUrl:'Add the app link in Settings › AppURL',
+    role:{admin:'Admin','pd manager':'PD Manager',supervisor:'Supervisor'},
+    featL:'Features this question measures', featF:'Feature', newCatPh:'Type the new category name', otherCat:'+ New category…', general:'— General (no specific model) —', chooseCat:'— choose category —',
+    featsB:'Features (optional — none = all features)', ppPh:'Type a promoter name, branch or region and pick from the list (empty = everyone)',
+    tabMd:'Models', mdT:'Active models', mdHelp:'Set the status of each model. Inactive models disappear from the app (supervisor & promoter) and their questions leave the tests. If every model of a PD is Inactive, the whole PD disappears from the app.',
+    subCat:'Sub-category', qCnt:'Questions', setTo:'Set selected to:', selN:n=>`${n} selected`, selAll:'Select all', mdSaved:n=>`${n} models updated`,
+    ms:{Active:'Active',New:'New',Hero:'Hero',Discontinued:'Discontinued',Inactive:'Inactive (hidden)'}, msH:{Active:'Shown normally',New:'Shown with a "New" badge',Hero:'Key model, shown first with ★',Discontinued:'Shown muted at the end',Inactive:'Hidden from the app and the tests'},
+    mdTot:'Total', pdOff:'PDs hidden from the app', ended:'Your session ended, please log in again', photoL:'Photo', skillsL:'Selling skills', postL:'Quiz score', feats:'Features', noFeat:'No feature'}
+};
+let LANG = 'ar';
+try { LANG = localStorage.getItem('pts_lang') || 'ar'; } catch(e) {}
+const T = k => TX[LANG][k];
+let S = {cred:null, user:null, perms:{}, lists:{}, qs:[], tests:null, results:null, appUrl:'', models:[], regions:[], features:[], draft:null, sup:null, team:null, view:null, qf:new Set()};
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = v => v==null ? '–' : (Math.round((Number(v)||0)*1000)/10) + '%';
+const gainTxt = g => g==null ? '–' : `<span class="${g>0?'up':g<0?'down':''}">${g>0?'+':''}${pct(g)}</span>`;
+const msg = e => { const m = String(e && e.message ? e.message : e).replace(/^(Exception|Error):\s*/,'').replace(/\s*\[SESSION\]/g,''); const p = m.split(' ||| '); return p.length > 1 ? p[LANG==='en'?1:0] : m; };
+const lsGet = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
+const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e) {} };
+const fList = s => String(s||'').split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
+const fLbl = (f, pd) => { const x = S.features.find(y => y.f === f && (!pd || y.pd === pd)) || S.features.find(y => y.f === f); return x ? (LANG==='ar' ? x.ar : x.f) : f; };
+const featsFor = pd => S.features.filter(x => x.pd === pd);
+const QF = ['QID','Brand','PD','Type','Difficulty','QuestionEN','QuestionAR','A_EN','A_AR','B_EN','B_AR','C_EN','C_AR','D_EN','D_AR','Correct'];
+const chip = b => { const k=String(b||'').toLowerCase(); return k==='toshiba' ? '<span class="chip Toshiba">TOSHIBA</span>' : k==='midea' ? '<span class="chip Midea">Midea</span>' : '<span class="chip Group">ALL</span>'; };
+const opts = (arr, first) => (first ? `<option value="">${esc(first)}</option>` : '') + (arr||[]).map(x => `<option>${esc(x)}</option>`).join('');
+const isAdmin = () => S.user && S.user.role === 'admin';
+const can = k => !!(S.perms && S.perms[k]);
+const myPds = () => (S.user && S.user.pds) || S.lists.PD || [];
+
+function applyLang(){
+  document.documentElement.lang = LANG; document.documentElement.dir = LANG==='ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i]').forEach(el => { el.textContent = T(el.dataset.i); });
+  document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = T(el.dataset.ph); });
+  $('langBtn').textContent = LANG==='ar' ? 'EN' : 'ع';
+  $('loading').textContent = T('loading');
+  $('fTitle').textContent = $('qQID').value ? T('editQ') + ' ' + $('qQID').value : T('addQ');
+  $('tKind').innerHTML = ['Monthly','Custom'].map(k => `<option value="${k}">${T('kinds')[k]}</option>`).join('');
+  if(S.user){ fillSelects(); $('who').textContent = `${S.user.name} • ${T('role')[S.user.role]||S.user.role}${S.user.pds?' • '+S.user.pds.join(', '):''}${S.user.regions?' • '+S.user.regions.join(', '):''}`;
+    $('pdNote').textContent = isAdmin() ? '' : T('pdNote'); if(can('questions')) renderQs(); if(S.results){ renderResults(S.results); renderTrainings(S.results); } if(S.tests) renderTests(S.tests); renderQr();
+    if(can('tests')){ renderPdGrid(); renderRegs(); if(S.draft) renderDraft(); } if(S.team) renderTeam(S.team); if(S.sup){ renderMine(); TRF.refresh(); }
+    if(can('questions')){ fillModelList(true); renderFeat(); } }
+}
+function toggleLang(){ LANG = LANG==='ar' ? 'en' : 'ar'; try { localStorage.setItem('pts_lang', LANG); } catch(e) {} applyLang(); }
+function call(fn, ...a){
+  $('loading').style.display='flex';
+  return new Promise((res, rej) => google.script.run
+    .withSuccessHandler(r => { $('loading').style.display='none'; res(r); })
+    .withFailureHandler(e => { $('loading').style.display='none';
+      if(String(e && e.message || e).includes('[SESSION]')){ lsSet('pts_tok'); S.cred = null; $('vMain').classList.add('hide'); $('vLogin').classList.remove('hide'); note('eLogin', T('ended')); }
+      rej(e); })[fn](...a));
+}
+function note(id, txt, ok){ const b=$(id); b.textContent = typeof txt === 'string' ? txt : msg(txt); b.style.display = 'block'; if(ok) setTimeout(()=>{ b.style.display='none'; }, 5000); }
+function hideMsgs(){ document.querySelectorAll('.err,.msg').forEach(b => b.style.display='none'); }
+
+google.script.run.withSuccessHandler(L => {
+  if(!L) return;
+  if(L.group) $('logoGroup').innerHTML = `<img src="${esc(L.group)}" alt="Midea Group">`;
+  if(L.midea || L.toshiba) $('marks').innerHTML = (L.midea ? `<img src="${esc(L.midea)}" alt="Midea">` : '<span class="mk m">Midea</span>') + (L.toshiba ? `<img src="${esc(L.toshiba)}" alt="Toshiba">` : '<span class="mk t">TOSHIBA</span>');
+}).getBranding();
+
+function fillSelects(){
+  const keep = {}; ['qBrand','tBrand','fBr','fPD','fSt','fTy','fFe','qPD','qDifficulty','qType'].forEach(k => keep[k] = $(k).value);
+  const pds = myPds();
+  $('qBrand').innerHTML = opts(S.lists.Brand, T('allBrands')); $('tBrand').innerHTML = opts(S.lists.Brand, T('allBrands'));
+  $('fBr').innerHTML = opts(S.lists.Brand, T('all'));
+  $('qPD').innerHTML = opts(pds); $('fPD').innerHTML = opts(pds, pds.length > 1 ? T('all') : '');
+  $('fSt').innerHTML = opts(['Approved','Pending','Rejected','Inactive'], T('all'));
+  $('qType').innerHTML = opts(S.lists.Type, ' '); $('fTy').innerHTML = opts(S.lists.Type, T('all'));
+  $('qDifficulty').innerHTML = opts(S.lists.Difficulty);
+  const fn = [...new Set(S.features.filter(x => pds.includes(x.pd)).map(x => x.f))];
+  $('fFe').innerHTML = `<option value="">${esc(T('all'))}</option><option value="__none">${esc(T('noFeat'))}</option>` + fn.map(f => `<option value="${esc(f)}">${esc(fLbl(f))}</option>`).join('');
+  Object.keys(keep).forEach(k => { if(keep[k] && [...$(k).options].some(o => o.value === keep[k])) $(k).value = keep[k]; });
+}
+
+$('uid').value = lsGet('pts_user') || '';
+function login(){
+  hideMsgs();
+  const cred = {u:$('uid').value.trim(), p:$('pin').value.trim()};
+  if(!cred.u || !cred.p) return note('eLogin', T('fill'));
+  call('login', cred).then(r => {
+    lsSet('pts_user', cred.u); $('pin').value = '';
+    if(r.mustChange){ S.cred = cred; $('vLogin').classList.add('hide'); $('vPin').classList.remove('hide'); }
+    else { S.cred = {t:r.token}; lsSet('pts_tok', r.token); openMain(); }
+  }).catch(e => note('eLogin', e));
+}
+function savePin(){
+  hideMsgs();
+  if($('np1').value.trim() !== $('np2').value.trim()) return note('ePin', T('pinMismatch'));
+  call('changePin', S.cred, $('np1').value.trim()).then(c => { S.cred = c; lsSet('pts_tok', c.t); openMain(); }).catch(e => note('ePin', e));
+}
+function openMain(){
+  call('adminLogin', S.cred).then(r => {
+    S.user = r.user; S.perms = r.perms || {}; S.lists = r.lists; S.appUrl = r.appUrl; S.models = r.models || []; S.regions = r.regions || []; S.defaults = r.defaults; S.features = r.features || [];
+    S.activePds = r.activePds || r.lists.PD || []; S.promoters = r.promoters || []; S.pp = []; S.themes = r.themes || {}; admLook(S.themes.admin);
+    $('tMonth').value = r.month; $('rMonth').value = r.month; $('trMonth').value = r.month;
+    $('tTime').value = r.defaults.timeLimit; $('tPass').value = r.defaults.passMark;
+    document.querySelectorAll('[data-perm]').forEach(b => b.classList.toggle('hide', !can(b.dataset.perm)));
+    $('trCreate').classList.toggle('hide', !can('trainCreate'));
+    ['vLogin','vPin'].forEach(v => $(v).classList.add('hide')); $('vMain').classList.remove('hide');
+    applyLang();
+    if(can('questions')){ fillModelList(); renderFeat(); loadQs(); }
+    if(can('trainCreate')) loadSup();
+    const first = [...document.querySelectorAll('.tabs button[data-t]')].find(b => !b.classList.contains('hide'));
+    if(first) tab(first.dataset.t);
+  }).catch(e => { lsSet('pts_tok'); ['vPin'].forEach(v => $(v).classList.add('hide')); $('vLogin').classList.remove('hide'); if(!String(e).includes('[SESSION]')) note('eLogin', e); });
+}
+function logout(){ if(S.cred && S.cred.t) google.script.run.withSuccessHandler(() => location.reload()).withFailureHandler(() => location.reload()).logout(S.cred); lsSet('pts_tok'); if(!(S.cred && S.cred.t)) location.reload(); }
+(function resumeSession(){ const t = lsGet('pts_tok'); if(t){ S.cred = {t}; openMain(); } })();
+function openApp(){ if(S.appUrl) window.open(S.appUrl.split('?')[0], '_blank'); }
+function tab(t){
+  S.view = t;
+  ['tQ','tT','tTeam','tR','tTr','tQr','tMd','tDs'].forEach(x => $(x).classList.toggle('hide', x!==t));
+  document.querySelectorAll('.tabs button[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t===t));
+  if(t==='tT'){ loadTests(); renderPdGrid(); } if(t==='tMd') loadMd(); if(t==='tTeam') loadTeam(); if(t==='tR') loadResults(); if(t==='tTr') loadResults(true); if(t==='tQr') renderQr(); if(t==='tDs') renderDs();
+}
+
+// ---------- design (themes) ----------
+const ADM_THEMES = { light: '', dark: `
+:root{--bg:#0a1628;--line:#1e3350;--ink:#e6eef8;--mute:#8aa0bb;--navy:#e6eef8}
+body{background:#0a1628;color:#e6eef8}
+.bar{background:#0d1d33;border-color:#1e3350}
+.group img,.marks img{filter:brightness(0) invert(1)}.marks img.lt{filter:none}
+.lang{background:#132743;border-color:#1e3350;color:#e6eef8}
+.top{background:radial-gradient(120% 220% at 100% 0%,#1d4f8f 0%,#0d1d33 65%)}
+.card,.tabs button,input,select,textarea,.btn.sec,.bq,.pdrow,.pdcard,.regs label,.poolbox,.sticky,.mp,.mp-seg button,.mp .mp-q,.pp,.pp-list,.fchip,.trf-step,.trf-p,.trf-chip,.trf-topic,.trf-in,.trf-store,.trf-seg button,.trf-f,.trf-ddb,.trf-ddp,.trf-ddi,.trf-nq button,.trf-up.sec,.trf-done,.trf-dp,.trf-sum,.trf-x,.mdbar,.langcol,#qr{background:#10233d;border-color:#1e3350;color:#e6eef8}
+#qr{background:#fff}
+.card{box-shadow:0 10px 30px rgba(0,0,0,.3)}
+th{background:#0d1d33;color:#8aa0bb}
+.kpi,.mdkpi div{background:#0d1d33}
+h2,h3,.kpi b,.mdkpi b,.trf-h b,.trf-th b,.trf-nq b,.trf-ddb.set,.trf-done h3{color:#fff!important}
+.tabs button.on,.mp-seg button.on,.trf-chip.on,.trf-store.on,.mp-tag,.pp-tag,.bq .n,.mp-p{background:linear-gradient(135deg,#1e88e5,#0a8bd6)!important;color:#fff!important;border-color:#0a8bd6!important}
+.btn{background:linear-gradient(135deg,#1e88e5,#00a6d6)}
+.pdcard.on,.fchip.on,.trf-p.on,.trf-f.on,.trf-ddi.on,.mp-row.on,.mp-row:hover,.pp-i:hover,.trf-ddi:hover{background:#0e3a5c!important;color:#fff}
+.Approved,.Pass,.Open,.Done{background:#064e3b;color:#6ee7b7}.Pending,.PreTest,.Scheduled{background:#3a2a07;color:#fcd34d}
+.Rejected,.Fail,.Inactive,.Closed{background:#4a1515;color:#fca5a5}.Training,.PostSent{background:#0b2e4a;color:#7cc4f0}.NoQuiz{background:#132743;color:#8aa0bb}
+.chip.Toshiba{background:#3b0a0e}.chip.Midea{background:#0b2e4a}.chip.Group{background:#1e3350;color:#e6eef8}
+.ms.Active{background:#064e3b;color:#6ee7b7}.ms.New{background:#14532d;color:#86efac}.ms.Hero{background:#3a2a07;color:#fcd34d}.ms.Discontinued{background:#431407;color:#fdba74}.ms.Inactive{background:#132743;color:#8aa0bb}
+.ftag,.mp-n,.trf-lv{background:#1e3350;color:#cbd5e1}
+.err{background:#4a1515;color:#fca5a5}.msg{background:#064e3b;color:#6ee7b7}
+.trf-weak{background:#2a1f0b;border-color:#7c5a14;color:#fcd34d}.trf-wk{background:#12263f;color:#fdba74}
+.trf-up{background:#0e2a44}
+.loading{background:rgba(10,22,40,.7);color:#fff}
+.mdt tr.off td{color:#5b7391}
+` };
+function admLook(t){ t = ADM_THEMES[t] != null ? t : 'dark'; $('thCss').textContent = ADM_THEMES[t]; lsSet('pts_admlook', t); }
+admLook(lsGet('pts_admlook') || 'dark');
+const PH = {
+  dark:    {bg:'#0a1628', h:'radial-gradient(120% 140% at 100% 0%,#1d4f8f,#0d1d33 60%)', hi:'#e6eef8', c:'#10233d', big:'linear-gradient(135deg,#1e88e5,#00b4d8)', n:'#10233d'},
+  journey: {bg:'#fbfcfe', h:'#eaf4fd', hi:'#0b2a4a', c:'#ffffff', big:'linear-gradient(160deg,#0b2a4a,#12406b)', n:'#0b2a4a', r:'0 0 18px 18px', bd:'#eef2f7'},
+  classic: {bg:'#f1f5f9', h:'linear-gradient(135deg,#0b2a4a,#0a8bd6)', hi:'#ffffff', c:'#ffffff', big:'#ffffff', n:'', bd:'#e2e8f0'},
+  bento:   {bg:'#f3f1ec', h:'#f3f1ec', hi:'#0b2a4a', c:'#ffffff', big:'#0a8bd6', n:'#ffffff', grid:1}
+};
+function phone(k){
+  const p = PH[k], bd = p.bd ? `border:1px solid ${p.bd};` : '';
+  const cards = p.grid ? `<i class="c big" style="background:${p.big}"></i><div class="g"><i class="c" style="background:${p.c};height:48px"></i><i class="c" style="background:#0b2a4a;height:48px"></i></div><i class="c" style="background:${p.c}"></i>`
+    : `<i class="c big" style="background:${p.big};${bd}"></i><i class="c" style="background:${p.c};${bd}"></i><i class="c" style="background:${p.c};${bd}"></i>`;
+  return `<div class="ph" style="background:${p.bg}"><div class="h" style="background:${p.h};border-radius:${p.r||0}"><i style="background:${p.hi};opacity:.5;width:35%"></i><i style="background:${p.hi};width:60%;height:9px"></i></div>
+    <div class="b">${cards}</div>${p.n ? `<i class="n" style="background:${p.n};${k==='bento'?'left:28px;right:28px;box-shadow:0 2px 8px rgba(0,0,0,.12)':''}"></i>` : ''}</div>`;
+}
+function desk(k){
+  const d = k === 'dark';
+  return `<div class="dk" style="background:${d?'#0a1628':'#f1f5f9'}"><i class="t" style="background:${d?'radial-gradient(120% 220% at 100% 0%,#1d4f8f,#0d1d33 65%)':'linear-gradient(135deg,#0b2a4a,#0a8bd6)'}"></i>
+    <div class="tb"><i style="background:#0a8bd6"></i><i style="background:${d?'#10233d':'#fff'}"></i><i style="background:${d?'#10233d':'#fff'}"></i></div>
+    <div class="bd"><i style="background:${d?'#10233d':'#fff'}"></i><i style="background:${d?'#10233d':'#fff'}"></i><i style="background:${d?'#10233d':'#fff'}"></i><i style="background:${d?'#10233d':'#fff'}"></i></div></div>`;
+}
+function renderDs(){
+  const th = S.themes || {}, groups = [['toshiba','dsTo','TOSHIBA'],['midea','dsMi','Midea'],['supervisor','dsSu',''],['admin','dsAd','']];
+  $('dsBody').innerHTML = groups.map(([g, lbl, br]) => {
+    const keys = g === 'admin' ? ['dark','light'] : ['dark','journey','classic','bento'];
+    return `<div class="ds-sec"><h3>${br ? chip(br) : ''}${esc(T(lbl))}</h3><div class="ds-row">${keys.map(k => {
+      const tx = T(g === 'admin' && k === 'dark' ? 'th_dark_adm' : 'th_' + k), on = th[g] === k;
+      return `<div class="ds-card ${on?'on':''}" role="button" tabindex="0" onclick="pickDs('${g}','${k}')">${g === 'admin' ? desk(k) : phone(k)}
+        <b>${esc(tx[0])}</b><small>${esc(tx[1])}</small>
+        <div class="ds-act">${on ? `<span class="ds-on">● ${esc(T('dsOn'))}</span>` : '<span></span>'}${g !== 'admin' ? `<a onclick="event.stopPropagation(); pvDs('${g}','${k}')">${esc(T('dsPv'))}</a>` : ''}</div></div>`;
+    }).join('')}</div></div>`;
+  }).join('');
+}
+function pickDs(g, k){
+  if((S.themes || {})[g] === k) return;
+  call('setTheme', S.cred, g, k).then(t => { S.themes = t; if(g === 'admin') admLook(k); renderDs(); note('mDs', T('dsSaved'), true); }).catch(e => note('eDs', e));
+}
+function pvDs(g, k){ if(!S.appUrl) return; const b = g === 'supervisor' ? 'group' : g; window.open(S.appUrl.split('?')[0] + '?theme=' + k + '&brand=' + b, '_blank'); }
+
+// ---------- questions ----------
+function loadQs(){ call('getQuestions', S.cred).then(q => { S.qs = q; renderQs(); }).catch(e => note('eQ', e)); }
+const usable = m => String(m.status||'').toLowerCase() !== 'inactive';
+// Model + Category are normal dropdowns rebuilt from Brand/PD every time (always re-selectable, never locked)
+function fillModelList(keepVals){
+  const pd = $('qPD').value, br = $('qBrand').value.toLowerCase();
+  const curM = $('qModel').value, curC = $('qCategory').value;
+  const ms = S.models.filter(m => usable(m) && (!pd || m.pd === pd) && (!br || !m.brand || m.brand.toLowerCase() === br));
+  const by = {}; ms.forEach(m => { const k = m.category || m.type || '—'; (by[k] = by[k] || []).push(m); });
+  let h = `<option value="">${esc(T('general'))}</option>` + Object.keys(by).sort().map(k => `<optgroup label="${esc(k)}">${by[k].sort((a,b) => a.m.localeCompare(b.m)).map(m =>
+    `<option value="${esc(m.m)}">${esc(m.m)}${m.status && m.status.toLowerCase()==='discontinued' ? ' (Disc.)' : ''}</option>`).join('')}</optgroup>`).join('');
+  if(curM && !ms.some(m => m.m === curM)) h += `<option value="${esc(curM)}">${esc(curM)}</option>`;
+  $('qModel').innerHTML = h; $('qModel').value = curM;
+  const cats = new Set(); S.models.filter(m => !pd || m.pd === pd).forEach(m => { if(m.category) cats.add(m.category); });
+  S.qs.filter(q => !pd || q.PD === pd).forEach(q => { if(q.Category) cats.add(q.Category); });
+  (S.lists.Category || []).forEach(c => cats.add(c));
+  if(curC && curC !== '__new') cats.add(curC);
+  $('qCategory').innerHTML = `<option value="">${esc(T('chooseCat'))}</option>` + [...cats].sort().map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('') + `<option value="__new">${esc(T('otherCat'))}</option>`;
+  $('qCategory').value = curC; catPicked();
+}
+function catPicked(){ $('newCatBox').classList.toggle('hide', $('qCategory').value !== '__new'); }
+function modelPicked(){
+  const m = S.models.find(x => x.m === $('qModel').value);
+  if(!m) return;
+  let refill = false;
+  if(m.pd && m.pd !== $('qPD').value && [...$('qPD').options].some(o => o.value === m.pd)){ $('qPD').value = m.pd; refill = true; }
+  if(m.brand && m.brand !== $('qBrand').value && [...$('qBrand').options].some(o => o.value === m.brand)){ $('qBrand').value = m.brand; refill = true; }
+  if(refill){ const v = m.m; fillModelList(); $('qModel').value = v; renderFeat(); }
+  if(m.category && (!$('qCategory').value || $('qCategory').value === '__new')){ fillModelList(); $('qCategory').value = m.category; catPicked(); }
+}
+function renderFeat(){
+  const pd = $('qPD').value, fs = featsFor(pd);
+  $('qFeat').innerHTML = fs.length ? fs.map((f, i) => `<button type="button" class="fchip ${S.qf.has(f.f)?'on':''}" onclick="togFeat(${i})">${esc(LANG==='ar'?f.ar:f.f)}</button>`).join('')
+    : `<span class="muted">—</span>`;
+}
+function togFeat(i){ const f = featsFor($('qPD').value)[i]; if(!f) return; S.qf.has(f.f) ? S.qf.delete(f.f) : S.qf.add(f.f); renderFeat(); }
+function renderCoverage(){
+  const scope = S.user.pds;
+  const has = {}; S.qs.filter(q => q.Status !== 'Rejected' && q.Status !== 'Inactive').forEach(q => String(q.Model||'').split(',').forEach(m => { if(m.trim()) has[m.trim().toLowerCase()] = 1; }));
+  const miss = S.models.filter(m => usable(m) && (!scope || scope.includes(m.pd)) && !has[m.m.toLowerCase()]);
+  if(!S.models.length){ $('covCard').classList.add('hide'); return; }
+  $('covCard').classList.remove('hide');
+  if(!miss.length){ $('cov').innerHTML = `<p class="muted">${T('covAll')}</p>`; return; }
+  const by = {}; miss.forEach(m => { (by[m.pd || '-'] = by[m.pd || '-'] || []).push(m); });
+  $('cov').innerHTML = `<div class="grid">${Object.keys(by).sort().map(pd => `<div class="kpi">${esc(pd)}<b>${by[pd].length}</b></div>`).join('')}</div>` +
+    `<details class="covd"><summary>${esc(T('covShow')(miss.length))}</summary>` +
+    Object.keys(by).sort().map(pd => `<h3>${esc(pd)}</h3><div class="ltr muted" style="line-height:2">${by[pd].map(m => `${chip(m.brand)} ${esc(m.m)}`).join(' &nbsp; ')}</div>`).join('') + `</details>`;
+}
+function qText(q){ return LANG==='ar' ? (q.QuestionAR || q.QuestionEN) : (q.QuestionEN || q.QuestionAR); }
+function optText(q, k){ return LANG==='ar' ? (q[k+'_AR'] || q[k+'_EN']) : (q[k+'_EN'] || q[k+'_AR']); }
+function renderQs(){
+  if(!S.user) return;
+  const br=$('fBr').value, pd=$('fPD').value, ty=$('fTy').value, st=$('fSt').value, fe=$('fFe').value, tx=$('fTx').value.trim().toLowerCase();
+  const rows = S.qs.filter(q => (!br || !q.Brand || q.Brand===br) && (!pd || q.PD===pd) && (!ty || q.Type===ty) && (!st || q.Status===st) &&
+    (!fe || (fe==='__none' ? !fList(q.Features).length : fList(q.Features).includes(fe))) &&
+    (!tx || [q.QuestionEN,q.QuestionAR,q.Model,q.QID,q.Category].join(' ').toLowerCase().includes(tx)));
+  $('qCount').textContent = T('count')(rows.length);
+  renderCoverage();
+  $('qBody').innerHTML = rows.map(q => `<tr>
+    <td class="ltr">${esc(q.QID)}</td><td>${chip(q.Brand)}</td><td>${esc(q.PD)}</td><td class="ltr">${esc(q.Model)}</td><td>${fList(q.Features).map(f => `<span class="ftag">${esc(fLbl(f, q.PD))}</span>`).join('') || '<span class="muted">—</span>'}</td>
+    <td dir="auto">${esc(qText(q))}</td><td>${esc(q.Correct)}: <span dir="auto">${esc(optText(q, q.Correct))}</span></td>
+    <td>${esc(q.Source)}<div class="muted">${esc(q.CreatedBy)}</div></td><td><span class="pill ${esc(q.Status)}">${esc(q.Status)}</span></td>
+    <td style="white-space:nowrap"><button class="btn sec sm" onclick="editQ('${esc(q.QID)}')">${T('edit')}</button>
+      ${can('approve') && q.Status!=='Approved' ? `<button class="btn sm" onclick="setSt('${esc(q.QID)}','Approved')">${T('approve')}</button>` : ''}
+      ${can('approve') && q.Status==='Pending' ? `<button class="btn sec sm" onclick="setSt('${esc(q.QID)}','Rejected')">${T('reject')}</button>` : ''}
+      ${q.Status!=='Inactive' ? `<button class="btn sec sm" onclick="setSt('${esc(q.QID)}','Inactive')">${T('stop')}</button>` : ''}</td></tr>`).join('');
+}
+function editQ(id){
+  const q = S.qs.find(x => x.QID===id); if(!q) return;
+  QF.forEach(k => { if($('q'+k)) $('q'+k).value = q[k] || ''; });
+  $('qModel').innerHTML = `<option value="${esc(q.Model||'')}"></option>`; $('qModel').value = q.Model || '';
+  $('qCategory').innerHTML = `<option value="${esc(q.Category||'')}"></option>`; $('qCategory').value = q.Category || '';
+  fillModelList(); S.qf = new Set(fList(q.Features)); renderFeat();
+  $('fTitle').textContent = T('editQ') + ' ' + id; window.scrollTo(0,0);
+}
+function resetQ(){ QF.filter(k => !['Brand','PD','Type','Difficulty','Correct'].includes(k)).forEach(k => $('q'+k).value='');
+  $('qModel').value = ''; $('qCategory').value = ''; $('qCategoryNew').value = ''; catPicked(); S.qf = new Set(); renderFeat();
+  $('qCorrect').value='A'; $('fTitle').textContent=T('addQ'); }
+function saveQ(){ hideMsgs(); const q = {}; QF.forEach(k => { if($('q'+k)) q[k] = $('q'+k).value; });
+  q.Model = $('qModel').value; q.Category = $('qCategory').value === '__new' ? $('qCategoryNew').value.trim() : $('qCategory').value;
+  q.Features = [...S.qf].join(', ');
+  call('saveQuestion', S.cred, q).then(id => { note('mQ', T('saved')(id), true); resetQ(); loadQs(); }).catch(e => note('eQ', e)); }
+function bulk(){ hideMsgs();
+  call('bulkAddQuestions', S.cred, $('bulk').value).then(r => { note('mB', T('added')(r.added), true); if(r.errors.length) note('eB', r.errors.join('\n')); if(r.added){ $('bulk').value=''; loadQs(); } }).catch(e => note('eB', e)); }
+function setSt(id, st){ call('setQuestionStatus', S.cred, id, st).then(loadQs).catch(e => note('eQ', e)); }
+
+// ---------- tests ----------
+function loadTests(){ call('getTests', S.cred).then(t => { S.tests = t; renderTests(t); }).catch(e => note('eT', e)); }
+function renderTests(t){
+  $('tBody').innerHTML = t.map(x => `<tr><td class="ltr">${esc(x.TestID)}</td><td>${esc((T('kinds')[x.Kind])||x.Kind)}</td><td>${chip(x.Brand)}</td><td class="ltr">${esc(x.Month)}</td><td dir="auto">${esc(x.Title)}${x.AssignedTo?'<div class="muted ltr">'+esc(x.AssignedTo)+'</div>':''}${x.Region?'<div class="muted">'+esc(x.Region)+'</div>':''}</td>
+    <td class="ltr">${esc(x.PDs)}${x.Models?'<div class="muted">'+esc(x.Models)+'</div>':''}</td><td>${esc(x.NumQuestions)}</td><td>${esc(x.TimeLimitMin)}</td><td>${esc(x.PassMark)}%</td>
+    <td class="ltr">${esc(x.OpenDate)} → ${esc(x.CloseDate)}</td><td><span class="pill ${esc(x.Status)}">${esc(x.Status)}</span></td>
+    <td style="white-space:nowrap"><button class="btn sec sm" onclick="setTest('${esc(x.TestID)}','${x.Status==='Open'?'Closed':'Open'}')">${x.Status==='Open'?T('close'):T('open')}</button>
+      ${x.QIDs ? `<button class="btn sec sm" onclick="viewTest('${esc(x.TestID)}')">${T('viewQs')}</button>` : ''}
+      ${x.Status==='Open' && S.appUrl ? `<button class="btn sm wa" onclick="waTest('${esc(x.Title).replace(/'/g,'')}','${esc(x.CloseDate)}')">${T('wa')}</button>` : ''}</td></tr>`).join('');
+}
+// builder: one card per PD → tick it, set the count, optionally narrow to features (counts = approved questions)
+function renderPdGrid(){
+  const keep = S.pdKeep || {};
+  document.querySelectorAll('#tPdGrid .pdcard').forEach(r => { const pd = r.dataset.pd; keep[pd] = {on: r.querySelector('.pdon').checked, n: r.querySelector('input[type=number]').value, fs: (keep[pd] && keep[pd].fs) || new Set()}; });
+  S.pdKeep = keep;
+  const appr = S.qs.filter(q => q.Status === 'Approved');
+  $('tPdGrid').innerHTML = (S.activePds||S.lists.PD||[]).map(pd => { const k = keep[pd] || (keep[pd] = {on:false, n:10, fs:new Set()});
+    const tot = appr.filter(q => q.PD === pd).length;
+    const fs = featsFor(pd).map((f, i) => { const c = appr.filter(q => q.PD === pd && fList(q.Features).includes(f.f)).length;
+      return c ? `<button type="button" class="fchip ${k.fs.has(f.f)?'on':''}" onclick="togPdFeat('${esc(pd)}',${i})">${esc(LANG==='ar'?f.ar:f.f)}<i>${c}</i></button>` : ''; }).join('');
+    return `<div class="pdcard ${k.on?'on':''}" data-pd="${esc(pd)}"><div class="pdrow"><label><input type="checkbox" class="pdon" ${k.on?'checked':''} onchange="renderPdGrid()" style="width:auto;margin:0">${esc(pd)} <span class="muted">(${tot})</span></label>
+      <input type="number" min="1" max="50" value="${esc(k.n)}"></div>
+      ${k.on && fs ? `<div class="muted" style="margin-top:6px">${T('featsB')}</div><div class="fchips">${fs}</div>` : ''}</div>`; }).join('');
+}
+function togPdFeat(pd, i){ renderPdGrid(); const f = featsFor(pd)[i], k = S.pdKeep[pd]; if(!f || !k) return; k.fs.has(f.f) ? k.fs.delete(f.f) : k.fs.add(f.f); renderPdGrid(); }
+function renderRegs(){
+  const keep = new Set([...document.querySelectorAll('#tRegs input:checked')].map(i => i.value));
+  $('tRegs').innerHTML = (S.regions||[]).map(r => `<label><input type="checkbox" value="${esc(r)}" ${keep.has(r)?'checked':''} style="width:auto;margin:0">${esc(r)}</label>`).join('') || `<span class="muted">—</span>`;
+}
+function plan(){ return [...document.querySelectorAll('#tPdGrid .pdcard')].filter(r => r.querySelector('.pdon').checked)
+  .map(r => ({pd: r.dataset.pd, n: Number(r.querySelector('input[type=number]').value) || 0, features: [...((S.pdKeep[r.dataset.pd]||{}).fs || [])]})).filter(p => p.n > 0); }
+function suggest(){
+  hideMsgs(); const pl = plan();
+  if(!pl.length) return note('eT', T('noPd'));
+  call('suggestTest', S.cred, {Brand:$('tBrand').value, plan:pl}).then(r => {
+    S.draft = {picked: r.picked, pool: r.pool, short: r.short};
+    $('pubOk').innerHTML = ''; $('draft').classList.remove('hide'); renderDraft(); renderPool();
+    $('draft').scrollIntoView({behavior:'smooth'});
+  }).catch(e => note('eT', e));
+}
+const qT = (o, l) => l==='en' ? (o.en || o.ar) : (o.ar || o.en);
+function bqHtml(q, i, editable){
+  return `<div class="bq"><div class="hd"><span class="n">${i+1}</span><b>${esc(q.pd)}</b>${chip(q.brand)}<span class="muted ltr">${esc(q.qid)}</span>
+      ${q.model?`<span class="muted ltr">${esc(q.model)}</span>`:''}${q.difficulty?`<span class="pill">${esc(q.difficulty)}</span>`:''}${(q.features||[]).map(f => `<span class="ftag">${esc(fLbl(f, q.pd))}</span>`).join('')}</div>
+    <div class="tx"><div dir="rtl"><b>${esc(q.ar||q.en)}</b><ol type="A">${q.opts.map(o => `<li class="${o.k===q.correct?'c':''}">${esc(o.ar||o.en)}</li>`).join('')}</ol></div>
+      <div dir="ltr"><b>${esc(q.en||q.ar)}</b><ol type="A">${q.opts.map(o => `<li class="${o.k===q.correct?'c':''}">${esc(o.en||o.ar)}</li>`).join('')}</ol></div></div>
+    ${editable?`<div class="act"><button class="btn sec sm" onclick="swapQ(${i})">${T('replace')}</button><button class="btn sec sm" onclick="removeQ(${i})">${T('remove')}</button></div>`:''}</div>`;
+}
+function renderDraft(){
+  const d = S.draft; if(!d) return;
+  const by = {}; d.picked.forEach(q => { by[q.pd] = (by[q.pd]||0) + 1; });
+  const sum = T('dSum')(d.picked.length, Number($('tTime').value)||0, Number($('tPass').value)||70) + ' — ' + Object.keys(by).map(k => `${k}: ${by[k]}`).join(' • ');
+  const bb = {}; d.picked.forEach(q => { const k = String(q.brand||'').toLowerCase(); if(k) bb[k] = (bb[k]||0) + 1; });
+  const mixed = !$('tBrand').value && bb.toshiba && bb.midea;
+  $('dSum').textContent = sum + (mixed ? ' — ' + T('mixedB')(bb.toshiba, bb.midea) : ''); $('dSum2').textContent = sum;
+  $('eD').style.display = d.short && d.short.length ? 'block' : 'none'; if(d.short && d.short.length) $('eD').textContent = T('short')(d.short.join(', '));
+  $('dList').innerHTML = d.picked.map((q, i) => bqHtml(q, i, true)).join('') || `<p class="muted">${T('noData')}</p>`;
+}
+function swapQ(i){
+  const d = S.draft, cur = d.picked[i], used = new Set(d.picked.map(q => q.qid));
+  const alt = d.pool.filter(q => q.pd === cur.pd && !used.has(q.qid));
+  if(!alt.length){ $('eD').style.display='block'; $('eD').textContent = T('noRepl'); return; }
+  d.picked[i] = alt[Math.floor(Math.random() * alt.length)]; renderDraft(); renderPool();
+}
+function removeQ(i){ S.draft.picked.splice(i, 1); renderDraft(); renderPool(); }
+function addPool(id){ const q = S.draft.pool.find(x => x.qid === id); if(q && !S.draft.picked.some(x => x.qid === id)){ S.draft.picked.push(q); renderDraft(); renderPool(); } }
+function renderPool(){
+  const d = S.draft; if(!d) return;
+  const used = new Set(d.picked.map(q => q.qid)), tx = $('poolQ').value.trim().toLowerCase();
+  const rows = d.pool.filter(q => !tx || [q.qid, q.model, q.en, q.ar, q.pd].join(' ').toLowerCase().includes(tx)).slice(0, 150);
+  $('poolBox').innerHTML = rows.map(q => `<div class="pi"><div style="flex:1"><b>${esc(q.pd)}</b> <span class="muted ltr">${esc(q.qid)} ${esc(q.model)}</span><div dir="auto">${esc(qT(q, LANG))}</div></div>
+    ${used.has(q.qid) ? `<span class="pill Approved">${T('inTest')}</span>` : `<button class="btn sm" onclick="addPool('${esc(q.qid)}')">${T('addQ2')}</button>`}</div>`).join('') || `<div class="pi muted">${T('noData')}</div>`;
+}
+function publish(){
+  hideMsgs(); const d = S.draft; if(!d || !d.picked.length) return;
+  const regs = [...document.querySelectorAll('#tRegs input:checked')].map(i => i.value);
+  const t = {Kind:$('tKind').value, Month:$('tMonth').value, Title:$('tTitle').value, Brand:$('tBrand').value, QIDs:d.picked.map(q => q.qid).join(','),
+    TimeLimitMin:$('tTime').value, PassMark:$('tPass').value, OpenDate:$('tOpen').value, CloseDate:$('tClose').value, Region:regs.join(','), AssignedTo:$('tAssigned').value};
+  call('publishTest', S.cred, t).then(id => {
+    const title = $('tTitle').value, close = $('tClose').value;
+    S.draft = null; $('draft').classList.add('hide'); $('tTitle').value = ''; S.pp = []; ppSync();
+    $('pubOk').innerHTML = `<div class="card"><div class="msg" style="display:block">${esc(T('published')(id))}</div>
+      ${S.appUrl ? `<button class="btn wa" style="margin-top:10px" onclick="waTest('${esc(title).replace(/'/g,'')}','${esc(close)}')">${T('waTest')}</button>` : ''}</div>`;
+    loadTests(); window.scrollTo(0, 0);
+  }).catch(e => { $('eD').style.display='block'; $('eD').textContent = msg(e); });
+}
+// ---------- promoter picker for "only these promoters" ----------
+function ppSync(){
+  $('tAssigned').value = S.pp.join(',');
+  $('ppTags').innerHTML = S.pp.map(id => { const p = S.promoters.find(x => x.id === id) || {name:id};
+    return `<span class="pp-tag"><span dir="auto">${esc(p.name)}</span><b onclick="ppDel('${esc(id)}')">×</b></span>`; }).join('');
+}
+function ppRender(){
+  const q = $('ppQ').value.trim().toLowerCase();
+  const items = S.promoters.filter(p => !S.pp.includes(p.id) && (!q || [p.name,p.id,p.store,p.region].join(' ').toLowerCase().includes(q))).slice(0, 60);
+  $('ppList').innerHTML = items.map(p => `<div class="pp-i" onmousedown="event.preventDefault();ppAdd('${esc(p.id)}')"><span dir="auto"><b>${esc(p.name)}</b> <small class="ltr">${esc(p.id)}</small></span><small dir="auto">${esc(p.store)} • ${esc(p.region)}</small></div>`).join('')
+    || `<div class="pp-i muted">${T('noData')}</div>`;
+  $('ppList').classList.remove('hide');
+}
+function ppAdd(id){ if(!S.pp.includes(id)) S.pp.push(id); $('ppQ').value = ''; ppSync(); ppRender(); $('ppQ').focus(); }
+function ppDel(id){ S.pp = S.pp.filter(x => x !== id); ppSync(); }
+document.addEventListener('click', ev => { const b = $('ppBox'); if(b && !b.contains(ev.target)) $('ppList').classList.add('hide'); });
+
+// ---------- models (Admin + PD managers) ----------
+function loadMd(){ call('getModels', S.cred).then(m => { S.md = m; S.mdSel = new Set(); mdFilters(); renderMd(); }).catch(e => note('eMd', e)); }
+function mdFilters(){
+  const keep = {}; ['mBr','mPd','mTy','mSt'].forEach(k => keep[k] = $(k).value);
+  const u = k => [...new Set(S.md.map(x => x[k]).filter(Boolean))].sort();
+  $('mBr').innerHTML = opts(u('brand'), T('all')); $('mPd').innerHTML = opts(u('pd'), T('all'));
+  $('mSt').innerHTML = `<option value="">${esc(T('all'))}</option>` + ['Active','New','Hero','Discontinued','Inactive'].map(x => `<option value="${x}">${esc(T('ms')[x])}</option>`).join('');
+  Object.keys(keep).forEach(k => { if(keep[k] && [...$(k).options].some(o => o.value === keep[k])) $(k).value = keep[k]; });
+  mdTypes();
+}
+function mdTypes(){
+  const pd = $('mPd').value, cur = $('mTy').value;
+  const ts = [...new Set(S.md.filter(x => !pd || x.pd === pd).map(x => x.type || x.category).filter(Boolean))].sort();
+  $('mTy').innerHTML = opts(ts, T('all')); if(ts.includes(cur)) $('mTy').value = cur;
+}
+function mdRows(){
+  const br = $('mBr').value, pd = $('mPd').value, ty = $('mTy').value, st = $('mSt').value, tx = $('mTx').value.trim().toLowerCase();
+  return S.md.filter(x => (!br || x.brand === br) && (!pd || x.pd === pd) && (!ty || (x.type || x.category) === ty) && (!st || x.status === st) &&
+    (!tx || (x.m + ' ' + x.name).toLowerCase().includes(tx)));
+}
+function renderMd(pdChanged){
+  if(!S.md) return;
+  if(pdChanged) mdTypes();
+  const rows = mdRows(), ST = ['Active','New','Hero','Discontinued','Inactive'];
+  $('mdLegend').innerHTML = ST.map(x => `<span><b class="ms ${x}">${esc(T('ms')[x])}</b>${esc(T('msH')[x])}</span>`).join('');
+  const cnt = {}; S.md.forEach(x => { cnt[x.status] = (cnt[x.status]||0) + 1; });
+  const pdOn = {}, pdAll = {}; S.md.forEach(x => { pdAll[x.pd] = 1; if(x.status !== 'Inactive') pdOn[x.pd] = 1; });
+  const off = Object.keys(pdAll).filter(p => !pdOn[p]);
+  $('mdKpi').innerHTML = `<div>${T('mdTot')}<b>${S.md.length}</b></div>` + ST.map(x => `<div><span class="ms ${x}">${esc(T('ms')[x])}</span><b>${cnt[x]||0}</b></div>`).join('')
+    + (off.length ? `<div style="background:#fee2e2;color:#991b1b">${T('pdOff')}: <b>${esc(off.join(', '))}</b></div>` : '');
+  $('mSel').textContent = S.mdSel.size ? T('selN')(S.mdSel.size) : T('selAll');
+  $('mAll').checked = rows.length > 0 && rows.every(x => S.mdSel.has(x.m));
+  $('mdBtns').innerHTML = ST.map(x => `<button class="btn sec sm" ${S.mdSel.size?'':'disabled'} onclick="mdSet('${x}')"><span class="ms ${x}">${esc(T('ms')[x])}</span></button>`).join(' ');
+  $('mdBody').innerHTML = rows.slice(0, 600).map((x, i) => `<tr class="${x.status==='Inactive'?'off':''}"><td><input type="checkbox" ${S.mdSel.has(x.m)?'checked':''} onchange="mdTog(${S.md.indexOf(x)})"></td>
+    <td class="ltr"><b>${esc(x.m)}</b>${x.name && x.name !== x.m ? `<div class="muted" dir="auto">${esc(x.name).slice(0, 80)}</div>` : ''}</td><td>${chip(x.brand)}</td><td>${esc(x.pd)}</td>
+    <td dir="auto">${esc(x.type)}</td><td dir="auto">${esc(x.category)}</td><td>${x.q || '<span class="muted">0</span>'}</td>
+    <td><select onchange="mdSet(this.value, [${S.md.indexOf(x)}])">${ST.map(o => `<option value="${o}" ${o===x.status?'selected':''}>${esc(T('ms')[o])}</option>`).join('')}</select></td></tr>`).join('')
+    || `<tr><td colspan="8" class="muted">${T('noData')}</td></tr>`;
+}
+function mdTog(i){ const m = S.md[i].m; S.mdSel.has(m) ? S.mdSel.delete(m) : S.mdSel.add(m); renderMd(); }
+function mdAll(on){ mdRows().forEach(x => on ? S.mdSel.add(x.m) : S.mdSel.delete(x.m)); renderMd(); }
+function mdSet(st, idx){
+  hideMsgs();
+  const list = idx ? idx.map(i => S.md[i].m) : [...S.mdSel];
+  if(!list.length) return;
+  call('setModelStatus', S.cred, list, st).then(n => {
+    const set = new Set(list); S.md.forEach(x => { if(set.has(x.m)) x.status = st; });
+    S.models.forEach(x => { if(set.has(x.m)) x.status = st; });
+    if(!idx) S.mdSel = new Set();
+    const on = {}, any = {}; S.md.forEach(x => { any[x.pd] = 1; if(x.status !== 'Inactive') on[x.pd] = 1; });
+    S.activePds = (S.lists.PD || []).filter(pd => !any[pd] || on[pd]);
+    note('mMd', T('mdSaved')(n), true); renderMd();
+  }).catch(e => { note('eMd', e); renderMd(); });
+}
+
+function waTest(title, close){ window.open('https:\/\/wa.me/?text=' + encodeURIComponent(T('waMsgT')(title, close) + '\n' + S.appUrl), '_blank'); }
+function viewTest(id){
+  if($('tView').dataset.id === id){ $('tView').innerHTML = ''; $('tView').dataset.id = ''; return; }
+  call('getTestQuestions', S.cred, id).then(qs => { $('tView').dataset.id = id; $('tView').innerHTML = `<h3 class="ltr">${esc(id)}</h3>` + (qs.map((q, i) => bqHtml(q, i, false)).join('') || `<p class="muted">${T('noData')}</p>`); $('tView').scrollIntoView({behavior:'smooth'}); }).catch(e => note('eT', e));
+}
+function setTest(id, st){ call('setTestStatus', S.cred, id, st).then(loadTests).catch(e => note('eT', e)); }
+
+// ---------- results & trainings ----------
+function loadResults(trainingTab){
+  const m = trainingTab ? $('trMonth').value : $('rMonth').value;
+  call('getResults', S.cred, m).then(r => { S.results = r; renderResults(r); renderTrainings(r); })
+    .catch(e => { $(trainingTab ? 'trOut' : 'rOut').innerHTML = `<div class="err" style="display:block">${esc(msg(e))}</div>`; });
+}
+function renderResults(r){
+  let h = '';
+  const full = r.role==='admin' || r.role==='supervisor';
+  if(full) h += `<div class="card"><div class="grid">
+    <div class="kpi">${T('active')}<b>${r.kpi.active}</b></div><div class="kpi">${T('took')}<b>${r.kpi.participated}</b></div>
+    <div class="kpi">${T('avg')}<b>${pct(r.kpi.avg)}</b></div><div class="kpi">${T('passRate')}<b>${pct(r.kpi.passRate)}</b></div></div></div>`;
+  h += `<div class="card"><h2>${T('byPD')}</h2><div class="grid">${r.pdStats.map(p => `<div class="kpi">${esc(p.pd)}<b>${pct(p.acc)}</b><span class="muted">${p.n} ${T('answers')}</span></div>`).join('') || `<p class="muted">${T('noData')}</p>`}</div></div>`;
+  if(r.role==='pd manager' && r.promoterStats)
+    h += `<div class="card scroll"><h2>${T('byPromoter')}</h2><table><thead><tr><th>${T('promoter')}</th><th>${T('store')}</th><th>${T('regionC')}</th><th>${T('nAns')}</th><th>${T('acc')}</th></tr></thead><tbody>
+      ${r.promoterStats.map(p => `<tr><td dir="auto">${esc(p.name)}<div class="muted ltr">${esc(p.id)}</div></td><td dir="auto">${esc(p.store)}</td><td dir="auto">${esc(p.region)}</td><td>${p.n}</td><td class="ltr">${pct(p.acc)}</td></tr>`).join('') || `<tr><td class="muted">${T('noData')}</td></tr>`}</tbody></table></div>`;
+  if(full){
+    h += `<div class="card scroll"><h2>${T('results')}</h2><table><thead><tr><th>${T('promoter')}</th><th>${T('store')}</th><th>${T('regionC')}</th><th>${T('test')}</th><th>${T('score')}</th><th>${T('result')}</th><th>${T('dur')}</th><th>${T('at')}</th></tr></thead><tbody>
+      ${r.attempts.map(a => `<tr><td dir="auto">${esc(a.name)}<div class="muted ltr">${esc(a.id)}</div></td><td dir="auto">${esc(a.store)}</td><td dir="auto">${esc(a.region)}</td><td class="ltr">${esc(a.test)}</td>
+      <td class="ltr">${pct(a.score)}</td><td><span class="pill ${esc(a.result)}">${esc(a.result)}</span>${a.status==='Late'?' <span class="pill Pending">Late</span>':''}</td>
+      <td class="ltr">${Math.round(a.dur/60)} min</td><td class="ltr">${esc(a.at)}</td></tr>`).join('')}</tbody></table></div>`;
+    h += `<div class="card scroll"><h2>${T('missing')} (${r.missing.length})</h2><table><tbody>${r.missing.map(m => `<tr><td dir="auto">${esc(m.name)}</td><td class="ltr">${esc(m.id)}</td><td dir="auto">${esc(m.store)}</td><td dir="auto">${esc(m.region)}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  h += `<div class="card scroll"><h2>${T('weak')}</h2><table><thead><tr><th>QID</th><th>PD</th><th>${T('model')}</th><th>${T('question')}</th><th>${T('nAns')}</th><th>${T('acc')}</th></tr></thead><tbody>
+    ${r.questionStats.slice(0,30).map(q => `<tr><td class="ltr">${esc(q.qid)}</td><td>${esc(q.pd)}</td><td class="ltr">${esc(q.model)}</td><td dir="auto">${esc(q.text)}</td><td>${q.n}</td><td class="ltr">${pct(q.acc)}</td></tr>`).join('')}</tbody></table></div>`;
+  $('rOut').innerHTML = h;
+}
+function group(list, key){
+  const g = {}; list.forEach(t => { const k = t[key] || '-'; g[k] = g[k] || {k, n:0, pre:[], post:[], gain:[]}; g[k].n++; if(t.pre!=null) g[k].pre.push(t.pre); if(t.post!=null) g[k].post.push(t.post); if(t.gain!=null) g[k].gain.push(t.gain); });
+  const av = a => a.length ? a.reduce((s,x)=>s+x,0)/a.length : null;
+  return Object.values(g).map(x => ({k:x.k, n:x.n, pre:av(x.pre), post:av(x.post), gain:av(x.gain)})).sort((a,b) => b.n - a.n);
+}
+function renderTrainings(r){
+  const k = r.trainingKpi, list = r.trainings || [];
+  const gt = (rows, label) => `<div class="card scroll"><h2>${label}</h2><table><thead><tr><th></th><th>${T('trCount')}</th><th>${T('avgPre')}</th><th>${T('avgPost')}</th><th>${T('avgGain')}</th></tr></thead><tbody>
+    ${rows.map(x => `<tr><td dir="auto"><b>${esc(x.k)}</b></td><td>${x.n}</td><td class="ltr">${pct(x.pre)}</td><td class="ltr">${pct(x.post)}</td><td class="ltr">${gainTxt(x.gain)}</td></tr>`).join('')}</tbody></table></div>`;
+  let h = `<div class="card"><div class="grid">
+    <div class="kpi">${T('trCount')}<b>${k.count}</b></div><div class="kpi">${T('trDone')}<b>${k.done}</b></div>
+    <div class="kpi">${T('avgPre')}<b>${pct(k.avgPre)}</b></div><div class="kpi">${T('avgPost')}<b>${pct(k.avgPost)}</b></div>
+    <div class="kpi">${T('avgGain')}<b>${k.avgGain==null?'–':(k.avgGain>0?'+':'')+pct(k.avgGain)}</b></div></div></div>`;
+  if(list.length){
+    h += `<div class="grid" style="grid-template-columns:1fr 1fr">${gt(group(list,'supervisor'), T('bySup'))}${gt(group(list,'pd'), T('byPd2'))}</div>`;
+    h += `<div class="card scroll"><table><thead><tr><th>${T('date')}</th><th>${T('supervisor')}</th><th>${T('promoter')}</th><th>${T('store')}</th><th>PD</th><th>${T('model')}</th><th>${T('feats')}</th><th>${T('pre')}</th><th>${T('post')}</th><th>${T('gain')}</th><th>${T('status')}</th><th></th></tr></thead><tbody>
+      ${list.map(t => `<tr><td class="ltr">${esc(t.date)}</td><td dir="auto">${esc(t.supervisor)}</td><td dir="auto">${esc(t.name)}</td><td dir="auto">${esc(t.store)}</td><td>${esc(t.pd)}${t.skills?'<div class="muted">'+T('skillsL')+'</div>':''}</td><td class="ltr">${esc(t.models)}</td>
+      <td>${fList(t.features).map(f => `<span class="ftag">${esc(fLbl(f))}</span>`).join('')}</td>
+      <td class="ltr">${pct(t.pre)}</td><td class="ltr">${pct(t.post)}</td><td class="ltr">${gainTxt(t.gain)}</td><td><span class="pill ${esc(t.status)}">${esc(T('st')[t.status]||t.status)}</span></td><td>${t.photo?`<a href="${esc(t.photo)}" target="_blank">📷</a>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+  } else h += `<div class="card"><p class="muted">${T('noData')}</p></div>`;
+  $('trOut').innerHTML = h;
+}
+
+// ---------- team (supervisor / admin) ----------
+function loadTeam(){ call('getTeam', S.cred).then(r => { S.team = r; renderTeam(r); }).catch(e => { $('teamOut').innerHTML = `<div class="err" style="display:block">${esc(msg(e))}</div>`; }); }
+function renderTeam(r){
+  const took = r.promoters.filter(p => p.tookThisMonth).length;
+  let h = isAdmin() && (r.noPin || S.newPins) ? pinCard(r.noPin) : '';
+  h += `<div class="card"><div class="grid">
+    <div class="kpi">${T('stores')}<b>${r.stores.length}</b></div><div class="kpi">${T('promotersN')}<b>${r.promoters.length}</b></div>
+    <div class="kpi">${T('tookM')} (${esc(r.month)})<b>${took} / ${r.promoters.length}</b></div></div></div>`;
+  h += `<div class="card scroll"><h2>${T('stores')}</h2><table><thead><tr><th>${T('store')}</th><th>${T('regionC')}</th><th>${T('promotersN')}</th><th>${T('tookM')}</th><th>${T('avg')}</th></tr></thead><tbody>
+    ${r.stores.map(x => `<tr><td dir="auto"><b>${esc(x.store)}</b></td><td dir="auto">${esc(x.region)}</td><td>${x.n}</td><td>${x.took} / ${x.n}</td><td class="ltr">${x.avg==null?'–':pct(x.avg)}</td></tr>`).join('')}</tbody></table></div>`;
+  h += `<div class="card scroll"><h2>${T('promotersN')}</h2><table><thead><tr><th>${T('promoter')}</th><th>${T('store')}</th><th>${T('regionC')}</th><th>${T('brand')}</th><th>${T('lastScore')}</th><th>${T('knowA')}</th><th>${T('level')}</th><th>${T('trN')}</th></tr></thead><tbody>
+    ${r.promoters.map(x => `<tr><td dir="auto">${esc(x.name)}<div class="muted ltr">${esc(x.id)}</div></td><td dir="auto">${esc(x.store)}</td><td dir="auto">${esc(x.region)}</td><td>${chip(x.brand)}</td>
+      <td class="ltr">${x.last ? `${pct(x.last.score)} <span class="pill ${esc(x.last.result)}">${esc(x.last.result)}</span> <span class="muted">${esc(x.last.month)}</span>` : `<span class="muted">${T('never')}</span>`}</td>
+      <td class="ltr">${x.acc==null?'–':pct(x.acc)} <span class="muted">(${x.answered})</span></td><td>${x.level?`<span class="lvl ${esc(x.level)}">${esc(T('lvl')[x.level]||x.level)}</span>`:'–'}</td><td>${x.trainings}</td></tr>`).join('')}</tbody></table></div>`;
+  $('teamOut').innerHTML = h;
+}
+
+// ---------- first PINs for users who have none (admin) ----------
+function pinCard(n){
+  const L = S.newPins;
+  return `<div class="card" style="border-color:#f59e0b">
+    ${n ? `<h2>⚠ ${esc(T('noPinT')(n))}</h2><p class="muted">${esc(T('noPinHelp'))}</p><button class="btn" onclick="genPins()">${esc(T('genPinB'))}</button>` : ''}
+    ${L && L.length ? `<h2>${esc(T('pinListT'))}</h2><p class="muted">${esc(T('pinListHelp'))}</p>
+      <div class="scroll"><table id="pinTbl"><thead><tr><th>${T('promoter')}</th><th>${T('user')}</th><th>${T('store')}</th><th>PIN</th></tr></thead><tbody>
+      ${L.map(x => `<tr><td dir="auto">${esc(x.name)}</td><td class="ltr">${esc(x.id)}</td><td dir="auto">${esc(x.store)}</td><td class="ltr"><b>${esc(x.pin)}</b></td></tr>`).join('')}</tbody></table></div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sec" onclick="copyPins()">${esc(T('copyPins'))}</button><button class="btn sec" onclick="window.print()">${esc(T('print'))}</button></div>` : ''}
+    <div class="msg" id="mPin"></div><div class="err" id="ePinG"></div></div>`;
+}
+function genPins(){ call('genPins', S.cred).then(l => { S.newPins = l; loadTeam(); }).catch(e => note('ePinG', e)); }
+function copyPins(){ const u = S.appUrl ? S.appUrl.split('?')[0] : '';
+  const t = (S.newPins || []).map(x => `${x.name} (${x.store}) — ${T('user')}: ${x.id} — PIN: ${x.pin}`).join('\n') + (u ? '\n\n' + u : '');
+  const done = () => note('mPin', T('qrCopied'), true);
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(done).catch(() => { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); done(); } catch(e) {} a.remove(); }); }
+
+// ---------- on-site training from the web (supervisor / admin) ----------
+function loadSup(){ call('supHome', S.cred).then(r => { S.sup = r; renderMine();
+  TRF.init('trfWeb', {data:r, call, cred:() => S.cred, lang:() => LANG, msg, onDone: res => { S.sup.trainings = res.trainings.concat(S.sup.trainings); renderMine(); if(S.view==='tTr') loadResults(true); }}); })
+  .catch(e => { $('trMine').innerHTML = `<div class="err" style="display:block">${esc(msg(e))}</div>`; }); }
+function renderMine(){
+  if(!S.sup) return;
+  const list = S.sup.trainings || [];
+  $('trMine').innerHTML = list.length ? list.slice(0, 20).map(t => `<div class="bq"><div class="hd"><b dir="auto">${esc(t.name)}</b><span class="muted" dir="auto">${esc(t.store)} • ${esc(t.date)} ${esc(t.time||'')}</span>
+      <span class="pill ${esc(t.status)}">${esc(T('st')[t.status]||t.status)}</span></div>
+      <div class="muted">${esc([t.pd, t.skills?T('skillsL'):''].filter(Boolean).join(' • '))}${t.models?' • <span class="ltr">'+esc(t.models)+'</span>':''}</div>
+      ${t.features ? `<div>${fList(t.features).map(f => `<span class="ftag">${esc(fLbl(f))}</span>`).join('')}</div>` : ''}
+      <div>${t.pre!=null ? `${T('pre')} <b class="ltr">${pct(t.pre)}</b> → ${T('post')} <b class="ltr">${pct(t.post)}</b> • ${T('gain')} ${gainTxt(t.gain)}` : `${T('postL')}: <b class="ltr">${pct(t.post)}</b>`}</div>
+      <div class="act">${t.status==='PreTest'||t.status==='Training' ? `<button class="btn sm" onclick="sendPost('${esc(t.id)}')">${T('sendPost')}</button>` : ''}
+        ${t.photo ? `<a class="btn sec sm" href="${esc(t.photo)}" target="_blank">📷 ${T('photoL')}</a>` : ''}
+        ${!['Done','NoQuiz'].includes(t.status) ? `<button class="btn sec sm" onclick="refreshTr('${esc(t.id)}')">${T('refresh')}</button>` : ''}
+</div></div>`).join('') : `<p class="muted">${T('noTr')}</p>`;
+}
+function swapTr(t){ const i = S.sup.trainings.findIndex(x => x.id === t.id); if(i >= 0) S.sup.trainings[i] = t; renderMine(); }
+function sendPost(id){ call('releasePost', S.cred, id, '').then(swapTr).catch(e => alert(msg(e))); }
+function refreshTr(id){ call('getTraining', S.cred, id).then(swapTr).catch(e => alert(msg(e))); }
+function waP(name){ window.open('https:\/\/wa.me/?text=' + encodeURIComponent(T('waP')(name) + '\n' + S.appUrl.split('?')[0]), '_blank'); }
+
+// ---------- QR ----------
+// ---------- login QR card (big, ready to share / download / print) ----------
+function qrBrand(b){ S.qrB = b; renderQr(); }
+function rr(x, cx, cy, w, h, r){ x.beginPath(); x.moveTo(cx + r, cy); x.arcTo(cx + w, cy, cx + w, cy + h, r); x.arcTo(cx + w, cy + h, cx, cy + h, r); x.arcTo(cx, cy + h, cx, cy, r); x.arcTo(cx, cy, cx + w, cy, r); x.closePath(); }
+function imgOf(sel){ const i = document.querySelector(sel); return i && i.complete && i.naturalWidth ? i : null; }
+function renderQr(){
+  if(!S.user || !isAdmin()) return;
+  const b = S.qrB || 'toshiba', url = S.appUrl ? S.appUrl.split('?')[0] : '';
+  document.querySelectorAll('#qrSeg button').forEach(x => x.classList.toggle('on', x.dataset.b === b));
+  $('qrUrl').textContent = url || T('noUrl');
+  if(!url || !window.QRCode) return;
+  $('qr').innerHTML = '';
+  new QRCode($('qr'), {text:url, width:640, height:640, colorDark:'#0b2a4a', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M});
+  setTimeout(() => drawQrCard(b), 60);
+}
+function drawQrCard(b){
+  const q = $('qr').querySelector('canvas'); if(!q) return;
+  const W = 1200, H = 1700, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), acc = b === 'toshiba' ? '#e60012' : '#0a8bd6', F = '"Segoe UI",Tahoma,Arial,sans-serif';
+  x.fillStyle = '#f4f6fa'; x.fillRect(0, 0, W, H);
+  x.save(); rr(x, 50, 50, W - 100, H - 100, 48); x.clip(); x.fillStyle = '#fff'; x.fillRect(50, 50, W - 100, H - 100);
+  x.fillStyle = '#0b2a4a'; x.fillRect(50, 50, W - 100, 220); x.restore();
+  const g = imgOf('#logoGroup img'), lm = imgOf('#marks img.lm'), lt = imgOf('#marks img.lt');
+  if(g){ const h = 96, w = g.naturalWidth * h / g.naturalHeight, t = document.createElement('canvas'); t.width = w; t.height = h;
+    const tx = t.getContext('2d'); tx.drawImage(g, 0, 0, w, h); tx.globalCompositeOperation = 'source-in'; tx.fillStyle = '#fff'; tx.fillRect(0, 0, w, h);
+    x.drawImage(t, W - 110 - w, 112, w, h); }
+  const marks = (b === 'toshiba' ? [[lt, 70]] : b === 'midea' ? [[lm, 90]] : [[lm, 76], [lt, 54]]).filter(m => m[0]);
+  if(marks.length){ const ws = marks.map(([i, h]) => i.naturalWidth * h / i.naturalHeight), bw = ws.reduce((a, v) => a + v, 0) + 30 * (marks.length - 1) + 56;
+    x.fillStyle = '#fff'; rr(x, 110, 106, bw, 108, 24); x.fill(); let px = 138;
+    marks.forEach(([i, h], k) => { x.drawImage(i, px, 160 - h / 2, ws[k], h); px += ws[k] + 30; }); }
+  const ar = LANG === 'ar'; x.textAlign = 'center'; x.direction = ar ? 'rtl' : 'ltr'; x.fillStyle = '#0b2a4a'; x.font = 'bold 68px ' + F; x.fillText(T('qcT'), W / 2, 395);
+  x.fillStyle = '#475569'; x.font = '36px ' + F; x.fillText(T('qcSub'), W / 2, 455);
+  x.strokeStyle = acc; x.lineWidth = 8; rr(x, 214, 520, 772, 772, 40); x.stroke();
+  x.drawImage(q, 240, 546, 720, 720);
+  const st = T('qcSteps');
+  st.forEach((t, i) => { const bx = ar ? W - 100 - (i + 1) * 316 + 16 : 116 + i * 316, by = 1340;
+    x.fillStyle = '#f1f5f9'; rr(x, bx, by, 300, 176, 24); x.fill();
+    x.fillStyle = acc; x.beginPath(); x.arc(bx + 150, by + 48, 28, 0, 7); x.fill();
+    x.fillStyle = '#fff'; x.font = 'bold 30px ' + F; x.fillText(String(i + 1), bx + 150, by + 59);
+    x.fillStyle = '#0b2a4a'; x.font = '600 27px ' + F; const words = t.split(' '), lines = []; let ln = '';
+    words.forEach(w => { const tt = ln ? ln + ' ' + w : w; if(x.measureText(tt).width > 260 && ln){ lines.push(ln); ln = w; } else ln = tt; }); lines.push(ln);
+    lines.forEach((l, k) => x.fillText(l, bx + 150, by + 116 + k * 36)); });
+  x.fillStyle = '#94a3b8'; x.font = '24px ' + F; x.fillText('Midea Group • Promoter Tests', W / 2, 1610);
+  const d = c.toDataURL('image/png'); $('qrCard').src = d; $('qrDl').href = d; $('qrDl').download = 'Promoter_Tests_QR_' + b + '.png'; S.qrCanvas = c;
+}
+function qrShare(){
+  const c = S.qrCanvas; if(!c) return;
+  c.toBlob(bl => { const f = new File([bl], 'Promoter_Tests_QR.png', {type:'image/png'}), url = S.appUrl ? S.appUrl.split('?')[0] : '';
+    if(navigator.canShare && navigator.canShare({files:[f]})) navigator.share({files:[f], title:T('qcT'), text:url}).catch(() => {});
+    else if(navigator.share) navigator.share({title:T('qcT'), url}).catch(() => {});
+    else note('mQr', T('qrNoShare'), true); });
+}
+function qrCopy(){ const u = S.appUrl ? S.appUrl.split('?')[0] : ''; if(!u) return;
+  const done = () => note('mQr', T('qrCopied'), true);
+  (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(done).catch(() => { const t = document.createElement('textarea'); t.value = u; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch(e) {} t.remove(); }); }
+applyLang();
+</script>
+</body>
+</html>

@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#0b2a4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Promoter Tests">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Promoter Tests</title>
+<script>
+/* Runs the app outside Google: replaces google.script.run with plain HTTPS calls to the Apps Script API (no Google login, no cookies). */
+(function(){
+  var API = "https://script.google.com/macros/s/AKfycbxxubsK68Ts5Ar3WvX9JHPVBDEj0iuh7eTZ2E0zMttgEQInntSof6iEc2npt6yqcaiP/exec";
+  function run(ok, fail){
+    return new Proxy({}, { get: function(_, k){
+      if (k === 'withSuccessHandler') return function(f){ return run(f, fail); };
+      if (k === 'withFailureHandler') return function(f){ return run(ok, f); };
+      return function(){
+        var args = Array.prototype.slice.call(arguments);
+        fetch(API, { method: 'POST', body: JSON.stringify({ fn: k, args: args }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', redirect: 'follow' })
+          .then(function(r){ return r.json(); })
+          .then(function(j){ if (j.ok) { ok && ok(j.r); } else { fail && fail(new Error(j.e)); } })
+          .catch(function(){ fail && fail(new Error('تعذر الاتصال بالخادم، تحقق من الإنترنت وحاول مرة أخرى ||| Could not reach the server, check the internet and try again')); });
+      };
+    }});
+  }
+  var q = {}; new URLSearchParams(location.search).forEach(function(v, k){ q[k] = v; });
+  window.google = { script: { run: run(), url: { getLocation: function(cb){ cb({ parameter: q, hash: location.hash.slice(1) }); } } } };
+})();
+</script><script>if(new URLSearchParams(location.search).get('page')==='admin'){location.replace('admin.html');}
+if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<style>
+  :root{--blue:#0a8bd6;--navy:#0b2a4a;--toshiba:#e60012;--midea:#0a8bd6;--acc:#0a8bd6;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--ok:#059669;--bad:#dc2626;--gold:#b7791f;--silver:#64748b;--bronze:#9c4221;}
+  *{box-sizing:border-box}
+  [dir=auto]{text-align:start}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);text-align:start}
+  .bar{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+  .group img{height:34px;display:block}.group .txt{font-weight:800;font-size:19px;color:var(--blue);direction:ltr}.group .txt span{color:var(--navy);font-weight:600}
+  .right{display:flex;gap:8px;align-items:center}
+  .marks{display:flex;gap:12px;align-items:center;direction:ltr}.marks img{height:18px}.marks img.lm{height:22px}.marks img.lt{height:14px}
+  .mk{font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px}.mk.m{color:var(--midea);background:#e6f4fc}.mk.t{color:var(--toshiba);background:#fde8ea}
+  .lang{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-weight:700;color:var(--navy);cursor:pointer;font-family:inherit;font-size:13px}
+  .hero{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:18px 16px 46px}
+  .hero .ttl{font-size:13px;opacity:.85}.hero .nm{font-size:20px;font-weight:700;margin-top:4px}.hero .st{font-size:13px;opacity:.85;margin-top:2px}
+  .hero .role{display:inline-block;margin-top:8px;background:rgba(255,255,255,.18);padding:2px 10px;border-radius:20px;font-size:12px}
+  .wrap{max-width:560px;margin:-34px auto 0;padding:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  h2{font-size:17px;margin:0 0 12px;color:var(--navy)} h3{font-size:14px;margin:14px 0 8px;color:var(--navy)}
+  label{display:block;font-size:13px;color:var(--mute);margin:10px 0 6px}
+  input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;font-family:inherit}
+  textarea{min-height:64px}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+  .btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px;font-family:inherit}
+  .btn.acc{background:var(--acc)} .btn.sec{background:#fff;color:var(--navy);border:1px solid var(--line)} .btn.wa{background:#16a34a}
+  .btn.sm{display:inline-block;width:auto;padding:8px 12px;font-size:13px;margin:8px 0 0}
+  .btn:disabled{opacity:.45}
+  .row{display:flex;gap:10px}.row>*{flex:1}
+  .muted{color:var(--mute);font-size:13px}
+  .pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
+  .pill.ok{background:#d1fae5;color:var(--ok)}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.wait{background:#fef3c7;color:#92400e}.pill.info{background:#e6f4fc;color:var(--blue)}
+  .chip{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px;direction:ltr}
+  .chip.Toshiba{color:var(--toshiba);background:#fde8ea}.chip.Midea{color:var(--midea);background:#e6f4fc}.chip.Group{color:var(--navy);background:#e2e8f0}.chip.Kind{color:#5b21b6;background:#ede9fe}
+  .test{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px;border-inline-start:5px solid var(--c,var(--blue))}
+  .test .t{font-weight:700;font-size:16px;margin:6px 0 2px}
+  .err{background:#fee2e2;color:var(--bad);padding:10px 12px;border-radius:10px;font-size:14px;margin-top:10px;display:none}
+  .ok-msg{background:#d1fae5;color:var(--ok);padding:10px 12px;border-radius:10px;font-size:14px;margin-top:10px}
+  .seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px;gap:4px}
+  .seg button{flex:1;border:0;background:transparent;padding:10px 6px;border-radius:9px;font-family:inherit;font-weight:700;color:var(--mute);cursor:pointer;font-size:14px}
+  .seg button.on{background:var(--navy);color:#fff}
+  .prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 14px}.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
+  .qhead{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);gap:8px}
+  .timer{font-weight:700;color:var(--navy);direction:ltr;background:#f1f5f9;padding:3px 10px;border-radius:8px}.timer.low{color:#fff;background:var(--bad)}
+  .qtext{font-size:18px;font-weight:600;line-height:1.6;margin:6px 0 14px}
+  .opt{display:block;width:100%;padding:14px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:16px;margin-bottom:10px;cursor:pointer;font-family:inherit;text-align:start}
+  .opt.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,#fff)}
+  .dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .dots span{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;background:#fff}
+  .dots span.a{background:var(--navy);color:#fff;border-color:var(--navy)}.dots span.c{outline:2px solid var(--acc)}
+  .ring{width:150px;height:150px;border-radius:50%;margin:10px auto;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0)}
+  .ring b{width:120px;height:120px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;direction:ltr;color:var(--navy)}
+  table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 4px;border-bottom:1px solid var(--line)}
+  .kb{margin:10px 0}.kb .top{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+  .kb .track{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:6px}.kb .track i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--blue),var(--navy))}
+  .lvl{font-size:11px;font-weight:800;padding:2px 8px;border-radius:20px;margin-inline-start:6px;color:#fff}
+  .lvl.Gold{background:var(--gold)}.lvl.Silver{background:var(--silver)}.lvl.Bronze{background:var(--bronze)}
+  .rank{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .rank .n{width:30px;height:30px;border-radius:50%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--navy)}
+  .rank .n.g1{background:#fbbf24;color:#fff}.rank .n.g2{background:#94a3b8;color:#fff}.rank .n.g3{background:#c2703d;color:#fff}
+  .rank .who{flex:1}.rank .sc{font-weight:800;direction:ltr;color:var(--navy)}
+  .me-rank{background:#e6f4fc;border-radius:12px;padding:12px;text-align:center;font-weight:700;color:var(--navy);margin-bottom:6px}
+  .mp{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fbfcfe;margin-top:4px}
+  .mp-seg{display:flex;gap:6px;margin-bottom:8px}
+  .mp-seg button{flex:1;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink)}
+  .mp-seg button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .mp .mp-q{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;margin:0;text-align:left}
+  .mp-sel{margin:8px 0;min-height:22px}
+  .mp-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .mp-tag{direction:ltr;background:var(--navy);color:#fff;border-radius:16px;padding:4px 6px 4px 10px;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+  .mp-tag b{cursor:pointer;background:rgba(255,255,255,.22);border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-weight:400}
+  .mp-cnt{font-size:12px;color:var(--mute);margin-top:6px}.mp-cnt a{color:var(--blue);cursor:pointer;text-decoration:underline}
+  .mp-muted{font-size:13px;color:var(--mute)}
+  .mp-groups{max-height:320px;overflow:auto;border-top:1px solid var(--line)}
+  .mp-g{border-bottom:1px solid var(--line)}
+  .mp-h{width:100%;display:flex;align-items:center;gap:8px;padding:10px 4px;background:none;border:0;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;text-align:start}
+  .mp-ar{width:14px;color:var(--mute)}.mp-tn{flex:1}
+  .mp-n{background:#eef2f7;color:var(--mute);border-radius:10px;padding:1px 8px;font-size:12px}
+  .mp-p{background:var(--navy);color:#fff;border-radius:10px;padding:1px 8px;font-size:11px}
+  .mp-list{display:none;padding:0 4px 8px}.mp-g.open .mp-list{display:block}
+  .mp-row{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:8px;cursor:pointer;margin:0;font-weight:400;direction:ltr;color:var(--ink);font-size:13px}
+  .mp-row:hover{background:#eef4fb}.mp-row.on{background:#e7f0fb}
+  .mp-row input{width:18px;height:18px;margin:0;flex:none}
+  .mp-code{direction:ltr;font-size:13px;flex:1;text-align:left;font-family:Consolas,Menlo,monospace}
+  .mp-b{font-size:11px;color:var(--mute)}
+  .mp-row.disc .mp-code{color:var(--mute)}
+  .mp-d{font-size:11px;background:#fff4e5;color:#a15c00;border-radius:8px;padding:1px 6px}
+  .switch{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px}.switch input{width:22px;height:22px}
+  .tr{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+  .tr .h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .scores{display:flex;gap:8px;margin-top:8px}.scores div{flex:1;background:#f8fafc;border-radius:10px;padding:8px;text-align:center;font-size:12px;color:var(--mute)}
+  .scores b{display:block;font-size:17px;color:var(--navy);direction:ltr}
+  .gain-up{color:var(--ok)!important}.gain-down{color:var(--bad)!important}
+  .hint{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:12px 14px;font-size:13px;color:#78350f;margin-bottom:14px}
+  .hint b{display:block;margin-bottom:4px}.hint button{border:0;background:transparent;color:#92400e;font-weight:700;cursor:pointer;padding:6px 0 0;font-family:inherit}
+  .modal{position:fixed;inset:0;background:rgba(11,42,74,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
+  .modal .card{max-width:420px;width:100%}
+  .hide{display:none!important}
+  .loading{position:fixed;inset:0;background:rgba(255,255,255,.7);display:none;align-items:center;justify-content:center;font-weight:700;color:var(--navy);z-index:9}
+  .ltrv{direction:ltr;text-align:left}
+  .foot{text-align:center;color:var(--mute);font-size:11px;padding:10px 0 24px;direction:ltr}
+  .soon{background:linear-gradient(135deg,#fff7ed,#fffbeb);border:1px solid #fed7aa;border-radius:14px;padding:12px 14px;margin-top:10px;display:flex;gap:10px;align-items:center;font-size:14px;color:#9a3412}
+  .soon i{font-style:normal;font-size:22px}
+  .trn-ph{color:var(--blue);font-size:12px;text-decoration:underline}
+  .mp-hr{display:flex;align-items:center;gap:4px}.mp-hr .mp-h{flex:1}
+  .mp-ga{margin:0;padding:6px 8px;cursor:pointer;display:flex;align-items:center}.mp-ga input{width:18px;height:18px;margin:0}
+  .trf-step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;position:relative;transition:opacity .2s}
+  .trf-step.ok{border-color:#a7f3d0}.trf-step.dim{opacity:.55}
+  .trf-h{display:flex;gap:10px;align-items:center;margin-bottom:10px}.trf-h b{font-size:16px;color:var(--navy)}
+  .trf-n{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+  .trf-step.ok .trf-n{background:#059669}
+  .trf-sub{font-size:12px;color:var(--mute);font-weight:400}
+  .trf-lbl{font-size:13px;color:var(--ink);font-weight:700;margin:12px 0 6px}.trf-lbl a{color:var(--blue);cursor:pointer;font-weight:600;text-decoration:underline;font-size:12px}
+  .trf-in{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;margin-bottom:8px}
+  textarea.trf-in{min-height:70px}
+  .trf-mute{color:var(--mute);font-size:13px}
+  .trf-stores{display:flex;flex-wrap:wrap;gap:8px;max-height:230px;overflow:auto}
+  .trf-store{border:1px solid var(--line);background:#f8fafc;border-radius:12px;padding:8px 12px;cursor:pointer;font-family:inherit;text-align:start;display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--ink);font-weight:700}
+  .trf-store small{font-weight:400;color:var(--mute);font-size:11px}
+  .trf-store.on{background:var(--navy);color:#fff;border-color:var(--navy)}.trf-store.on small{color:#cbd5e1}
+  .trf-ps{display:grid;gap:8px}
+  .trf-p{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;cursor:pointer;font-family:inherit;text-align:start;color:var(--ink)}
+  .trf-p.on{border-color:var(--blue);background:#eef7fd;box-shadow:0 0 0 1px var(--blue) inset}
+  .trf-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+  .trf-pi{flex:1;display:flex;flex-direction:column;gap:2px}.trf-pi small{color:var(--mute);font-size:12px}
+  .trf-lv{font-style:normal;font-size:10px;border-radius:8px;padding:1px 6px;background:#eef2f7}.trf-lv.Gold{background:#fdf3d7;color:#8a5a00}.trf-lv.Silver{background:#eef2f7;color:#475569}.trf-lv.Bronze{background:#f8e5dc;color:#8a3a12}
+  .trf-ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;flex:none}
+  .trf-p.on .trf-ck{background:var(--blue);border-color:var(--blue)}
+  .trf-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .trf-chip{border:1.5px solid var(--line);background:#fff;border-radius:22px;padding:9px 16px;font-weight:800;font-family:inherit;cursor:pointer;font-size:14px;color:var(--navy);direction:ltr}
+  .trf-chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .trf-chip.sk{direction:inherit;color:#92400e;border-color:#fcd34d;background:#fffbeb}.trf-chip.sk.on{background:#d97706;border-color:#d97706;color:#fff}
+  .trf-topic{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:#fbfcfe}
+  .trf-th{display:flex;justify-content:space-between;align-items:center}.trf-th b{font-size:15px;color:var(--navy);direction:ltr}
+  .trf-x{border:0;background:#eef2f7;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--mute);line-height:1}
+  .trf-seg{display:flex;gap:6px}.trf-seg button{flex:1;padding:9px 6px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink)}
+  .trf-seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}.trf-seg small{font-weight:400;opacity:.8}
+  .trf-topic .mp{margin-top:8px}
+  .trf-fs{display:flex;flex-wrap:wrap;gap:6px}
+  .trf-f{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 12px;font-size:13px;font-family:inherit;cursor:pointer;color:var(--ink)}
+  .trf-f.on{background:#e0f2fe;border-color:var(--blue);color:var(--navy);font-weight:700}
+  .trf-weak{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px;margin-bottom:10px;font-size:13px}
+  .trf-weak>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .trf-wk{border:1px dashed #f97316;background:#fff;border-radius:14px;padding:5px 10px;font-size:12px;font-family:inherit;cursor:pointer;color:#9a3412}.trf-wk i{font-style:normal;font-weight:800;direction:ltr;display:inline-block}
+  .trf-pbtn{display:flex;gap:8px}
+  .trf-up{flex:1;border:1.5px dashed var(--blue);border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer;color:var(--blue);font-weight:700;font-size:14px;margin:0;background:#f5fbff}
+  .trf-up.sec{border-color:var(--line);color:var(--ink);background:#fff}.trf-up input{display:none}
+  .trf-ph{position:relative;border-radius:12px;overflow:hidden;max-width:360px}.trf-ph img{width:100%;display:block}
+  .trf-ph .trf-x{position:absolute;top:8px;inset-inline-end:8px;background:rgba(0,0,0,.55);color:#fff}
+  .trf-sum{background:#f8fafc;border-radius:12px;padding:12px;display:grid;gap:8px}
+  .trf-avail{font-weight:700;color:#059669;font-size:14px}.trf-avail.none{color:#b45309}
+  .trf-nq{display:flex;align-items:center;gap:8px;font-size:14px}.trf-nq span{flex:1}
+  .trf-nq button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;font-family:inherit}
+  .trf-nq b{min-width:28px;text-align:center;font-size:18px;color:var(--navy)}
+  .trf-need{color:#b45309;font-size:13px;margin-top:10px}
+  .trf-go{width:100%;margin-top:12px;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#059669,#047857);color:#fff;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 6px 16px rgba(5,150,105,.25)}
+  .trf-go:disabled{background:#cbd5e1;box-shadow:none;cursor:not-allowed}
+  .trf-go.sec{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none;font-size:15px}
+  .trf-err{display:none;background:#fee2e2;color:#dc2626;border-radius:10px;padding:10px;margin-top:10px;font-size:14px}
+  .trf-done{background:#fff;border:1px solid #a7f3d0;border-radius:18px;padding:22px 16px;text-align:center}
+  .trf-big{width:72px;height:72px;border-radius:50%;background:#059669;color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;animation:trfPop .4s ease}
+  @keyframes trfPop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+  .trf-done h3{margin:6px 0;color:var(--navy);font-size:19px}.trf-done p{color:var(--mute);font-size:14px}
+  .trf-dp{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px;text-align:start;display:grid;gap:4px}.trf-dp small{color:var(--mute)}
+  .trf-wa{border:0;background:#16a34a;color:#fff;border-radius:10px;padding:10px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:4px}
+  .trf-dd{position:relative}
+  .trf-ddb{width:100%;display:flex;align-items:center;gap:8px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-family:inherit;font-size:15px;cursor:pointer;color:var(--mute);text-align:start}
+  .trf-ddb span{flex:1}.trf-ddb.set{color:var(--navy);font-weight:800;border-color:var(--blue)}.trf-ddb small{color:var(--mute);font-weight:400}.trf-ddb i{font-style:normal;color:var(--mute)}
+  .trf-dd.open .trf-ddb{border-color:var(--blue)}
+  .trf-ddp{border:1px solid var(--line);border-radius:12px;margin-top:6px;padding:8px;background:#fff;box-shadow:0 10px 24px rgba(11,42,74,.12)}
+  .trf-ddp .trf-in{margin-bottom:6px}
+  .trf-ddl{max-height:260px;overflow:auto;display:grid;gap:2px}
+  .trf-ddi{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:#fff;padding:10px;border-radius:8px;font-family:inherit;font-size:14px;cursor:pointer;color:var(--ink);text-align:start;font-weight:600}
+  .trf-ddi:hover{background:#eef4fb}.trf-ddi.on{background:#e0f2fe}.trf-ddi small{color:var(--mute);font-weight:400;font-size:12px;white-space:nowrap}
+  .mp-h1{font-size:11px;background:#fef3c7;color:#92400e;border-radius:8px;padding:1px 6px;font-weight:700}
+  .mp-n1{font-size:11px;background:#dcfce7;color:#166534;border-radius:8px;padding:1px 6px;font-weight:700}
+  body.bk-toshiba .marks .lm,body.bk-toshiba .marks .mk.m{display:none}
+  body.bk-midea .marks .lt,body.bk-midea .marks .mk.t{display:none}
+  body.bk-toshiba .marks img.lt{height:17px}body.bk-midea .marks img.lm{height:26px}
+  body{transition:background .25s}
+  .pvbar{position:sticky;top:0;z-index:8;background:#f59e0b;color:#1f1300;text-align:center;font-size:13px;font-weight:700;padding:6px}
+</style>
+<style id="thCss"></style>
+</head>
+<body>
+<div class="bar">
+  <div class="group" id="logoGroup"><img src="data:image/png;base64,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" alt="Midea Group"></div>
+  <div class="right">
+    <div class="marks" id="marks"><img class="lm" src="data:image/png;base64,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" alt="Midea"><img class="lt" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPQAAAAoCAMAAAD+DSeYAAAASFBMVEX+Y2P+Vlb+KCj+8fH/WVn+oaH+qKj+lJT+bm7+1tb/iIj+ISH4JSX/Ozv/zMz+AAAAAAD+/v7/AAD/Ojr+JSX+Fxf/fn7+WFifgRl7AAAAGHRSTlOd5+0nB1sYoFZW6q4XX5j+AAYDBP39A/wOshr9AAAGRElEQVR42rVajZKDKAwGBKxt7woo+P5vekEFEq1S9zQ7O7NrU5IP8o+Mj0fEtQ0GSDtjmpaxkQsxRBJ85KxtrDHWZAImq1oGH81MwDaODNiMCYmnyHtam74Lf+XnnMGSzsiiQ2uk0UZ91ZRzWL+zSMC0XrBrbo04mP8c0aBB3IRGMbFh9YIrCxotkpzRTAzbRTxndlomksiPeZM3zJoGPQdx8FO+/zI9CHnsKukHzhqC+gs3s30BPfwAWppub3OGLM65g8V4VmoPNN8HzWbQh8fDdd58oN6yNYOAMzkDugfTOhDXzKco7ZHViMaFO0GDgHLW1lm+Y7O/gpZGHTLNp6grXFHzO0F/uHXpLIPptrq0ZVPqoINphpo4+XVz1yvJW0EPTT7KYNsvWpoT5t1X0EAgeYAYrPbOUd8LGo6yhKovuogui6uDtromLR41JBXC5ieiTJPQ+0Az4/Jq33gfOX7XQRu2yRCD32yiNtiixFNN1I4EtLsItBcLEeVfCTQEXl/S5XZTDGsTPcuiY37YamkFRsMeb6m1fDPuiX1LDPqVCxaUOiC8XgX62SR6cCx1AYXDi2i3CcSw7AYo4DFc3aCyISqeCQdrZt7IIGAP3mGiNyoSeDcFmitAt1+1g/A9rafJYk1RS6X4zfqZZI9ApIdAwejyfFDm7ZwEcr3D+R/kIdBDZ3Xa83cxn+4ynwb70zNJFLLSSQdk3fBdgYoySU864JNjJQ6S59xqWyo9tQta9Xouq6GEZpnm6gGDtoVOnnTWD1ly8umeqILOBqJK+Ak0+Kon6uTmwkpa47EPdQ8X7SRYsyJsjtiJToEOcnaf0JtNoHLOEhkoqKmlVP0BdJH+RPVrwO4kIBsgPthfi5svJ3v4tZuKDJP4m0+jSLScP0menHh9su86aHSCT4NBWwyaWAQkCugQgdpW6WYx9M1JezGInHvE50z01smlUVMg5kBJmg2vrEQOsJQKVdDYQWAvd0Hbr8VqLFCEeDHVmGTo4lMtdep5eunWSfnD5uBtsZtDtsFdZtqXU6D/QYXeFvR4UONwlfbrCtDfq8JZgjUd1suR9NPO9n0K9GMXtAOrag/rc7Y0QbeA9oKlKBIcYgSFLYlr88ZcBpr8/70rkXeBHtsuRw2cRrwEtUgybSYXuAx0bKgPAYFDhdvM28dBmptdeqDlj7YF2ZK0rgMdh0rcV3vLu3zaz8sDRE9qprgNgj65EnQUqjgMQne0E3GMdnH0xqhV1I5Yt5IB8lpAj+bS9xRohoZvq+LEzKU+bGynWpgVs9cL0q8/BD1gOgOaq4VAkseh2lmHSrshtUePVdNxCjQtToInoGWAtkW6wgFllsat3zzPQabW6ULdHysyHKVgtEUSFO8SoQbEvs+CRmUo9BKf9UmXujPSuiEYpkh2Se2duizYZKQ2RCmiruep4FvNb06VobjhAHHEsoxql26qVXPdA5kz4NJ9UCvQTdBL36DDH7ssjUsR8D5nKzFjymKnGg5uQxo4WrIbI4B+bbr5aRheSvLNSf+PIUIGrSloMvLYHUXXQMPsiwwRpo6x7x2dqLAV6NxRkpO+DnSecTg6MAi2rY0PR7Dv+hABRYbYMyY1O1xqP4gbABo5u7Uk1X+3CmRXjIuwGrGhro2rJy1qoC31kmFcHJfjnmqIXszInUceDKLsGqv/S0DzNLYEPegM2FbLAOg2+xpoku0Pr7Na0gAIDkQT9TpPXz33jgag/C+1TxW0/GEh4A+meicwXzbdBxoCMwmuHFMB55tQBV29pIpVgXOhyhYvf2694RhIlS3w2NHaJ9ajCrraPS3sVTcQzc2g4Q0GNDEbG1wt0ZluHTT96Juw6Q2N4I4vN7f99MWgRedwXIEvlXPWllwK/AA63g2J+kgkHFoEsEl3J2jfkuscCNLkLRSDP/oFNPzX7Fz0TcMvm26F1W4//W1G9vM7J7+AFnFo2eBwhd8AAt3QSygMgRa7oJcXbWij7Ic45rR4/m+aB9u005Hv0WQ2Xz3pcQXaL6CHvddsQAC8wORoKqcA6LiQFbGpYYgdQ1jdS4Q4guhiMfCcKL7IpJp5t7D3Q3U6NR7PRHH23eC5NytSigFC3M3SmZpAB8RoYpegCwemtv1XN1NqlaXnIYsvIsrX2/8A5x4a3UGp5skAAAAASUVORK5CYII=" alt="Toshiba"></div>
+    <button class="lang" id="langBtn" onclick="toggleLang()">EN</button>
+  </div>
+</div>
+<div class="hero">
+  <div class="ttl" data-i="platform"></div>
+  <div class="nm" id="hName" dir="auto"></div>
+  <div class="st" id="hStore" dir="auto"></div>
+  <div class="role hide" id="hRole"></div>
+</div>
+<div class="wrap">
+
+  <!-- ADMIN VIEW SWITCH -->
+  <div id="admBar" class="card hide"><div class="row">
+    <button class="btn sm" id="abSup" onclick="loadSup()" data-i="viewSup"></button>
+    <button class="btn sm" id="abHome" onclick="loadHome()" data-i="viewProm"></button>
+    <button class="btn sm" onclick="openAdmin()" data-i="viewAdmin"></button>
+  </div></div>
+
+  <!-- LOGIN -->
+  <div id="vLogin" class="card">
+    <h2 data-i="login"></h2>
+    <label data-i="user"></label>
+    <input id="uid" class="ltrv" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <label data-i="pin"></label>
+    <input id="pin" type="password" class="ltrv" autocomplete="current-password" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter')login()">
+    <button class="btn" onclick="login()" data-i="enter"></button>
+    <div class="err" id="eLogin"></div>
+    <p class="muted" data-i="loginHelp"></p>
+  </div>
+
+  <!-- CHANGE PIN -->
+  <div id="vPin" class="card hide">
+    <h2 data-i="newPinT"></h2>
+    <p class="muted" data-i="newPinHelp"></p>
+    <label data-i="newPin"></label><input id="np1" type="password" class="ltrv" inputmode="numeric" maxlength="6">
+    <label data-i="newPin2"></label><input id="np2" type="password" class="ltrv" inputmode="numeric" maxlength="6" onkeydown="if(event.key==='Enter')savePin()">
+    <button class="btn" onclick="savePin()" data-i="savePin"></button>
+    <div class="err" id="ePin"></div>
+  </div>
+
+  <!-- PROMOTER -->
+  <div id="vHome" class="hide">
+    <div class="hint hide" id="a2hs"><b data-i="a2hsT"></b><span data-i="a2hs"></span><br><button onclick="hideHint()" data-i="gotIt"></button></div>
+    <div class="seg">
+      <button data-p="pTests" class="on" onclick="pTab('pTests')" data-i="tabTests"></button>
+      <button data-p="pLevel" onclick="pTab('pLevel')" data-i="tabLevel"></button>
+      <button data-p="pBoard" onclick="pTab('pBoard')" data-i="tabBoard"></button>
+    </div>
+    <div id="pTests">
+      <div class="card"><h2 data-i="available"></h2><div id="tests"></div></div>
+      <div class="card"><h2 data-i="history"></h2><div id="history"></div></div>
+    </div>
+    <div id="pLevel" class="hide"><div class="card"><h2 data-i="myLevel"></h2><div id="level"></div><p class="muted" data-i="levelHelp"></p></div></div>
+    <div id="pBoard" class="hide"><div class="card"><h2 id="boardT"></h2><div id="board"></div></div></div>
+    <button class="btn sec" onclick="logout()" data-i="logout"></button>
+  </div>
+
+  <!-- SUPERVISOR -->
+  <div id="vSup" class="hide">
+    <div class="seg">
+      <button data-s="sNew" class="on" onclick="sTab('sNew')" data-i="tabNew"></button>
+      <button data-s="sList" onclick="sTab('sList')" data-i="tabMine"></button>
+    </div>
+    <div id="sNew"><div id="trfApp"></div></div>
+    <div id="sList" class="hide"><div class="card"><h2 data-i="tabMine"></h2><div id="trList"></div></div></div>
+    <button class="btn sec" onclick="logout()" data-i="logout"></button>
+  </div>
+
+  <!-- PD MANAGER -->
+  <div id="vMgr" class="card hide" style="text-align:center">
+    <h2 data-i="mgrT"></h2>
+    <p class="muted" data-i="mgrHelp"></p>
+    <a class="btn" id="mgrLink" target="_top" style="text-decoration:none" data-i="openPanel"></a>
+    <button class="btn sec" onclick="logout()" data-i="logout"></button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="vQuiz" class="hide">
+    <div class="card">
+      <div class="qhead"><span id="qTitle" dir="auto"></span><span class="timer" id="timer"></span></div>
+      <div class="prog"><i id="bar"></i></div>
+      <div class="muted" id="qNum"></div>
+      <div class="qtext" id="qText" dir="auto"></div>
+      <div id="opts"></div>
+      <div class="row">
+        <button class="btn sec" id="bPrev" onclick="move(-1)" data-i="prev"></button>
+        <button class="btn acc" id="bNext" onclick="move(1)" data-i="next"></button>
+      </div>
+      <div class="dots" id="dots"></div>
+      <button class="btn sec" onclick="askSubmit()" data-i="finish"></button>
+      <div class="err" id="eQuiz"></div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="vResult" class="hide card" style="text-align:center">
+    <h2 data-i="submitted"></h2>
+    <div class="ring" id="ring"><b id="rScore"></b></div>
+    <div id="rPill"></div>
+    <p class="muted" id="rDetail"></p>
+    <button class="btn" onclick="backHome()" data-i="home"></button>
+  </div>
+</div>
+
+<div class="modal" id="mConfirm"><div class="card">
+  <h2 data-i="confirmT"></h2>
+  <p id="mText" class="muted"></p>
+  <div class="row"><button class="btn sec" onclick="closeModal()" data-i="back"></button><button class="btn acc" onclick="submit()" data-i="submit"></button></div>
+</div></div>
+<div class="foot" id="foot">Midea Group • Midea | Toshiba</div>
+<div class="loading" id="loading"></div>
+
+<script>
+// ---------- grouped model picker (shared by the app and the web panel) ----------
+// MP.init(rootId, {models:[{m,brand,d,t,c}], brand:'Toshiba'|'Midea'|'', lang:()=>'ar'|'en'})  •  MP.get(rootId) -> [model codes]
+const MP = (() => {
+  const st = {};
+  const TXT = {
+    ar:{all:'الكل', search:'ابحث بكود الموديل', none:'لم يتم اختيار موديل بعد', sel:n=>`تم اختيار ${n}`, clear:'مسح', disc:'متوقف', other:'أخرى', empty:'لا توجد موديلات لهذا الـ PD', noMatch:'لا توجد نتائج', picked:n=>`${n} مختار`, grpAll:'تحديد المجموعة', nw:'جديد'},
+    en:{all:'All', search:'Search model code', none:'No model selected yet', sel:n=>`${n} selected`, clear:'Clear', disc:'Disc.', other:'Other', empty:'No models for this PD', noMatch:'No match', picked:n=>`${n} selected`, grpAll:'Select group', nw:'New'}
+  };
+  const e = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const L = id => TXT[(st[id].lang && st[id].lang()) === 'en' ? 'en' : 'ar'];
+  function init(id, o){
+    const prev = st[id];
+    st[id] = { models: o.models || [], brand: o.brand || '', q: '', sel: prev && o.keep ? prev.sel : new Set(), open: new Set(), lang: o.lang, onChange: o.onChange };
+    const brands = [...new Set(st[id].models.map(x => x.brand).filter(Boolean))];
+    if (st[id].brand && !brands.some(b => b.toLowerCase() === st[id].brand.toLowerCase())) st[id].brand = '';
+    render(id);
+  }
+  function list(id){
+    const s = st[id], b = s.brand.toLowerCase(), q = s.q.toLowerCase();
+    return s.models.filter(x => (!b || !x.brand || x.brand.toLowerCase() === b) && (!q || x.m.toLowerCase().includes(q)));
+  }
+  function groups(id){
+    const t = L(id), items = list(id), g = {};
+    items.forEach(x => { const k = x.t || t.other; (g[k] = g[k] || []).push(x); });
+    return g;
+  }
+  function render(id){
+    const s = st[id], root = document.getElementById(id); if(!root) return;
+    const t = L(id), brands = [...new Set(s.models.map(x => x.brand).filter(Boolean))].sort();
+    const gr = groups(id);
+    const keys = Object.keys(gr).sort((a, b) => gr[b].length - gr[a].length || a.localeCompare(b));
+    const autoOpen = s.q || keys.length === 1;
+    const all = [...s.sel], tags = all.slice(0, 6).map(m => `<span class="mp-tag">${e(m)}<b onclick="MP.toggle('${id}','${e(m)}')">×</b></span>`).join('') + (all.length > 6 ? `<span class="mp-tag">+${all.length - 6}</span>` : '');
+    root.innerHTML = `
+      ${brands.length > 1 ? `<div class="mp-seg">${['', ...brands].map(b => `<button type="button" class="${s.brand.toLowerCase()===b.toLowerCase()?'on':''}" onclick="MP.brand('${id}','${e(b)}')">${b ? e(b) : t.all}</button>`).join('')}</div>` : ''}
+      <input class="mp-q" dir="ltr" placeholder="${t.search}" value="${e(s.q)}" oninput="MP.search('${id}',this.value)">
+      <div class="mp-sel">${s.sel.size ? `<div class="mp-tags">${tags}</div><div class="mp-cnt">${t.sel(s.sel.size)} • <a onclick="MP.clear('${id}')">${t.clear}</a></div>` : `<span class="mp-muted">${t.none}</span>`}</div>
+      <div class="mp-groups">${!s.models.length ? `<div class="mp-muted">${t.empty}</div>` : !keys.length ? `<div class="mp-muted">${t.noMatch}</div>` :
+        keys.map(k => {
+          const rows = gr[k].slice().sort((a, b) => (a.d - b.d) || ((b.h||0) - (a.h||0)) || ((b.n||0) - (a.n||0)) || a.m.localeCompare(b.m));
+          const n = rows.filter(x => s.sel.has(x.m)).length, open = autoOpen || s.open.has(k), full = n === rows.length;
+          return `<div class="mp-g ${open?'open':''}"><div class="mp-hr"><button type="button" class="mp-h" onclick="MP.fold('${id}','${e(k)}')">
+              <span class="mp-ar">${open?'▾':'▸'}</span><span class="mp-tn">${e(k)}</span><span class="mp-n">${rows.length}</span>${n?`<span class="mp-p">${t.picked(n)}</span>`:''}</button>
+              <label class="mp-ga" title="${t.grpAll}"><input type="checkbox" ${full?'checked':''} onchange="MP.group('${id}','${e(k)}',this.checked)"></label></div>
+            <div class="mp-list">${rows.map(x => `<label class="mp-row ${x.d?'disc':''} ${s.sel.has(x.m)?'on':''}"><input type="checkbox" ${s.sel.has(x.m)?'checked':''} onchange="MP.toggle('${id}','${e(x.m)}')">
+              <span class="mp-code">${e(x.m)}</span>${brands.length>1 && !s.brand ? `<span class="mp-b">${e(x.brand)}</span>` : ''}${x.h?`<span class="mp-h1">★ Hero</span>`:''}${x.n?`<span class="mp-n1">${t.nw}</span>`:''}${x.d?`<span class="mp-d">${t.disc}</span>`:''}</label>`).join('')}</div></div>`;
+        }).join('')}</div>`;
+    const qi = root.querySelector('.mp-q'); if (s._focus) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); s._focus = false; }
+  }
+  const changed = id => { render(id); if (st[id].onChange) st[id].onChange(id); };
+  return {
+    init, has: id => !!st[id], drop: id => { delete st[id]; }, get: id => st[id] ? [...st[id].sel] : [],
+    toggle(id, m){ const s = st[id]; s.sel.has(m) ? s.sel.delete(m) : s.sel.add(m); changed(id); },
+    group(id, k, on){ (groups(id)[k] || []).forEach(x => on ? st[id].sel.add(x.m) : st[id].sel.delete(x.m)); st[id].open.add(k); changed(id); },
+    brand(id, b){ st[id].brand = b; render(id); },
+    search(id, v){ st[id].q = v.trim(); st[id]._focus = true; render(id); },
+    fold(id, k){ const o = st[id].open; o.has(k) ? o.delete(k) : o.add(k); render(id); },
+    clear(id){ st[id].sel.clear(); changed(id); },
+    refresh(id){ if (st[id]) render(id); }
+  };
+})();
+// ---------- on-site training wizard (shared by the app and the web panel) ----------
+// TRF.init(rootId, {data: supHome(), call:(fn,...a)=>Promise, cred:()=>cred, lang:()=>'ar'|'en', onDone:(res)=>{}})
+const TRF = (() => {
+  const TX = {
+    ar:{s1:'المتجر', s1h:'اختر المتجر الذي تزوره الآن', storePh:'ابحث باسم المتجر أو المروج أو المنطقة', pickStore:'— اختر المتجر —', promN:'مروج', noMatch:'لا توجد نتائج', prom:'المروج', promH:'اختر المروج (أو أكثر) الذي تم تدريبه',
+      selAll:'اختيار الكل', s2:'محتوى التدريب', s2h:'اختر القسم (PD) الذي دربت عليه، أو مهارات البيع', skills:'مهارات البيع',
+      scope:'نطاق التدريب', allPd:n=>`كل موديلات ${n}`, someModels:'موديلات محددة', feats:'الخصائص التي ركزت عليها (اختياري)', featsHint:'بدون اختيار = كل الخصائص',
+      weak:'نقاط ضعف المروج (من نتائجه)', weakAdd:'اضغط لإضافتها للتدريب', s3:'الصورة والملاحظات', photo:'صورة أثناء التدريب', cam:'التقاط صورة', gal:'رفع من الجهاز',
+      rmPhoto:'حذف الصورة', notes:'ملاحظات المشرف (اختياري)', notesPh:'ما الذي تم التركيز عليه؟ ملاحظات على أداء المروج…', s4:'إنهاء الزيارة',
+      numQ:'عدد أسئلة الاختبار', avail:n=>`${n} سؤال متاح في البنك لهذا التدريب`, availNone:'لا توجد أسئلة في البنك لما تم اختياره بعد — سيُسجل التدريب بدون اختبار',
+      auto:(a,b)=>`بعد الإنهاء يختار النظام الأسئلة تلقائياً ويرسل الاختبار للمروج بعد ${a}–${b} دقيقة`, finish:'إنهاء التدريب والزيارة',
+      need1:'اختر المتجر والمروج', need2:'اختر القسم (PD) أو مهارات البيع', needM:pd=>`اختر موديل واحد على الأقل في ${pd} أو اختر "كل الموديلات"`,
+      done:'تم تسجيل التدريب الميداني', doneSub:(n,a,b)=>`سيصل للمروج اختبار من ${n} أسئلة تلقائياً خلال ${a}–${b} دقيقة.`, noQuiz:'تم تسجيل التدريب (لا توجد أسئلة في البنك لهذا المحتوى بعد).',
+     
+      again:'تسجيل تدريب جديد', last:d=>`آخر تدريب: ${d}`, never:'لم يتدرب بعد', lvl:{Gold:'ذهبي',Silver:'فضي',Bronze:'برونزي'}, noStores:'لا يوجد مروجون في نطاقك',
+      models:'موديل', photoErr:'تعذر قراءة الصورة', sending:'جارٍ رفع الصورة وحفظ التدريب…', pickStore:'اختر المتجر أولاً'},
+    en:{s1:'Store', s1h:'Choose the store you are visiting', storePh:'Search store, promoter or region', pickStore:'— choose the store —', promN:'promoters', noMatch:'No match', prom:'Promoter', promH:'Choose the promoter(s) you trained',
+      selAll:'Select all', s2:'Training content', s2h:'Choose the PD you trained on, or selling skills', skills:'Selling skills',
+      scope:'Training scope', allPd:n=>`All ${n} models`, someModels:'Specific models', feats:'Features you focused on (optional)', featsHint:'None selected = all features',
+      weak:'Promoter weak points (from results)', weakAdd:'Tap to add to the training', s3:'Photo & notes', photo:'Photo during the training', cam:'Take photo', gal:'Upload',
+      rmPhoto:'Remove photo', notes:'Supervisor notes (optional)', notesPh:'What did you focus on? Notes on the promoter…', s4:'Finish the visit',
+      numQ:'Quiz questions', avail:n=>`${n} questions available in the bank for this training`, availNone:'No bank questions for this selection yet — the training is logged without a quiz',
+      auto:(a,b)=>`After you finish, the system picks the questions and sends the quiz to the promoter ${a}–${b} min later`, finish:'Finish training & visit',
+      need1:'Choose the store and the promoter', need2:'Choose a PD or selling skills', needM:pd=>`Choose at least one ${pd} model or "All models"`,
+      done:'On-site training logged', doneSub:(n,a,b)=>`A ${n}-question quiz will reach the promoter automatically in ${a}–${b} minutes.`, noQuiz:'Training logged (no bank questions for this content yet).',
+     
+      again:'Log another training', last:d=>`Last training: ${d}`, never:'Not trained yet', lvl:{Gold:'Gold',Silver:'Silver',Bronze:'Bronze'}, noStores:'No promoters in your scope',
+      models:'models', photoErr:'Could not read the photo', sending:'Uploading the photo and saving…', pickStore:'Choose the store first'}
+  };
+  let R = null;   // single instance per page
+  const e = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const L = () => TX[R.o.lang && R.o.lang() === 'en' ? 'en' : 'ar'];
+  const isAr = () => !(R.o.lang && R.o.lang() === 'en');
+  const pct = v => v==null ? '–' : Math.round(v*100) + '%';
+  const fName = (pd, f) => { const x = (R.d.features||[]).find(y => y.pd === pd && y.f === f); return x ? (isAr() ? x.ar : x.f) : f; };
+  const featsOf = pd => (R.d.features||[]).filter(x => x.pd === pd && x.f.toLowerCase() !== 'selling skills');
+  const pdsAll = () => R.d.pds || (R.d.lists && R.d.lists.PD) || [];
+
+  function fresh(){ return {store:'', sq:'', sel:new Set(), topics:{}, skills:false, notes:'', photo:null, numQ:R.d.defaults.numQ || 5, done:null}; }
+  function init(id, o){
+    const keep = R && R.id === id ? R.s : null;
+    R = {id, o, d:o.data, s: keep && !keep.done ? keep : null};
+    if(!R.s) R.s = fresh();
+    const root = document.getElementById(id);
+    if(!root._trf){ root._trf = 1; root.addEventListener('click', onClick); root.addEventListener('input', onInput); root.addEventListener('change', onChange); }
+    render();
+  }
+  const promoters = () => (R.d.promoters||[]).filter(p => (p.store||'-') === R.s.store);
+  const selP = () => (R.d.promoters||[]).filter(p => R.s.sel.has(p.id));
+  const brand = () => { const b = [...new Set(selP().map(p => (p.brand||'').toLowerCase()))]; return b.length === 1 ? b[0] : ''; };
+  const okB = q => !brand() || !q.b || q.b.toLowerCase() === brand();
+  const isSk = q => (q.f||[]).some(f => f.toLowerCase() === 'selling skills');
+
+  function avail(){
+    const used = new Set(), qi = R.d.qIndex || [];
+    Object.keys(R.s.topics).forEach(pd => {
+      const t = R.s.topics[pd], fs = [...t.feats].map(x => x.toLowerCase()), ms = t.mode === 'models' ? MP.get(mpId(pd)).map(x => x.toLowerCase()) : [];
+      qi.filter(q => q.pd === pd && okB(q) && !isSk(q) && (!fs.length || q.f.some(f => fs.includes(f.toLowerCase()))) &&
+        (!ms.length || q.m.some(m => ms.includes(m.toLowerCase())) || !q.m.length)).forEach(q => used.add(q.id));
+    });
+    if(R.s.skills){ const tp = Object.keys(R.s.topics); qi.filter(q => okB(q) && isSk(q) && (!tp.length || tp.includes(q.pd))).forEach(q => used.add(q.id)); }
+    return used.size;
+  }
+  const mpId = pd => R.id + '-mp-' + pd;
+  function valid(){
+    const t = L();
+    if(!R.s.store || !R.s.sel.size) return t.need1;
+    const pds = Object.keys(R.s.topics);
+    if(!pds.length && !R.s.skills) return t.need2;
+    const bad = pds.find(pd => R.s.topics[pd].mode === 'models' && !MP.get(mpId(pd)).length);
+    if(bad) return t.needM(bad);
+    return '';
+  }
+
+  function render(){
+    const root = document.getElementById(R.id); if(!root) return;
+    const t = L(), s = R.s;
+    if(s.done){ root.innerHTML = doneHtml(); return; }
+    const q = s.sq.trim().toLowerCase();
+    const stores = (R.d.stores||[]).filter(x => !q || (x.store + ' ' + x.region + ' ' + (R.d.promoters||[]).filter(p => (p.store||'-') === x.store).map(p => p.name + ' ' + p.id).join(' ')).toLowerCase().includes(q));
+    const ps = promoters(), pds = pdsAll(), sp = selP();
+    const st1 = s.store && s.sel.size, st2 = Object.keys(s.topics).length || s.skills, st3 = !!(s.photo || s.notes.trim());
+    const weak = []; sp.forEach(p => (p.weakF||[]).forEach(w => { if(!weak.some(x => x.pd===w.pd && x.f===w.f)) weak.push(w); }));
+    const n = avail(), err = valid();
+    root.innerHTML = `
+    <div class="trf-step ${st1?'ok':''}"><div class="trf-h"><span class="trf-n">${st1?'✓':'1'}</span><div><b>${t.s1}</b><div class="trf-sub">${t.s1h}</div></div></div>
+      <div class="trf-dd ${s.dd?'open':''}"><button type="button" class="trf-ddb ${s.store?'set':''}" data-act="dd"><span dir="auto">${s.store ? e(s.store) : t.pickStore}</span>${s.store ? `<small>${e((R.d.stores||[]).find(x => x.store===s.store)?.region||'')}</small>` : ''}<i>▾</i></button>
+        ${s.dd ? `<div class="trf-ddp"><input class="trf-in" data-in="sq" placeholder="${t.storePh}" value="${e(s.sq)}" dir="auto">
+          <div class="trf-ddl">${stores.map(x => `<button type="button" class="trf-ddi ${s.store===x.store?'on':''}" data-act="store" data-v="${e(x.store)}"><span dir="auto">${e(x.store)}</span><small>${e(x.region)} • ${x.n} ${t.promN}</small></button>`).join('') || `<div class="trf-mute">${(R.d.stores||[]).length ? t.noMatch : t.noStores}</div>`}</div></div>` : ''}</div>
+      ${s.store ? `<div class="trf-lbl">${t.prom} <span class="trf-sub">${t.promH}</span>${ps.length>1?` <a data-act="selall">${t.selAll}</a>`:''}</div>
+        <div class="trf-ps">${ps.map(p => `<button type="button" class="trf-p ${s.sel.has(p.id)?'on':''}" data-act="prom" data-v="${e(p.id)}">
+          <span class="trf-av">${e((p.name||'?').trim().charAt(0))}</span><span class="trf-pi"><b dir="auto">${e(p.name)}</b>
+          <small>${[p.brand?e(p.brand):'', p.acc==null?'':pct(p.acc)+(p.level?` <i class="trf-lv ${e(p.level)}">${e(t.lvl[p.level]||p.level)}</i>`:''), p.lastTr?e(t.last(p.lastTr)):t.never].filter(Boolean).join(' • ')}</small></span>
+          <span class="trf-ck">${s.sel.has(p.id)?'✓':''}</span></button>`).join('')}</div>` : ''}
+    </div>
+
+    <div class="trf-step ${st2?'ok':''} ${st1?'':'dim'}"><div class="trf-h"><span class="trf-n">${st2?'✓':'2'}</span><div><b>${t.s2}</b><div class="trf-sub">${t.s2h}</div></div></div>
+      ${weak.length ? `<div class="trf-weak"><b>${t.weak}</b> <span class="trf-sub">${t.weakAdd}</span><div>${weak.map(w => `<button type="button" class="trf-wk" data-act="weak" data-pd="${e(w.pd)}" data-f="${e(w.f)}">${e(w.pd)} • ${e(fName(w.pd, w.f))} <i>${pct(w.acc)}</i></button>`).join('')}</div></div>` : ''}
+      <div class="trf-chips">${pds.map(pd => `<button type="button" class="trf-chip ${s.topics[pd]?'on':''}" data-act="pd" data-v="${e(pd)}">${e(pd)}</button>`).join('')}
+        <button type="button" class="trf-chip sk ${s.skills?'on':''}" data-act="skills">★ ${t.skills}</button></div>
+      ${Object.keys(s.topics).map(pd => { const tp = s.topics[pd], fs = featsOf(pd), nm = ((R.d.models||{})[pd]||[]).length;
+        return `<div class="trf-topic"><div class="trf-th"><b>${e(pd)}</b><button type="button" class="trf-x" data-act="pd" data-v="${e(pd)}">×</button></div>
+          <div class="trf-lbl">${t.scope}</div>
+          <div class="trf-seg"><button type="button" class="${tp.mode==='all'?'on':''}" data-act="mode" data-pd="${e(pd)}" data-v="all">${t.allPd(pd)}${nm?` <small>(${nm})</small>`:''}</button>
+            <button type="button" class="${tp.mode==='models'?'on':''}" data-act="mode" data-pd="${e(pd)}" data-v="models">${t.someModels}</button></div>
+          ${tp.mode==='models' ? `<div class="mp" id="${mpId(pd)}"></div>` : ''}
+          ${fs.length ? `<div class="trf-lbl">${t.feats} <span class="trf-sub">${t.featsHint}</span></div>
+            <div class="trf-fs">${fs.map(f => `<button type="button" class="trf-f ${tp.feats.has(f.f)?'on':''}" data-act="feat" data-pd="${e(pd)}" data-v="${e(f.f)}">${e(isAr()?f.ar:f.f)}</button>`).join('')}</div>` : ''}
+        </div>`; }).join('')}
+    </div>
+
+    <div class="trf-step ${st3?'ok':''} ${st2?'':'dim'}"><div class="trf-h"><span class="trf-n">${st3?'✓':'3'}</span><div><b>${t.s3}</b></div></div>
+      <div class="trf-lbl">${t.photo}</div>
+      ${s.photo ? `<div class="trf-ph"><img src="${s.photo}" alt=""><button type="button" class="trf-x" data-act="rmphoto" title="${t.rmPhoto}">×</button></div>` :
+        `<div class="trf-pbtn"><label class="trf-up">📷 ${t.cam}<input type="file" accept="image/*" capture="environment" data-in="photo"></label>
+          <label class="trf-up sec">🖼️ ${t.gal}<input type="file" accept="image/*" data-in="photo"></label></div>`}
+      <div class="trf-lbl">${t.notes}</div><textarea class="trf-in" data-in="notes" placeholder="${t.notesPh}" dir="auto">${e(s.notes)}</textarea>
+    </div>
+
+    <div class="trf-step trf-fin ${err?'':'ok'}"><div class="trf-h"><span class="trf-n">4</span><div><b>${t.s4}</b></div></div>
+      <div class="trf-sum">
+        <div class="trf-avail ${n?'':'none'}">${(st2 && st1) ? (n ? t.avail(n) : t.availNone) : ''}</div>
+        <div class="trf-nq"><span>${t.numQ}</span><button type="button" data-act="nq" data-v="-1">−</button><b>${s.numQ}</b><button type="button" data-act="nq" data-v="1">+</button></div>
+        <div class="trf-sub">⏱ ${t.auto(R.d.defaults.delayMin||20, R.d.defaults.delayMax||60)}</div>
+      </div>
+      ${err ? `<div class="trf-need">${e(err)}</div>` : ''}
+      <button type="button" class="trf-go" data-act="finish" ${err?'disabled':''}>✓ ${t.finish}</button>
+      <div class="trf-err" id="${R.id}-err"></div>
+    </div>`;
+    Object.keys(s.topics).forEach(pd => { if(s.topics[pd].mode === 'models'){
+      const id = mpId(pd), first = !MP.has(id);
+      if(first) MP.init(id, {models:(R.d.models||{})[pd]||[], brand: brand(), lang: R.o.lang, onChange: soft}); else MP.refresh(id); } });
+  }
+  // light refresh after a model tick: only the summary / finish state
+  function soft(){ const root = document.getElementById(R.id); if(!root) return;
+    const n = avail(), err = valid(), t = L(), a = root.querySelector('.trf-avail'), go = root.querySelector('.trf-go'), need = root.querySelector('.trf-need');
+    if(a){ a.textContent = n ? t.avail(n) : t.availNone; a.classList.toggle('none', !n); }
+    if(go) go.disabled = !!err;
+    if(need) need.textContent = err; else if(err && go) go.insertAdjacentHTML('beforebegin', `<div class="trf-need">${e(err)}</div>`);
+    if(!err && need) need.remove();
+  }
+  function doneHtml(){
+    const t = L(), r = R.s.done, link = (R.d.appUrl||'').split('?')[0];
+    const q = r.numQ;
+    return `<div class="trf-done"><div class="trf-big">✓</div><h3>${t.done}</h3>
+      <p>${q ? t.doneSub(q, r.delayMin, r.delayMax) : t.noQuiz}</p>
+      ${r.trainings.map(x => `<div class="trf-dp"><b dir="auto">${e(x.name)}</b><small dir="auto">${e(x.store)} • ${e(x.pd||'')}${x.skills?' • '+t.skills:''}</small>
+</div>`).join('')}
+      <button type="button" class="trf-go sec" data-act="again">${t.again}</button></div>`;
+  }
+
+  function onClick(ev){
+    const b = ev.target.closest('[data-act]'); if(!b || !R) return;
+    const a = b.dataset.act, s = R.s, v = b.dataset.v;
+    if(a === 'dd'){ s.dd = !s.dd; s.sq = ''; render(); if(s.dd){ const i = document.querySelector(`#${R.id} [data-in=sq]`); if(i) i.focus(); } return; }
+    else if(a === 'store'){ s.dd = false; if(s.store !== v){ s.store = v; s.sel = new Set(); const ps = promoters(); if(ps.length === 1) s.sel.add(ps[0].id); resetMp(); } }
+    else if(a === 'prom'){ s.sel.has(v) ? s.sel.delete(v) : s.sel.add(v); resetMp(); }
+    else if(a === 'selall'){ const ps = promoters(); const all = ps.every(p => s.sel.has(p.id)); ps.forEach(p => all ? s.sel.delete(p.id) : s.sel.add(p.id)); resetMp(); }
+    else if(a === 'pd'){ if(s.topics[v]) delete s.topics[v]; else s.topics[v] = {mode:'all', feats:new Set()}; }
+    else if(a === 'skills') s.skills = !s.skills;
+    else if(a === 'mode'){ s.topics[b.dataset.pd].mode = v; }
+    else if(a === 'feat'){ const f = s.topics[b.dataset.pd].feats; f.has(v) ? f.delete(v) : f.add(v); }
+    else if(a === 'weak'){ const pd = b.dataset.pd, f = b.dataset.f;
+      if(f.toLowerCase() === 'selling skills') s.skills = true;
+      else { s.topics[pd] = s.topics[pd] || {mode:'all', feats:new Set()}; s.topics[pd].feats.add(f); } }
+    else if(a === 'rmphoto') s.photo = null;
+    else if(a === 'nq'){ s.numQ = Math.max(3, Math.min(20, s.numQ + Number(v))); }
+    else if(a === 'finish') return finish();
+    else if(a === 'again'){ R.s = fresh(); resetMp(); }
+    else return;
+    render();
+  }
+  function resetMp(){ Object.keys(R.s.topics).forEach(pd => MP.drop(mpId(pd))); }
+  function onInput(ev){
+    const k = ev.target.dataset.in; if(!k || !R) return;
+    if(k === 'sq'){ R.s.sq = ev.target.value; const pos = ev.target.selectionStart; render(); const i = document.querySelector(`#${R.id} [data-in=sq]`); if(i){ i.focus(); i.setSelectionRange(pos, pos); } }
+    else if(k === 'notes'){ R.s.notes = ev.target.value; }
+  }
+  function onChange(ev){
+    if(ev.target.dataset.in === 'notes'){ const st = ev.target.closest('.trf-step'); if(st) st.classList.toggle('ok', !!(R.s.photo || R.s.notes.trim())); return; }
+    if(ev.target.dataset.in !== 'photo' || !ev.target.files || !ev.target.files[0]) return;
+    const file = ev.target.files[0], rd = new FileReader();
+    rd.onload = () => { const img = new Image(); img.onload = () => {
+        const max = 1280, k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        R.s.photo = c.toDataURL('image/jpeg', 0.72); render(); };
+      img.onerror = () => alertErr(L().photoErr); img.src = rd.result; };
+    rd.readAsDataURL(file);
+  }
+  function alertErr(m){ const b = document.getElementById(R.id + '-err'); if(b){ b.textContent = m; b.style.display = 'block'; } }
+  function finish(){
+    const err = valid(); if(err) return alertErr(err);
+    const s = R.s;
+    const f = { userIds:[...s.sel], skills:s.skills, notes:s.notes, numQ:s.numQ,
+      topics: Object.keys(s.topics).map(pd => ({pd, models: s.topics[pd].mode === 'models' ? MP.get(mpId(pd)) : [], features:[...s.topics[pd].feats]})),
+      photo: s.photo ? {data:s.photo, type:'image/jpeg'} : null };
+    R.o.call('finishTraining', R.o.cred(), f).then(res => { s.done = res; render(); if(R.o.onDone) R.o.onDone(res); document.getElementById(R.id).scrollIntoView({behavior:'smooth'}); })
+      .catch(er => alertErr(R.o.msg ? R.o.msg(er) : String(er)));
+  }
+  return { init, refresh(){ if(R) render(); } };
+})();
+</script>
+<script>
+const TX = {
+  ar:{platform:'منصة اختبارات المروجين', welcome:'اختبر معرفتك بالمنتجات', login:'تسجيل الدخول', user:'اسم المستخدم (IRMS)', pin:'الرقم السري',
+    enter:'دخول', loginHelp:'ادخل باسم المستخدم الخاص بك في IRMS والرقم السري الذي استلمته من مشرفك.',
+    newPinT:'اختر رقمك السري الخاص', newPinHelp:'لحماية نتائجك، اختر رقماً سرياً جديداً (4 إلى 6 أرقام) لا يعرفه غيرك.',
+    newPin:'الرقم السري الجديد', newPin2:'أعد كتابة الرقم السري', savePin:'حفظ والمتابعة', pinMismatch:'الرقمان غير متطابقين',
+    a2hsT:'ثبّت المنصة على شاشة الموبايل', a2hs:'آيفون: زر المشاركة ← "إضافة إلى الشاشة الرئيسية". أندرويد: القائمة ⋮ ← "إضافة إلى الشاشة الرئيسية".', gotIt:'تم',
+    tabTests:'اختباراتي', tabLevel:'مستواي', tabBoard:'الترتيب', available:'الاختبارات المتاحة', history:'نتائجي السابقة',
+    viewSup:'واجهة المشرف', viewProm:'واجهة المروج', viewAdmin:'لوحة الأدمن', mgrT:'مرحباً بك', mgrHelp:'حسابك حساب مدير منتج — عملك كله من لوحة الإدارة: بنك الأسئلة، الموديلات والنتائج.', openPanel:'فتح لوحة الإدارة',
+    myLevel:'مستوى معرفتي حسب PD', levelHelp:'المستويات: ذهبي 90% فأكثر • فضي 75% • برونزي 60% (بعد 5 إجابات على الأقل).',
+    board:(r,m)=>`ترتيب منطقة ${r} — ${m}`, myRank:(n,t)=>`ترتيبك ${n} من ${t}`, noRank:'لم تختبر هذا الشهر بعد', noBoard:'لا توجد نتائج هذا الشهر بعد.',
+    logout:'تسجيل الخروج', prev:'السابق', next:'التالي', finish:'إنهاء وتسليم الاختبار', submitted:'تم تسليم الاختبار', home:'العودة للرئيسية',
+    confirmT:'تسليم الاختبار؟', back:'رجوع', submit:'تسليم', loading:'جارٍ التحميل…', noTests:'لا يوجد اختبار متاح حالياً.', noHist:'لا توجد نتائج بعد.',
+    noLevel:'سيظهر مستواك بعد أول اختبار.', start:'ابدأ الاختبار', resume:'متابعة الاختبار', pass:'ناجح', fail:'لم ينجح', q:'سؤال', min:'دقيقة', until:'حتى',
+    fill:'أدخل اسم المستخدم والرقم السري', partial:(a,n)=>`أجبت على ${a} من ${n}. الأسئلة غير المجابة تُحسب خطأ.`, all:n=>`أجبت على جميع الأسئلة (${n}).`,
+    detail:(c,t,p)=>`${c} إجابة صحيحة من ${t} • درجة النجاح ${p}%`, auto:' • انتهى الوقت وتم التسليم تلقائياً', all_brands:'Midea • Toshiba',
+    kind:{Monthly:'شهري',Custom:'اختبار',Pre:'قبل التدريب',Post:'بعد التدريب'}, lvl:{Gold:'ذهبي',Silver:'فضي',Bronze:'برونزي'},
+    role:{promoter:'مروج',supervisor:'مشرف','pd manager':'مدير منتج',admin:'مدير النظام'},
+    tabNew:'تدريب جديد', tabMine:'تدريباتي', newTraining:'تسجيل تدريب ميداني', promoter:'المروج', searchPh:'ابحث بالاسم أو المتجر',
+    models:'الموديلات التي تم التدريب عليها', mSearchPh:'ابحث عن موديل', modelsPh:'موديلات أخرى (افصل بفاصلة)', topics:'محاور التدريب', notes:'ملاحظات المشرف',
+    numQ:'عدد الأسئلة', timeMin:'الوقت (دقائق)', preQ:'اختبار قبلي قبل التدريب (لقياس أثر التدريب)', startTr:'ابدأ التدريب وأرسل الاختبار',
+    knowledge:'مستوى المروج', weak:'أضعف المواضيع', noData:'لا توجد بيانات بعد', lastTr:'آخر التدريبات',
+    st:{PreTest:'بانتظار الاختبار القبلي',Training:'جاري التدريب',PostSent:'الاختبار متاح للمروج',Done:'مكتمل',Scheduled:'الاختبار مجدول',NoQuiz:'بدون اختبار'},
+    soon:'لديك اختبار قصير بعد التدريب سيظهر هنا خلال دقائق.', ended:'انتهت الجلسة، سجّل الدخول مرة أخرى', photoL:'الصورة', skillsL:'مهارات البيع', postL:'درجة الاختبار',
+    pre:'قبل', post:'بعد', gain:'التحسن', refresh:'تحديث', sendPost:'إنهاء التدريب وإرسال الاختبار البعدي', wa:'إرسال الرابط عبر واتساب',
+    waMsg:(n)=>`مرحباً ${n}، لديك اختبار جديد على منصة اختبارات المروجين. ادخل من الرابط:`, noTr:'لا توجد تدريبات بعد.', choose:'— اختر —',
+    trCreated:'تم تسجيل التدريب. الاختبار ظاهر الآن في حساب المروج.'},
+  en:{platform:'Promoter Testing Platform', welcome:'Test your product knowledge', login:'Log in', user:'Username (IRMS)', pin:'PIN',
+    enter:'Log in', loginHelp:'Use your IRMS username and the PIN you received from your supervisor.',
+    newPinT:'Choose your own PIN', newPinHelp:'To protect your results, choose a new PIN (4 to 6 digits) that only you know.',
+    newPin:'New PIN', newPin2:'Repeat the PIN', savePin:'Save and continue', pinMismatch:'The two PINs do not match',
+    a2hsT:'Add the platform to your home screen', a2hs:'iPhone: Share → "Add to Home Screen". Android: menu ⋮ → "Add to Home screen".', gotIt:'Got it',
+    tabTests:'My tests', tabLevel:'My level', tabBoard:'Ranking', available:'Available tests', history:'My previous results',
+    viewSup:'Supervisor view', viewProm:'Promoter view', viewAdmin:'Admin panel', mgrT:'Welcome', mgrHelp:'Your account is a PD manager account — your work is in the admin panel: question bank, models and results.', openPanel:'Open the admin panel',
+    myLevel:'My knowledge by PD', levelHelp:'Levels: Gold 90%+ • Silver 75% • Bronze 60% (after at least 5 answers).',
+    board:(r,m)=>`${r} region ranking — ${m}`, myRank:(n,t)=>`You are #${n} of ${t}`, noRank:'You have not taken a test this month yet', noBoard:'No results this month yet.',
+    logout:'Log out', prev:'Previous', next:'Next', finish:'Finish and submit', submitted:'Test submitted', home:'Back to home',
+    confirmT:'Submit the test?', back:'Back', submit:'Submit', loading:'Loading…', noTests:'No test is available right now.', noHist:'No results yet.',
+    noLevel:'Your level appears after your first test.', start:'Start test', resume:'Continue test', pass:'Pass', fail:'Fail', q:'questions', min:'min', until:'until',
+    fill:'Enter your username and PIN', partial:(a,n)=>`You answered ${a} of ${n}. Unanswered questions count as wrong.`, all:n=>`You answered all ${n} questions.`,
+    detail:(c,t,p)=>`${c} correct of ${t} • pass mark ${p}%`, auto:' • time ended, submitted automatically', all_brands:'Midea • Toshiba',
+    kind:{Monthly:'Monthly',Custom:'Test',Pre:'Pre-training',Post:'Post-training'}, lvl:{Gold:'Gold',Silver:'Silver',Bronze:'Bronze'},
+    role:{promoter:'Promoter',supervisor:'Supervisor','pd manager':'PD Manager',admin:'Admin'},
+    tabNew:'New training', tabMine:'My trainings', newTraining:'Log an on-site training', promoter:'Promoter', searchPh:'Search by name or store',
+    models:'Models covered in the training', mSearchPh:'Search model', modelsPh:'Other models (comma separated)', topics:'Training topics', notes:'Supervisor notes',
+    numQ:'Questions', timeMin:'Time (min)', preQ:'Pre-test before training (measures training impact)', startTr:'Start training & send the quiz',
+    knowledge:'Promoter level', weak:'Weakest topics', noData:'No data yet', lastTr:'Recent trainings',
+    st:{PreTest:'Waiting for pre-test',Training:'Training in progress',PostSent:'Quiz available to promoter',Done:'Completed',Scheduled:'Quiz scheduled',NoQuiz:'No quiz'},
+    soon:'A short post-training quiz will appear here in a few minutes.', ended:'Your session ended, please log in again', photoL:'Photo', skillsL:'Selling skills', postL:'Quiz score',
+    pre:'Pre', post:'Post', gain:'Gain', refresh:'Refresh', sendPost:'Finish training & send the post-test', wa:'Send the link on WhatsApp',
+    waMsg:(n)=>`Hello ${n}, you have a new test on the Promoter Testing Platform. Open it here:`, noTr:'No trainings yet.', choose:'— choose —',
+    trCreated:'Training logged. The quiz is now visible in the promoter\'s account.'}
+};
+let LANG = 'ar';
+try { LANG = localStorage.getItem('pts_lang') || 'ar'; } catch(e) {}
+const T = k => TX[LANG][k];
+let S = {cred:null, user:null, home:null, sup:null, quiz:null, timerId:null, last:null, view:'vLogin', poll:null};
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = v => v==null ? '–' : (Math.round((Number(v)||0)*1000)/10) + '%';
+const msg = e => { const m = String(e && e.message ? e.message : e).replace(/^(Exception|Error):\s*/,'').replace(/\s*\[SESSION\]/g,''); const p = m.split(' ||| '); return p.length > 1 ? p[LANG==='en'?1:0] : m; };
+const loc = (ar, en) => LANG==='ar' ? (ar || en) : (en || ar);
+const store = (k, v) => { try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e) {} };
+const read = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
+
+const BRAND_C = {toshiba:'#e60012', midea:'#0a8bd6'};
+const brandKey = b => String(b||'').trim().toLowerCase();
+const chip = b => { if(!brandKey(b) && S.user && S.user.role==='promoter' && S.user.brand) b = S.user.brand; const k=brandKey(b); return k==='toshiba' ? '<span class="chip Toshiba">TOSHIBA</span>' : k==='midea' ? '<span class="chip Midea">Midea</span>' : '<span class="chip Group">Midea • Toshiba</span>'; };
+const kindChip = k => k && k!=='Monthly' ? ` <span class="chip Kind">${esc(T('kind')[k]||k)}</span>` : '';
+function setAcc(b){ document.documentElement.style.setProperty('--acc', BRAND_C[brandKey(b)] || '#0a8bd6'); }
+
+function applyLang(){
+  document.documentElement.lang = LANG; document.documentElement.dir = LANG==='ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i]').forEach(el => { el.textContent = T(el.dataset.i); });
+  document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = T(el.dataset.ph); });
+  $('langBtn').textContent = LANG==='ar' ? 'EN' : 'ع';
+  $('loading').textContent = T('loading');
+  renderHero();
+  if(S.view==='vHome' && S.home) renderHome(S.home);
+  if(S.view==='vSup' && S.sup){ renderSup(); TRF.refresh(); }
+  if(S.view==='vQuiz' && S.quiz) renderQ();
+  if(S.view==='vResult' && S.last) renderResult(S.last);
+}
+function toggleLang(){ LANG = LANG==='ar' ? 'en' : 'ar'; store('pts_lang', LANG); applyLang(); }
+// ---------- brand & design: a promoter sees only his brand; the design comes from the admin panel ----------
+const THEMES = {
+classic: '',
+dark: `
+:root{--bg:#0a1628;--line:#1e3350;--ink:#e6eef8;--mute:#8aa0bb;--navy:#e6eef8}
+body{background:#0a1628;color:#e6eef8}
+.bar{background:#0d1d33;border-color:#1e3350}
+.group img,.marks img{filter:brightness(0) invert(1)}
+.marks img.lt{filter:none}
+.lang{background:#132743;border-color:#1e3350;color:#e6eef8}
+.hero{background:radial-gradient(120% 140% at 100% 0%,#1d4f8f 0%,#0d1d33 60%);padding-bottom:56px}
+.card,.trf-step,.test,.tr,.trf-topic,.trf-done,.trf-p,.trf-ddb,.trf-ddp,.trf-ddi,.mp,.opt,.seg,.dots span,.trf-sum,.trf-f,.trf-seg button,.trf-chip,.trf-x,.trf-nq button,.trf-up.sec,.scores div,.me-rank,.rank .n,.mp-seg button,.mp .mp-q,.trf-in,input,select,textarea,.trf-store,.hint,.trf-dp,.mp-row,.trf-ph{background:#10233d;border-color:#1e3350;color:#e6eef8}
+.card{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h2,h3,.trf-h b,.ring b,.sc,.timer,.trf-th b,.trf-pi b,.trf-ddb.set,.trf-nq b,.scores b,.trf-done h3,.rank .sc,.me-rank{color:#fff!important}
+.ring b{background:#0d1d33!important}
+.seg button{color:#8aa0bb}
+.seg button.on,.trf-chip.on,.trf-store.on,.mp-seg button.on,.dots span.a{background:linear-gradient(135deg,#1e88e5,#0a8bd6)!important;color:#fff!important;border-color:#0a8bd6!important}
+.btn.acc,.btn{background:linear-gradient(135deg,#1e88e5,#00b4d8)}
+.btn.sec{background:#12263f;color:#e6eef8;border-color:#1e3350}
+.opt.sel{border-color:#00b4d8!important;background:#0e3a5c!important}
+.trf-p.on,.trf-ddi.on,.trf-ddi:hover,.mp-row:hover,.mp-row.on,.trf-f.on{background:#0e3a5c!important;color:#fff}
+.pill.ok{background:#064e3b;color:#6ee7b7}.pill.bad{background:#5c1a1a;color:#fca5a5}.pill.info{background:#0b2e4a;color:#7cc4f0}
+.kb .track{background:#1e3350}.kb .track i{background:linear-gradient(90deg,#00b4d8,#1e88e5)}
+.prog{background:#1e3350}.foot{color:#5b7391}
+.soon{background:#2a1f0b;border-color:#7c5a14;color:#fcd34d}
+.chip.Toshiba{background:#3b0a0e}.chip.Midea{background:#0b2e4a}.chip.Group{background:#1e3350;color:#e6eef8}
+.timer{background:#0d1d33!important;color:#fff!important}
+.trf-weak{background:#2a1f0b!important;border-color:#7c5a14!important;color:#fcd34d}.trf-wk{background:#12263f!important;color:#fdba74!important}
+.trf-go.sec{background:#12263f!important;color:#e6eef8!important;border-color:#1e3350!important}
+.trf-up{background:#0e2a44}
+.loading{background:rgba(10,22,40,.7);color:#fff}
+.modal{background:rgba(0,0,0,.55)}
+`,
+journey: `
+:root{--bg:#fbfcfe;--navy:#0b2a4a;--blue:#0a8bd6;--line:#e8eef5}
+body{background:#fbfcfe;padding-bottom:96px}
+.bar{background:#eaf4fd;border:0}
+.lang{background:#fff;border-color:#d6e6f5}
+.hero{background:#eaf4fd;color:#0b2a4a;border-radius:0 0 30px 30px;padding:6px 18px 52px}
+.hero .ttl,.hero .st{color:#475569;opacity:1}.hero .nm{font-size:23px;font-weight:800}
+.hero .role{background:#fff;color:#0a8bd6}
+.card,.trf-step{border:1px solid #eef2f7;border-radius:22px;box-shadow:0 8px 24px rgba(11,42,74,.06)}
+.seg{position:fixed;bottom:14px;left:14px;right:14px;max-width:532px;margin:0 auto;background:#0b2a4a;border:0;border-radius:22px;padding:7px;z-index:6;box-shadow:0 14px 32px rgba(11,42,74,.32)}
+.seg button{color:#cbd5e1;padding:12px 6px}
+.seg button.on{background:#0a8bd6;color:#fff}
+.test{border:0;border-radius:20px;background:linear-gradient(160deg,#0b2a4a,#12406b);color:#fff;padding:16px}
+.test .muted{color:#cbd5e1}.test .t{font-size:17px}
+.test .btn{background:#fff;color:#0b2a4a}
+.btn,.btn.sec{border-radius:16px}
+.opt{border-radius:16px;border-width:1.5px}
+.opt.sel{border-color:#0a8bd6;background:#eff8ff}
+.kb .track{height:12px;background:#eef2f7}.kb .track i{background:#0a8bd6}
+.prog{height:8px}.prog i{background:#0a8bd6}
+.me-rank{background:#eaf4fd}
+.trf-n{background:#0a8bd6}
+.trf-go{border-radius:18px}
+`,
+bento: `
+:root{--bg:#f3f1ec;--navy:#0b2a4a;--blue:#0a8bd6}
+body{background:#f3f1ec;padding-bottom:90px}
+.bar{background:#f3f1ec;border:0}
+.hero{background:transparent;color:#0b2a4a;padding:8px 18px 18px}
+.hero .ttl,.hero .st{color:#64748b;opacity:1}.hero .nm{font-size:24px;font-weight:800}
+.hero .role{background:#0b2a4a;color:#fff}
+.wrap{margin-top:0}
+.card,.trf-step{border:0;border-radius:24px;box-shadow:0 2px 10px rgba(17,24,39,.05)}
+.test{border:0;border-radius:22px;background:#0a8bd6;color:#fff;padding:18px}
+.test .muted{color:rgba(255,255,255,.85)}.test .t{font-size:19px}
+.test .chip{background:rgba(255,255,255,.2)!important;color:#fff!important}
+.test .btn{background:#fff;color:#0b2a4a}
+.seg{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(92vw,420px);margin:0;border-radius:30px;padding:6px;z-index:6;box-shadow:0 10px 28px rgba(17,24,39,.14);border:0;background:#fff}
+.seg button{padding:12px 6px;font-size:13px;border-radius:24px}
+.seg button.on{background:#0b2a4a}
+.btn{border-radius:18px}
+.opt{border-radius:18px;border-width:1.5px}
+.trf-chip.on{background:#0b2a4a;border-color:#0b2a4a}
+.kb .track{height:14px}.ring{width:170px;height:170px}.ring b{width:136px;height:136px}
+`};
+const BRAND_FOOT = {toshiba:'Midea Group • Toshiba', midea:'Midea Group • Midea', group:'Midea Group • Midea | Toshiba'};
+function applyLook(bk, theme){
+  if(S.pv){ bk = S.pv.bk || bk; theme = S.pv.theme || theme; }
+  bk = BRAND_FOOT[bk] ? bk : 'group'; theme = THEMES[theme] != null ? theme : 'journey';
+  document.body.classList.remove('bk-toshiba','bk-midea','bk-group'); document.body.classList.add('bk-' + bk);
+  $('thCss').textContent = THEMES[theme]; $('foot').textContent = BRAND_FOOT[bk];
+  if(!S.pv) store('pts_look', JSON.stringify({bk, theme}));
+}
+(function bootLook(){
+  let l = {}; try { l = JSON.parse(read('pts_look') || '{}'); } catch(e) {}
+  applyLook(l.bk || 'group', l.theme || 'journey');
+  try { google.script.url.getLocation(loc => { const p = loc && loc.parameter || {};
+    if(p.theme || p.brand){ S.pv = {theme: p.theme, bk: p.brand};
+      const b = document.createElement('div'); b.className = 'pvbar'; b.textContent = (LANG==='ar' ? 'معاينة التصميم: ' : 'Design preview: ') + [p.brand, p.theme].filter(Boolean).join(' • ');
+      document.body.prepend(b); applyLook(p.brand || 'group', p.theme); } }); } catch(e) {}
+})();
+
+function renderHero(){
+  const u = S.user;
+  if(u && u.theme) applyLook(u.bk, u.theme);
+  $('hName').textContent = u ? u.name : T('welcome');
+  $('hStore').textContent = u ? [u.store, u.region].filter(Boolean).join(' • ') : T('all_brands');
+  $('hRole').classList.toggle('hide', !u || u.role==='promoter');
+  if(u) $('hRole').textContent = T('role')[u.role] || u.role;
+}
+
+function call(fn, ...a){
+  $('loading').style.display='flex';
+  return new Promise((res, rej) => google.script.run
+    .withSuccessHandler(r => { $('loading').style.display='none'; res(r); })
+    .withFailureHandler(e => { $('loading').style.display='none';
+      if(String(e && e.message || e).includes('[SESSION]')){ endSession(); err('eLogin', T('ended')); }
+      rej(e); })[fn](...a));
+}
+function show(v){ S.view = v; ['vLogin','vPin','vHome','vSup','vQuiz','vResult','vMgr'].forEach(x => $(x).classList.toggle('hide', x!==v));
+  const adm = !!(S.user && S.user.role==='admin' && (v==='vHome' || v==='vSup'));
+  $('admBar').classList.toggle('hide', !adm);
+  if(adm){ $('abSup').classList.toggle('sec', v!=='vSup'); $('abHome').classList.toggle('sec', v!=='vHome'); }
+  window.scrollTo(0,0); }
+function openAdmin(){ const u = S.appUrl || (S.sup && S.sup.appUrl) || (S.home && S.home.appUrl); if(!u) return; window.open(u.split('?')[0] + '?page=admin', '_blank'); }
+function err(box, e){ const b=$(box); b.textContent = typeof e === 'string' ? e : msg(e); b.style.display='block'; }
+function clearErr(box){ $(box).style.display='none'; }
+
+google.script.run.withSuccessHandler(L => {
+  if(!L) return;
+  if(L.group) $('logoGroup').innerHTML = `<img src="${esc(L.group)}" alt="Midea Group">`;
+  if(L.midea || L.toshiba) $('marks').innerHTML =
+    (L.midea ? `<img class="lm" src="${esc(L.midea)}" alt="Midea">` : '<span class="mk m">Midea</span>') +
+    (L.toshiba ? `<img class="lt" src="${esc(L.toshiba)}" alt="Toshiba">` : '<span class="mk t">TOSHIBA</span>');
+}).getBranding();
+
+// ---------- login & session (refresh keeps you signed in; log out with the button or after 6 h idle) ----------
+$('uid').value = read('pts_user') || '';
+function login(){
+  clearErr('eLogin');
+  const cred = {u:$('uid').value.trim(), p:$('pin').value.trim()};
+  if(!cred.u || !cred.p) return err('eLogin', T('fill'));
+  call('login', cred).then(r => { S.appUrl = r.appUrl || S.appUrl;
+    store('pts_user', cred.u); S.user = r.user; renderHero(); $('pin').value = '';
+    if(r.mustChange){ S.cred = cred; $('np1').value=''; $('np2').value=''; show('vPin'); }
+    else { S.cred = {t:r.token}; store('pts_tok', r.token); enter(); }
+  }).catch(e => err('eLogin', e));
+}
+function savePin(){
+  clearErr('ePin');
+  const a = $('np1').value.trim(), b = $('np2').value.trim();
+  if(a !== b) return err('ePin', T('pinMismatch'));
+  call('changePin', S.cred, a).then(c => { S.cred = c; store('pts_tok', c.t); enter(); }).catch(e => err('ePin', e));
+}
+function enter(){ if(S.user.role === 'pd manager') return goMgr(); if(['supervisor','admin'].includes(S.user.role)) loadSup(); else loadHome(); }
+// one link for everyone: PD managers land on a button that opens the admin panel (same login)
+function goMgr(){ const u = S.appUrl || ''; $('mgrLink').href = u ? u.split('?')[0] + '?page=admin' : '#'; show('vMgr'); }
+function endSession(){
+  clearInterval(S.timerId); clearInterval(S.poll); store('pts_tok');
+  S = Object.assign(S, {cred:null, user:null, home:null, sup:null, quiz:null, last:null});
+  $('pin').value=''; setAcc(''); renderHero(); show('vLogin');
+}
+function logout(){ const c = S.cred; if(c && c.t) google.script.run.logout(c); store('pts_quiz'); endSession(); }
+function backHome(){ setAcc(''); S.last = null; loadHome(); }
+(function resumeSession(){
+  const t = read('pts_tok'); if(!t) return;
+  S.cred = {t};
+  call('resume', S.cred).then(r => { S.appUrl = r.appUrl || S.appUrl; S.user = r.user; renderHero(); enter(); }).catch(() => {});
+})();
+
+// ---------- promoter ----------
+function loadHome(quiet){
+  const go = r => { S.home = r; S.user = r.profile; renderHero(); renderHome(r); if(S.view !== 'vQuiz') show('vHome'); armPoll(r); resumeQuiz(r); };
+  if(quiet) google.script.run.withSuccessHandler(go).withFailureHandler(() => {}).home(S.cred);
+  else call('home', S.cred).then(go).catch(e => { if(!String(e).includes('[SESSION]')){ endSession(); err('eLogin', e); } });
+}
+// while a post-training quiz is scheduled, check every minute so it shows up by itself
+function armPoll(r){ clearInterval(S.poll); if(r.upcoming > 0) S.poll = setInterval(() => { if(S.view === 'vHome') loadHome(true); }, 60000); }
+function resumeQuiz(r){
+  let q = null; try { q = JSON.parse(read('pts_quiz') || 'null'); } catch(e) {}
+  if(!q || S.quiz) return;
+  const t = r.tests.find(x => x.testId === q.testId && x.state === 'inprogress');
+  if(t) start(q.testId); else store('pts_quiz');
+}
+function saveQuiz(){ const Q = S.quiz; if(Q) store('pts_quiz', JSON.stringify({testId:Q.testId, attemptId:Q.attemptId, answers:Q.answers, idx:Q.idx})); }
+function pTab(t){ ['pTests','pLevel','pBoard'].forEach(x => $(x).classList.toggle('hide', x!==t)); document.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', b.dataset.p===t)); }
+function hideHint(){ store('pts_a2hs','1'); $('a2hs').classList.add('hide'); }
+function renderHome(r){
+  setAcc('');
+  $('a2hs').classList.toggle('hide', !!read('pts_a2hs'));
+  $('tests').innerHTML = r.tests.length ? r.tests.map(t => {
+    const c = BRAND_C[brandKey(t.brand)];
+    const action = t.state === 'done'
+      ? `<span class="pill ${t.result==='Pass'?'ok':'bad'}">${t.result==='Pass'?T('pass'):T('fail')} • ${pct(t.score)}</span>`
+      : `<button class="btn acc" onclick="start('${esc(t.testId)}')">${t.state==='inprogress'?T('resume'):T('start')}</button>`;
+    return `<div class="test" style="--c:${c||'#0b2a4a'};--acc:${c||'#0a8bd6'}">${chip(t.brand)}${kindChip(t.kind)}<div class="t" dir="auto">${esc(t.title)}</div>
+      <div class="muted">${t.numQ} ${T('q')}${t.timeLimit?` • ${t.timeLimit} ${T('min')}`:''}${t.pds && t.pds!=='ALL'?` • <span class="ltrv" style="display:inline-block">${esc(t.pds)}</span>`:''}${t.closeDate?` • ${T('until')} <span class="ltrv" style="display:inline-block">${esc(t.closeDate)}</span>`:''}</div>${action}</div>`;
+  }).join('') : `<p class="muted">${T('noTests')}</p>`;
+  if(r.upcoming > 0) $('tests').insertAdjacentHTML('beforeend', `<div class="soon"><i>⏳</i><span>${T('soon')}</span></div>`);
+  $('history').innerHTML = r.history.length ? '<table>' + r.history.map(h =>
+    `<tr><td style="white-space:nowrap;direction:ltr">${esc(h.month)}</td><td>${chip(h.brand)}${kindChip(h.kind)} <span dir="auto">${esc(h.title)}</span></td>
+     <td style="direction:ltr">${pct(h.score)}</td><td><span class="pill ${h.result==='Pass'?'ok':'bad'}">${h.result==='Pass'?T('pass'):T('fail')}</span></td></tr>`).join('') + '</table>'
+    : `<p class="muted">${T('noHist')}</p>`;
+  $('level').innerHTML = levelHtml(r.knowledge, T('noLevel'));
+  const b = r.board;
+  $('boardT').textContent = T('board')(b.region || '-', b.month);
+  $('board').innerHTML = `<div class="me-rank">${b.myRank ? T('myRank')(b.myRank, b.total) : T('noRank')}</div>` +
+    (b.top.length ? b.top.map((x,i) => `<div class="rank"><div class="n ${i<3?'g'+(i+1):''}">${i+1}</div><div class="who"><b dir="auto">${esc(x.name)}</b><div class="muted" dir="auto">${esc(x.store)}</div></div><div class="sc">${pct(x.score)}</div></div>`).join('')
+      : `<p class="muted">${T('noBoard')}</p>`);
+}
+function levelHtml(k, empty){
+  if(!k || !k.pds.length) return `<p class="muted">${empty}</p>`;
+  let h = k.pds.map(p => `<div class="kb"><div class="top"><span>${esc(p.pd)}${p.level?`<span class="lvl ${p.level}">${T('lvl')[p.level]}</span>`:''}</span><span class="ltrv">${pct(p.acc)}</span></div>
+    <div class="track"><i style="width:${Math.round(p.acc*100)}%"></i></div></div>`).join('');
+  return h;
+}
+
+// ---------- quiz ----------
+function start(testId){
+  call('startTest', S.cred, testId).then(q => {
+    let prev = null; try { prev = JSON.parse(read('pts_quiz') || 'null'); } catch(e) {}
+    const same = prev && prev.attemptId === q.attemptId;
+    S.quiz = Object.assign(q, {testId, idx: same ? Math.min(prev.idx||0, q.questions.length-1) : 0, answers: same ? (prev.answers||{}) : {}}); setAcc(q.brand); saveQuiz();
+    clearInterval(S.timerId);
+    if(q.timeLimit > 0){ S.quiz.endAt = Date.now() + (q.timeLimit*60 - q.elapsedSec)*1000; S.timerId = setInterval(tick, 1000); tick(); }
+    else $('timer').textContent = '';
+    $('qTitle').textContent = q.title;
+    clearErr('eQuiz'); show('vQuiz'); renderQ();
+  }).catch(e => alert(msg(e)));
+}
+function tick(){
+  if(!S.quiz) return clearInterval(S.timerId);
+  const left = Math.round((S.quiz.endAt - Date.now())/1000);
+  if(left <= 0){ clearInterval(S.timerId); $('timer').textContent='00:00'; submit(true); return; }
+  $('timer').textContent = String(Math.floor(left/60)).padStart(2,'0') + ':' + String(left%60).padStart(2,'0');
+  $('timer').classList.toggle('low', left < 60);
+}
+function renderQ(){
+  const Q = S.quiz, q = Q.questions[Q.idx], n = Q.questions.length;
+  $('qNum').textContent = (LANG==='ar' ? `سؤال ${Q.idx+1} من ${n}` : `Question ${Q.idx+1} of ${n}`) + (q.model ? ` • ${q.model}` : '');
+  $('qText').textContent = loc(q.ar, q.en);
+  $('opts').innerHTML = q.options.map(o =>
+    `<button class="opt ${Q.answers[q.qid]===o.k?'sel':''}" dir="auto" onclick="pick('${o.k}')">${esc(loc(o.ar, o.en))}</button>`).join('');
+  $('bar').style.width = (Object.keys(Q.answers).length / n * 100) + '%';
+  $('bPrev').disabled = Q.idx === 0; $('bNext').disabled = Q.idx === n-1;
+  $('dots').innerHTML = Q.questions.map((x,i) => `<span class="${Q.answers[x.qid]?'a':''} ${i===Q.idx?'c':''}" onclick="go(${i})">${i+1}</span>`).join('');
+}
+function pick(k){ const Q = S.quiz; Q.answers[Q.questions[Q.idx].qid] = k; saveQuiz(); renderQ(); if(Q.idx < Q.questions.length-1) setTimeout(() => move(1), 250); }
+function move(d){ const Q=S.quiz; Q.idx = Math.min(Math.max(0, Q.idx+d), Q.questions.length-1); saveQuiz(); renderQ(); }
+function go(i){ S.quiz.idx = i; saveQuiz(); renderQ(); }
+function askSubmit(){
+  const n = S.quiz.questions.length, a = Object.keys(S.quiz.answers).length;
+  $('mText').textContent = a < n ? T('partial')(a, n) : T('all')(n);
+  $('mConfirm').style.display = 'flex';
+}
+function closeModal(){ $('mConfirm').style.display = 'none'; }
+function submit(auto){
+  if(!S.quiz) return;
+  closeModal(); clearInterval(S.timerId);
+  call('submitTest', S.cred, S.quiz.attemptId, S.quiz.answers).then(r => {
+    S.last = Object.assign(r, {auto: auto===true}); S.quiz = null; store('pts_quiz'); show('vResult'); renderResult(S.last);
+  }).catch(e => err('eQuiz', e));
+}
+function renderResult(r){
+  $('rScore').textContent = pct(r.score); $('ring').style.setProperty('--p', Math.round(r.score*100));
+  $('rPill').innerHTML = `<span class="pill ${r.result==='Pass'?'ok':'bad'}" style="font-size:15px">${r.result==='Pass'?T('pass'):T('fail')}</span>`;
+  $('rDetail').textContent = T('detail')(r.correct, r.total, r.passMark) + (r.auto ? T('auto') : '');
+}
+
+// ---------- supervisor ----------
+function loadSup(){
+  call('supHome', S.cred).then(r => {
+    S.sup = r; S.user = r.profile; renderHero();
+    show('vSup'); renderSup();
+    TRF.init('trfApp', {data:r, call, cred:() => S.cred, lang:() => LANG, msg, onDone: res => { S.sup.trainings = res.trainings.concat(S.sup.trainings); renderSup(); }});
+  }).catch(e => { if(!String(e).includes('[SESSION]')){ endSession(); err('eLogin', e); } });
+}
+function sTab(t){ ['sNew','sList'].forEach(x => $(x).classList.toggle('hide', x!==t)); document.querySelectorAll('[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s===t)); }
+function renderSup(){ $('trList').innerHTML = S.sup.trainings.length ? S.sup.trainings.map(trCard).join('') : `<p class="muted">${T('noTr')}</p>`; }
+function trCard(t){
+  const pill = {PreTest:'wait', Training:'info', PostSent:'info', Scheduled:'wait', NoQuiz:'bad', Done:'ok'}[t.status] || 'info';
+  const wa = '';
+  const what = [t.pd, t.skills ? T('skillsL') : ''].filter(Boolean).join(' • ');
+  return `<div class="tr" id="tr-${esc(t.id)}"><div class="h"><div><b dir="auto">${esc(t.name)}</b><div class="muted" dir="auto">${esc(t.store)} • ${esc(t.date)} ${esc(t.time||'')}</div></div><span class="pill ${pill}">${esc(T('st')[t.status]||t.status)}</span></div>
+    <div class="muted" style="margin-top:6px">${esc(what)}${t.models?' • <span class="ltrv" style="display:inline-block">'+esc(t.models)+'</span>':''}${t.features?' • '+esc(t.features):''}</div>
+    ${t.pre!=null ? `<div class="scores"><div>${T('pre')}<b>${pct(t.pre)}</b></div><div>${T('post')}<b>${pct(t.post)}</b></div><div>${T('gain')}<b class="${t.gain>0?'gain-up':t.gain<0?'gain-down':''}">${t.gain==null?'–':(t.gain>0?'+':'')+pct(t.gain)}</b></div></div>`
+      : `<div class="scores"><div>${T('postL')}<b>${pct(t.post)}</b></div></div>`}
+    ${t.photo ? `<a class="trn-ph" href="${esc(t.photo)}" target="_blank">📷 ${T('photoL')}</a> ` : ''}
+    ${['PreTest','Training'].includes(t.status) ? `<button class="btn sm" onclick="releasePost('${esc(t.id)}')">${T('sendPost')}</button> ` : ''}
+    ${!['Done','NoQuiz'].includes(t.status) ? `<button class="btn sec sm" onclick="refreshTr('${esc(t.id)}')">${T('refresh')}</button> ${wa}` : ''}</div>`;
+}
+function replaceTr(t){
+  S.sup.trainings = S.sup.trainings.map(x => x.id===t.id ? t : x);
+  document.querySelectorAll('#tr-'+CSS.escape(t.id)).forEach(el => { el.outerHTML = trCard(t); });
+}
+function refreshTr(id){ call('getTraining', S.cred, id).then(replaceTr).catch(e => alert(msg(e))); }
+function releasePost(id){ call('releasePost', S.cred, id, '').then(replaceTr).catch(e => alert(msg(e))); }
+function sendWa(name){ window.open('https:\/\/wa.me/?text=' + encodeURIComponent(T('waMsg')(name) + '\n' + S.sup.appUrl.split('?')[0]), '_blank'); }
+
+applyLang();
+</script>
+</body>
+</html>
