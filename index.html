@@ -214,6 +214,30 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
   body.bk-toshiba .marks img.lt{height:17px}body.bk-midea .marks img.lm{height:26px}
   body{transition:background .25s}
   .pvbar{position:sticky;top:0;z-index:8;background:#f59e0b;color:#1f1300;text-align:center;font-size:13px;font-weight:700;padding:6px}
+
+  .adm{gap:6px;background:#eef2f7;border-radius:12px;padding:5px}.adm .btn.sm{margin:0;padding:10px 4px;font-size:13px;border:0;background:#fff;color:#475569;box-shadow:none;border-radius:9px}.adm .btn.sm.sec{background:transparent;color:#64748b}.adm .btn.sm:not(.sec){background:#0b2a4a;color:#fff}#admBar{padding:8px}
+  body.tkv #admBar{margin-bottom:8px}
+  /* ---- dashboard tasks ---- */
+  .seg button em{font-style:normal;background:var(--toshiba);color:#fff;border-radius:10px;padding:0 6px;font-size:11px;margin-inline-start:4px}
+  #supSeg.four button{font-size:13px;padding-left:2px;padding-right:2px;white-space:nowrap}
+  body.tkv .hero{display:flex;justify-content:space-between;align-items:center;padding:8px 18px 42px}body.tkv .hero .ttl,body.tkv .hero .st{display:none}body.tkv .hero .nm{margin:0;font-size:17px}body.tkv .hero .role{margin:0}
+  .tk-bx{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+  .tk-bx button{border:0;background:var(--b);border-radius:10px;border-top:4px solid var(--l);text-align:center;padding:5px 0 6px;color:var(--c);font-family:inherit;cursor:pointer}
+  .tk-bx b{display:block;font-size:21px;line-height:1.25}.tk-bx small{font-size:12px;font-weight:700}.tk-bx .on{box-shadow:0 0 0 2px var(--c) inset}.tk-bx .dim{opacity:.55}
+  .tk-hd{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-weight:700;padding:0 10px 5px}
+  .tk-r{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;background:var(--tkb,#fff);border:0;border-radius:9px;border-inline-start:5px solid var(--l);margin-bottom:5px;padding:3px 10px;font-family:inherit;cursor:pointer;color:var(--ink);text-align:start}
+  .tk-r .n{flex:1;min-width:0}.tk-r .n b,.tk-r .n small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tk-r .n b{font-size:13.5px;line-height:1.4}.tk-r .n small{font-size:11.5px;color:var(--mute);line-height:1.35}.tk-r .go{color:#94a3b8;font-size:17px}
+  .tk-d{font-size:12px;font-weight:700;border-radius:7px;background:#eef2f7;color:#475569;padding:3px 8px;min-width:56px;text-align:center;white-space:nowrap;flex:none}.tk-d.a{background:#FDF0DC;color:#9a5b00}.tk-d.r{background:#FCE7EA;color:#C4122F}.tk-d.g{background:#DDF3E8;color:#0B7A48}
+  .tk-bk{display:flex;align-items:center;gap:10px;margin:2px 2px 10px}.tk-bk button{width:34px;height:34px;border-radius:9px;background:var(--tkb,#fff);border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:18px;cursor:pointer;line-height:1}.tk-bk b{font-size:16px;color:var(--navy);display:block}.tk-bk small{font-size:12px;color:var(--mute)}
+  .tk-p{background:var(--tkb,#fff);border-radius:11px;border-inline-start:5px solid var(--l);margin-bottom:7px;overflow:hidden}
+  .tk-t{display:flex;align-items:center;gap:8px;padding:9px 11px;width:100%;border:0;background:none;font-family:inherit;color:var(--ink);cursor:pointer;text-align:start}.tk-t q,.tk-h q{quotes:none;font-size:12px;font-weight:700;border-radius:7px;padding:2px 9px;background:var(--b);color:var(--c);flex:none}.tk-t span.w{flex:1;font-size:13px;font-weight:700}
+  .tk-o{padding:0 11px 11px}.tk-o h6{margin:7px 0 3px;font-size:12px;color:var(--mute)}.tk-o ol{margin:0;padding:0;list-style:none;counter-reset:a}.tk-o li{counter-increment:a;font-size:13px;line-height:1.75;display:flex;gap:7px}.tk-o li::before{content:counter(a);width:18px;height:18px;border-radius:50%;background:var(--b);color:var(--c);font-size:11px;font-weight:700;text-align:center;line-height:18px;margin-top:3px;flex:none}
+  .tk-g{display:block;width:100%;border:0;margin-top:9px;background:#059669;color:#fff;border-radius:9px;font-weight:700;font-size:14px;padding:10px;font-family:inherit;cursor:pointer}.tk-g.u{display:inline;width:auto;margin:4px 0 0;background:transparent;color:var(--mute);border:0;text-decoration:underline;text-align:start;padding:0!important}
+  .tk-m{display:grid;grid-template-columns:1fr 1fr;gap:5px}.tk-m button{border:1px solid var(--line);background:var(--tkb,#fff);color:var(--ink);border-radius:8px;padding:7px;font-size:11.5px;font-weight:700;direction:ltr;display:flex;gap:6px;align-items:center;text-align:left;font-family:inherit;cursor:pointer;min-width:0;overflow-wrap:anywhere}.tk-m button::before{content:'';width:15px;height:15px;border:1.5px solid #9DB0C6;border-radius:4px;flex:none;box-sizing:border-box;background:#fff}.tk-m .y{background:#DDF3E8;border-color:#a7dcc0;color:#0f172a}.tk-m .y::before{content:'✓';background:#0B7A48;border-color:#0B7A48;color:#fff;font-size:10px;line-height:13px;text-align:center}
+  .tk-u{display:flex;gap:6px;flex-wrap:wrap}.tk-u span{background:var(--b);color:var(--c);border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:700}
+  .tk-s{display:flex;gap:7px;margin-bottom:10px}.tk-s div{flex:1;background:var(--tkb,#fff);border-radius:10px;text-align:center;padding:7px 0;border:1px solid var(--line)}.tk-s b{display:block;font-size:20px;color:#0B7A48}.tk-s small{font-size:11.5px;color:var(--mute);font-weight:700}
+  .tk-h{background:#E9F7EF;color:#0f172a;border-inline-start:8px solid #0B7A48;border-radius:9px;padding:8px 11px;margin-bottom:6px}.tk-h .u{display:flex;align-items:center;gap:8px}.tk-h .u b{flex:1;font-size:13.5px}.tk-h q{font-size:11.5px;padding:1px 8px;background:#fff}.tk-h .v{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;margin-top:4px;color:#33475b}.tk-h .v>b{color:#0B7A48;white-space:nowrap}.tk-h.w{background:var(--tkb,#fff);border-color:#CBD5E0;color:var(--ink)}.tk-h.w .v{color:var(--mute)}.tk-h.w .v>b{color:#9a5b00}
+  .tk-e{background:var(--tkb,#fff);border-radius:12px;padding:26px 14px;text-align:center;color:var(--mute);font-size:14px}
 </style>
 <style id="thCss"></style>
 </head>
@@ -234,10 +258,10 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
 <div class="wrap">
 
   <!-- ADMIN VIEW SWITCH -->
-  <div id="admBar" class="card hide"><div class="row">
+  <div id="admBar" class="card hide"><div class="row adm">
     <button class="btn sm" id="abSup" onclick="loadSup()" data-i="viewSup"></button>
     <button class="btn sm" id="abHome" onclick="loadHome()" data-i="viewProm"></button>
-    <button class="btn sm" onclick="openAdmin()" data-i="viewAdmin"></button>
+    <button class="btn sm sec" onclick="openAdmin()"><span data-i="viewAdmin"></span> ↗</button>
   </div></div>
 
   <!-- LOGIN -->
@@ -281,12 +305,16 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
 
   <!-- SUPERVISOR -->
   <div id="vSup" class="hide">
-    <div class="seg">
+    <div class="seg" id="supSeg">
       <button data-s="sNew" class="on" onclick="sTab('sNew')" data-i="tabNew"></button>
       <button data-s="sList" onclick="sTab('sList')" data-i="tabMine"></button>
+      <button data-s="sTasks" id="bTasks" class="hide" onclick="sTab('sTasks')"></button>
+      <button data-s="sHist" id="bHist" class="hide" onclick="sTab('sHist')" data-i="tkHist"></button>
     </div>
     <div id="sNew"><div id="trfApp"></div></div>
     <div id="sList" class="hide"><div class="card"><h2 data-i="tabMine"></h2><div id="trList"></div></div></div>
+    <div id="sTasks" class="hide"></div>
+    <div id="sHist" class="hide"></div>
     <button class="btn sec" onclick="logout()" data-i="logout"></button>
   </div>
 
@@ -595,7 +623,10 @@ const TRF = (() => {
     R.o.call('finishTraining', R.o.cred(), f).then(res => { s.done = res; render(); if(R.o.onDone) R.o.onDone(res); document.getElementById(R.id).scrollIntoView({behavior:'smooth'}); })
       .catch(er => alertErr(R.o.msg ? R.o.msg(er) : String(er)));
   }
-  return { init, refresh(){ if(R) render(); } };
+  // opened from a dashboard task: the store and the PD are already chosen
+  function open(store, pd){ if(!R) return; resetMp(); R.s = fresh(); const k = x => String(x||'').toUpperCase().replace(/[^0-9A-Z]/g,''), st = (R.d.stores||[]).find(x => k(x.store) === k(store));
+    if(st){ R.s.store = st.store; const ps = promoters(); if(ps.length === 1) R.s.sel.add(ps[0].id); } if(pd && pdsAll().includes(pd)) R.s.topics[pd] = {mode:'all', feats:new Set()}; render(); }
+  return { init, open, refresh(){ if(R) render(); } };
 })();
 </script>
 <script>
@@ -616,6 +647,7 @@ const TX = {
     detail:(c,t,p)=>`${c} إجابة صحيحة من ${t} • درجة النجاح ${p}%`, auto:' • انتهى الوقت وتم التسليم تلقائياً', all_brands:'Midea • Toshiba',
     kind:{Monthly:'شهري',Custom:'اختبار',Pre:'قبل التدريب',Post:'بعد التدريب'}, lvl:{Gold:'ذهبي',Silver:'فضي',Bronze:'برونزي'},
     role:{promoter:'مروج',supervisor:'مشرف','pd manager':'مدير منتج',admin:'مدير النظام'},
+    tkTab:'المهام', tkHist:'السجل', tkAll:'الكل', tkT:{Training:'تدريب',Display:'عرض','Salary cost':'تكلفة',Target:'تارجت'}, tkPd:{FFC:'غسالات',REF:'ثلاجات',KWH:'غسالات أطباق',MOA:'أفران'}, tkSince:'منذ الإرسال', tkCount:(n,t)=>`${n} ${n>2&&n<11?'متاجر':'متجر'}${t?' · '+t:''}`, tkDays:n=>n<=0?'اليوم':n===1?'يوم':n===2?'يومان':n<11?n+' أيام':n+' يوم', tkN:n=>n===1?'مهمة واحدة':n===2?'مهمتان':n<11?n+' مهام':n+' مهمة', tkModels:n=>n===1?'موديل واحد غير معروض':n===2?'موديلان غير معروضين':n<11?n+' موديلات غير معروضة':n+' موديل غير معروض', tkUnits:(n,d)=>`${n} قطعة${d?' حتى '+d:''}`, tkOf:v=>v+' من التارجت', tkCost:(v,g)=>`${v} والهدف ${g}`, tkNeed:'المطلوب', tkTick:'المطلوب: علّم على ما تم عرضه', tkSteps:'الخطوات', tkStart:'ابدأ التدريب', tkDone:'تم التنفيذ', tkUndo:'رجّعها مفتوحة', tkNone:'لا توجد مهام مفتوحة', tkNoHist:'لا توجد نتائج بعد', tkSolved:'تم الحل', tkWait:'بانتظار النتيجة', tkAvg:'متوسط الأيام', tkRes:'النتيجة', tkWaitL:'نفّذها وبانتظار النتيجة', tkIn:d=>'✓ في '+d, tkDid:d=>'نُفذت '+d, tkQuiz:s=>'الاختبار '+s, tkShown:n=>n===1?'موديل واحد معروض':n===2?'موديلان معروضان':n<11?n+' موديلات معروضة':n+' موديل معروض', tkCostL:'التكلفة', tkTargetL:'من التارجت',
     tabNew:'تدريب جديد', tabMine:'تدريباتي', newTraining:'تسجيل تدريب ميداني', promoter:'المروج', searchPh:'ابحث بالاسم أو المتجر',
     models:'الموديلات التي تم التدريب عليها', mSearchPh:'ابحث عن موديل', modelsPh:'موديلات أخرى (افصل بفاصلة)', topics:'محاور التدريب', notes:'ملاحظات المشرف',
     numQ:'عدد الأسئلة', timeMin:'الوقت (دقائق)', preQ:'اختبار قبلي قبل التدريب (لقياس أثر التدريب)', startTr:'ابدأ التدريب وأرسل الاختبار',
@@ -641,6 +673,7 @@ const TX = {
     detail:(c,t,p)=>`${c} correct of ${t} • pass mark ${p}%`, auto:' • time ended, submitted automatically', all_brands:'Midea • Toshiba',
     kind:{Monthly:'Monthly',Custom:'Test',Pre:'Pre-training',Post:'Post-training'}, lvl:{Gold:'Gold',Silver:'Silver',Bronze:'Bronze'},
     role:{promoter:'Promoter',supervisor:'Supervisor','pd manager':'PD Manager',admin:'Admin'},
+    tkTab:'Tasks', tkHist:'History', tkAll:'All', tkT:{Training:'Training',Display:'Display','Salary cost':'Cost',Target:'Target'}, tkPd:{FFC:'Washing machines',REF:'Refrigerators',KWH:'Dishwashers',MOA:'Ovens'}, tkSince:'since sent', tkCount:(n,t)=>`${n} store${n===1?'':'s'}${t?' · '+t:''}`, tkDays:n=>n<=0?'today':n===1?'1 day':n+' days', tkN:n=>n===1?'1 task':n+' tasks', tkModels:n=>`${n} model${n===1?'':'s'} not on display`, tkUnits:(n,d)=>`${n} units${d?' by '+d:''}`, tkOf:v=>v+' of target', tkCost:(v,g)=>`${v}, goal ${g}`, tkNeed:'Needed', tkTick:'Needed: tick what is on the floor', tkSteps:'Steps', tkStart:'Start the training', tkDone:'Done', tkUndo:'Open it again', tkNone:'No open tasks', tkNoHist:'No results yet', tkSolved:'Solved', tkWait:'Waiting for result', tkAvg:'Average days', tkRes:'Result', tkWaitL:'Done, waiting for the result', tkIn:d=>'✓ in '+d, tkDid:d=>'done '+d, tkQuiz:s=>'quiz '+s, tkShown:n=>`${n} model${n===1?'':'s'} on display`, tkCostL:'Cost', tkTargetL:'Of target',
     tabNew:'New training', tabMine:'My trainings', newTraining:'Log an on-site training', promoter:'Promoter', searchPh:'Search by name or store',
     models:'Models covered in the training', mSearchPh:'Search model', modelsPh:'Other models (comma separated)', topics:'Training topics', notes:'Supervisor notes',
     numQ:'Questions', timeMin:'Time (min)', preQ:'Pre-test before training (measures training impact)', startTr:'Start training & send the quiz',
@@ -677,7 +710,7 @@ function applyLang(){
   $('loading').textContent = T('loading');
   renderHero();
   if(S.view==='vHome' && S.home) renderHome(S.home);
-  if(S.view==='vSup' && S.sup){ renderSup(); TRF.refresh(); }
+  if(S.view==='vSup' && S.sup){ renderSup(); TRF.refresh(); TK.draw(); }
   if(S.view==='vQuiz' && S.quiz) renderQ();
   if(S.view==='vResult' && S.last) renderResult(S.last);
 }
@@ -686,7 +719,7 @@ function toggleLang(){ LANG = LANG==='ar' ? 'en' : 'ar'; store('pts_lang', LANG)
 const THEMES = {
 classic: '',
 dark: `
-:root{--bg:#0a1628;--line:#1e3350;--ink:#e6eef8;--mute:#8aa0bb;--navy:#e6eef8}
+:root{--tkb:#12263f;--bg:#0a1628;--line:#1e3350;--ink:#e6eef8;--mute:#8aa0bb;--navy:#e6eef8}
 body{background:#0a1628;color:#e6eef8}
 .bar{background:#0d1d33;border-color:#1e3350}
 .group img,.marks img{filter:brightness(0) invert(1)}
@@ -794,7 +827,7 @@ function call(fn, ...a){
       if(String(e && e.message || e).includes('[SESSION]')){ endSession(); err('eLogin', T('ended')); }
       rej(e); })[fn](...a));
 }
-function show(v){ S.view = v; ['vLogin','vPin','vHome','vSup','vQuiz','vResult','vMgr'].forEach(x => $(x).classList.toggle('hide', x!==v));
+function show(v){ S.view = v; if(v!=='vSup') document.body.classList.remove('tkv'); ['vLogin','vPin','vHome','vSup','vQuiz','vResult','vMgr'].forEach(x => $(x).classList.toggle('hide', x!==v));
   const adm = !!(S.user && S.user.role==='admin' && (v==='vHome' || v==='vSup'));
   $('admBar').classList.toggle('hide', !adm);
   if(adm){ $('abSup').classList.toggle('sec', v!=='vSup'); $('abHome').classList.toggle('sec', v!=='vHome'); }
@@ -949,10 +982,12 @@ function loadSup(){
   call('supHome', S.cred).then(r => {
     S.sup = r; S.user = r.profile; renderHero();
     show('vSup'); renderSup();
-    TRF.init('trfApp', {data:r, call, cred:() => S.cred, lang:() => LANG, msg, onDone: res => { S.sup.trainings = res.trainings.concat(S.sup.trainings); renderSup(); }});
+    TRF.init('trfApp', {data:r, call, cred:() => S.cred, lang:() => LANG, msg, onDone: res => { S.sup.trainings = res.trainings.concat(S.sup.trainings); renderSup(); TK.load(); }});
+    TK.reset(); TK.load();
   }).catch(e => { if(!String(e).includes('[SESSION]')){ endSession(); err('eLogin', e); } });
 }
-function sTab(t){ ['sNew','sList'].forEach(x => $(x).classList.toggle('hide', x!==t)); document.querySelectorAll('[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s===t)); }
+function sTab(t){ ['sNew','sList','sTasks','sHist'].forEach(x => $(x).classList.toggle('hide', x!==t)); document.querySelectorAll('[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s===t));
+  document.body.classList.toggle('tkv', t==='sTasks' || t==='sHist'); if(t==='sTasks'){ TK.back(); } window.scrollTo(0,0); }
 function renderSup(){ $('trList').innerHTML = S.sup.trainings.length ? S.sup.trainings.map(trCard).join('') : `<p class="muted">${T('noTr')}</p>`; }
 function trCard(t){
   const pill = {PreTest:'wait', Training:'info', PostSent:'info', Scheduled:'wait', NoQuiz:'bad', Done:'ok'}[t.status] || 'info';
@@ -973,6 +1008,68 @@ function replaceTr(t){
 function refreshTr(id){ call('getTraining', S.cred, id).then(replaceTr).catch(e => alert(msg(e))); }
 function releasePost(id){ call('releasePost', S.cred, id, '').then(replaceTr).catch(e => alert(msg(e))); }
 function sendWa(name){ window.open('https:\/\/wa.me/?text=' + encodeURIComponent(T('waMsg')(name) + '\n' + S.sup.appUrl.split('?')[0]), '_blank'); }
+
+// ---------- tasks sent from the sales dashboard (only for supervisors switched on in the Users tab) ----------
+const TK = (() => {
+  const C = {all:['#0b2a4a','#e8edf3','#64748b'], Training:['#0a6fae','#E2EEF9','#4C93D0'], Display:['#7A3E9D','#F3E8F8','#9B5FC0'], 'Salary cost':['#C4122F','#FCE7EA','#E0506A'], Target:['#9a5b00','#FDF0DC','#E9A23B']};
+  const ORD = ['Training','Display','Salary cost','Target'];
+  let D = null, ty = 'all', st = '', op = '', seq = 0;
+  const css = k => `--c:${C[k][0]};--b:${C[k][1]};--l:${C[k][2]}`;
+  const days = (a, b) => Math.max(0, Math.round((Date.parse(b) - Date.parse(a)) / 864e5));
+  const dt = d => d ? new Date(d + 'T12:00:00').toLocaleDateString(LANG==='ar' ? 'ar-EG-u-nu-latn' : 'en-GB', {day:'numeric', month:'long'}) : '';
+  const p0 = v => v==='' || isNaN(v) ? '–' : Math.round(Number(v)*100) + '%', p1 = v => v==='' || isNaN(v) ? '–' : Number(v) >= 9 ? '–' : (Math.round(Number(v)*1000)/10) + '%';
+  const pd = p => T('tkPd')[p] || p;
+  const age = t => { const n = days(t.sent, D.today); return `<span class="tk-d ${n>14?'r':n>7?'a':''}">${T('tkDays')(n)}</span>`; };
+  const what = t => t.type==='Training' ? `${pd(t.pd)} ${T('tkOf')(p0(t.value))}` : t.type==='Display' ? T('tkModels')(t.items.length) : t.type==='Target' ? (t.goal ? T('tkUnits')(t.goal, dt(t.due)) : T('tkOf')(p0(t.value))) : T('tkCost')(p1(t.value), p1(t.goal || '0.03'));
+  const open_ = () => D.tasks.filter(t => t.status === 'Open');
+  const oldest = l => l.reduce((a, t) => !a || t.sent < a.sent ? t : a, null);
+  function load(){ const n = ++seq; google.script.run.withSuccessHandler(r => { if(n !== seq) return; D = r && r.on ? r : null; draw(); }).withFailureHandler(() => {}).supTasks(S.cred); }
+  function reset(){ D = null; ty = 'all'; st = op = ''; seq++; draw(); sTab('sNew'); }
+  function back(){ if(st){ st = ''; op = ''; } draw(); }
+  function draw(){
+    const on = !!D; $('bTasks').classList.toggle('hide', !on); $('bHist').classList.toggle('hide', !on); $('supSeg').classList.toggle('four', on);
+    if(!on){ $('sTasks').innerHTML = $('sHist').innerHTML = ''; return; }
+    const n = open_().length; $('bTasks').innerHTML = esc(T('tkTab')) + (n ? ` <em>${n}</em>` : '');
+    $('sTasks').innerHTML = st && D.tasks.some(t => t.store === st && t.status === 'Open') ? storeHtml() : listHtml(); $('sHist').innerHTML = histHtml();
+  }
+  function listHtml(){
+    st = ''; const all = open_(), l = all.filter(t => ty==='all' || t.type===ty), g = {};
+    l.forEach(t => (g[t.store] = g[t.store] || []).push(t));
+    const rows = Object.values(g).sort((a, b) => oldest(a).sent.localeCompare(oldest(b).sent) || b.length - a.length || a[0].name.localeCompare(b[0].name));
+    const bx = ['all', ...ORD].map(k => `<button class="${ty===k?'on':ty==='all'?'':'dim'}" style="${css(k)}" onclick="TK.type('${k}')"><b>${k==='all' ? all.length : all.filter(t => t.type===k).length}</b><small>${k==='all' ? T('tkAll') : T('tkT')[k]}</small></button>`).join('');
+    return `<div class="tk-bx">${bx}</div>` + (rows.length ? `<div class="tk-hd"><span>${T('tkCount')(rows.length, ty==='all' ? '' : T('tkT')[ty])}</span><span>${T('tkSince')}</span></div>` +
+      rows.map(r => `<button class="tk-r" style="${css(ty==='all' ? oldest(r).type : ty)}" onclick="TK.store('${esc(r[0].id)}')"><span class="n"><b><bdi>${esc(r[0].name)}</bdi></b><small>${esc(ty==='all' ? ORD.filter(k => r.some(t => t.type===k)).map(k => T('tkT')[k]).join(LANG==='ar'?'، ':', ') : ty==='Training' ? r.map(t => pd(t.pd)).join(LANG==='ar'?'، ':', ') : what(r[0]))}</small></span>${age(oldest(r))}<span class="go">${LANG==='ar'?'‹':'›'}</span></button>`).join('') : `<div class="tk-e">✓ ${T('tkNone')}</div>`);
+  }
+  function storeHtml(){
+    const l = open_().filter(t => t.store === st).sort((a, b) => ORD.indexOf(a.type) - ORD.indexOf(b.type) || a.sent.localeCompare(b.sent));
+    if(op !== '-' && !l.some(t => t.id === op)) op = (l.find(t => t.type === ty) || l[0]).id;
+    return `<div class="tk-bk"><button onclick="TK.back()" aria-label="back">${LANG==='ar'?'›':'‹'}</button><div><b><bdi>${esc(l[0].name)}</bdi></b><small><bdi>${esc(l[0].prom)}</bdi> · ${T('tkN')(l.length)}</small></div></div>` +
+      l.map(t => `<div class="tk-p" style="${css(t.type)}"><button class="tk-t" onclick="TK.open('${esc(t.id)}')"><q>${T('tkT')[t.type]}</q><span class="w">${esc(what(t))}</span>${age(t)}</button>${op===t.id ? `<div class="tk-o">${body(t)}</div>` : ''}</div>`).join('');
+  }
+  function body(t){
+    const id = esc(t.id), sp = D.steps.filter(x => x.type === t.type).map(x => (LANG==='ar' ? x.ar : x.en).replace('{pd}', pd(t.pd)));
+    const need = t.type==='Display' ? `<h6>${T('tkTick')}</h6><div class="tk-m">${t.items.map((m, i) => `<button class="${t.doneItems.includes(m)?'y':''}" onclick="TK.tick('${id}',${i})">${esc(m)}</button>`).join('')}</div>`
+      : t.type==='Target' && t.items.length ? `<h6>${T('tkNeed')}</h6><div class="tk-u">${t.items.map(x => { const q = x.split(':'); return `<span>${esc(pd(q[0]))} ${esc(q[1]||'')}</span>`; }).join('')}</div>` : '';
+    return need + (sp.length ? `<h6>${T('tkSteps')}</h6><ol>${sp.map(x => `<li><span>${esc(x)}</span></li>`).join('')}</ol>` : '') +
+      (t.type==='Training' ? `<button class="tk-g" onclick="TK.train('${id}')">${T('tkStart')}</button>` : t.type==='Display' ? '' : `<button class="tk-g" onclick="TK.done('${id}',true)">${T('tkDone')}</button>`);
+  }
+  function histHtml(){
+    const so = D.tasks.filter(t => t.status==='Solved').sort((a, b) => b.solved.localeCompare(a.solved)), wa = D.tasks.filter(t => t.status==='Done').sort((a, b) => b.done.localeCompare(a.done));
+    if(!so.length && !wa.length) return `<div class="tk-e">${T('tkNoHist')}</div>`;
+    const av = so.length ? Math.round(so.reduce((a, t) => a + days(t.sent, t.solved), 0) / so.length) : '–', ar = LANG==='ar' ? '←' : '→';
+    const line = t => t.type==='Display' ? T('tkShown')(t.items.length) : t.type==='Training' ? `${pd(t.pd)} ${t.status==='Solved' ? `<b>${p0(t.value)} ${ar} ${p0(t.result)}</b>` : ''}${t.score!=null ? ' · ' + T('tkQuiz')(pct(t.score)) : ''}` : t.type==='Target' ? `${T('tkTargetL')} <b>${p0(t.value)}${t.status==='Solved' ? ` ${ar} ${p0(t.result)}` : ''}</b>` : `${T('tkCostL')} <b>${p1(t.value)}${t.status==='Solved' ? ` ${ar} ${p1(t.result)}` : ''}</b>`;
+    const row = (t, w) => `<div class="tk-h ${w?'w':''}" style="${css(t.type)}"><div class="u"><b><bdi>${esc(t.name)}</bdi></b><q>${T('tkT')[t.type]}</q></div><div class="v"><span>${line(t)}</span><b>${w ? T('tkDid')(dt(t.done)) : T('tkIn')(T('tkDays')(days(t.sent, t.solved)))}</b></div>${w && t.type!=='Training' && t.type!=='Display' ? `<button class="tk-g u" style="padding:5px;font-size:12px" onclick="TK.done('${esc(t.id)}',false)">${T('tkUndo')}</button>` : ''}</div>`;
+    return `<div class="tk-s"><div><b>${so.length}</b><small>${T('tkSolved')}</small></div><div><b style="color:#b7791f">${wa.length}</b><small>${T('tkWait')}</small></div><div><b>${av}</b><small>${T('tkAvg')}</small></div></div>` +
+      (so.length ? `<div class="tk-hd"><span>${T('tkSolved')}</span><span>${T('tkRes')}</span></div>` + so.map(t => row(t)).join('') : '') + (wa.length ? `<div class="tk-hd" style="padding-top:8px"><span>${T('tkWaitL')}</span></div>` + wa.map(t => row(t, 1)).join('') : '');
+  }
+  const find = id => D.tasks.find(t => t.id === id);
+  const put = t => { seq++; D.tasks = D.tasks.map(x => x.id === t.id ? t : x); draw(); };
+  return { load, reset, draw, back,
+    type(k){ ty = k; draw(); }, store(id){ st = find(id).store; op = ''; draw(); window.scrollTo(0,0); }, open(id){ op = op === id ? '-' : id; draw(); },
+    done(id, v){ call('setTask', S.cred, id, {done:v}).then(put).catch(e => alert(msg(e))); },
+    tick(id, i){ const t = find(id), m = t.items[i], it = t.doneItems.includes(m) ? t.doneItems.filter(x => x !== m) : t.doneItems.concat(m); call('setTask', S.cred, id, {items:it}).then(put).catch(e => alert(msg(e))); },
+    train(id){ const t = find(id); TRF.open(t.store, t.pd); sTab('sNew'); } };
+})();
 
 applyLang();
 </script>
