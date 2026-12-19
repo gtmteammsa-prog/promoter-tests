@@ -215,6 +215,8 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
   body{transition:background .25s}
   .pvbar{position:sticky;top:0;z-index:8;background:#f59e0b;color:#1f1300;text-align:center;font-size:13px;font-weight:700;padding:6px}
 
+  .adm{gap:6px;background:#eef2f7;border-radius:12px;padding:5px}.adm .btn.sm{margin:0;padding:10px 4px;font-size:13px;border:0;background:#fff;color:#475569;box-shadow:none;border-radius:9px}.adm .btn.sm.sec{background:transparent;color:#64748b}.adm .btn.sm:not(.sec){background:#0b2a4a;color:#fff}#admBar{padding:8px}
+  body.tkv #admBar{margin-bottom:8px}
   /* ---- dashboard tasks ---- */
   .seg button em{font-style:normal;background:var(--toshiba);color:#fff;border-radius:10px;padding:0 6px;font-size:11px;margin-inline-start:4px}
   #supSeg.four button{font-size:13px;padding-left:2px;padding-right:2px;white-space:nowrap}
@@ -257,10 +259,10 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
 <div class="wrap">
 
   <!-- ADMIN VIEW SWITCH -->
-  <div id="admBar" class="card hide"><div class="row">
+  <div id="admBar" class="card hide"><div class="row adm">
     <button class="btn sm" id="abSup" onclick="loadSup()" data-i="viewSup"></button>
     <button class="btn sm" id="abHome" onclick="loadHome()" data-i="viewProm"></button>
-    <button class="btn sm" onclick="openAdmin()" data-i="viewAdmin"></button>
+    <button class="btn sm sec" onclick="openAdmin()"><span data-i="viewAdmin"></span> ↗</button>
   </div></div>
 
   <!-- LOGIN -->
